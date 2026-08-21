@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import logo from "@/assets/logo-wide.png.asset.json";
+
 
 /** Subtle geometric lattice that builds itself, then breaks one piece out of the system. */
 function Lattice({ stage }: { stage: number }) {
