@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 
-const marks = ["Observación", "Cuestionamiento", "Intervención", "Aprendizaje"];
-
 /** The line born in the hero: it follows the reader through the whole page. */
 export function Thread() {
   const [p, setP] = useState(0);
@@ -25,8 +23,6 @@ export function Thread() {
     };
   }, []);
 
-  const active = Math.min(marks.length - 1, Math.floor(p * marks.length));
-
   return (
     <div className="pointer-events-none fixed top-1/2 left-5 z-40 hidden h-[46svh] -translate-y-1/2 lg:block">
       <div className="relative h-full w-px bg-border">
@@ -38,19 +34,6 @@ export function Thread() {
           className="absolute -left-[3px] h-[7px] w-[7px] rounded-full bg-primary transition-[top] duration-200"
           style={{ top: `calc(${p * 100}% - 3px)` }}
         />
-        {marks.map((m, i) => (
-          <span
-            key={m}
-            className="absolute left-4 text-[10px] tracking-[0.22em] whitespace-nowrap uppercase transition-colors duration-500"
-            style={{
-              top: `${(i / (marks.length - 1)) * 100}%`,
-              color: i === active ? "var(--foreground)" : "var(--muted-foreground)",
-              opacity: i === active ? 1 : 0.4,
-            }}
-          >
-            {m}
-          </span>
-        ))}
       </div>
     </div>
   );
