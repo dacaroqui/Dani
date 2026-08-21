@@ -2,7 +2,7 @@ import logo from "@/assets/logo-wide.png.asset.json";
 
 const vias = [
   { label: "Escribir a Dani", value: "hola@danijimenez.com", href: "mailto:hola@danijimenez.com" },
-  { label: "Agenda una conversación", value: "30 min · online", href: "mailto:hola@danijimenez.com?subject=Conversaci%C3%B3n" },
+  { label: "Agenda una conversación", value: "Ver disponibilidad · 30 min", href: "#agenda" },
   { label: "LinkedIn", value: "/in/danijimenez", href: "https://www.linkedin.com" },
 ];
 
@@ -10,7 +10,8 @@ export function Contacto() {
   return (
     <footer id="contacto" className="border-t border-border">
       <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
-        <p className="eyebrow">07 — Contacto</p>
+        <p className="eyebrow">08 — Contacto</p>
+
         <h2 className="font-display mt-6 max-w-3xl text-4xl leading-tight md:text-6xl">
           Si algo de todo esto te incomodó un poco, probablemente sea buena señal.
         </h2>
