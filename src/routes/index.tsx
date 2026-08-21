@@ -8,7 +8,9 @@ import { Intervencion } from "@/components/site/intervencion";
 import { Ecosistema } from "@/components/site/ecosistema";
 import { Autoridad } from "@/components/site/autoridad";
 import { Diagnostico } from "@/components/site/diagnostico";
+import { Agenda } from "@/components/site/agenda";
 import { Contacto } from "@/components/site/contacto";
+
 
 const title = "Dani Jiménez — Facilitación con criterio";
 const description =

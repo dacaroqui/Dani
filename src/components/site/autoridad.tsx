@@ -18,14 +18,17 @@ const orgs = [
 
 const testimonios = [
   {
+    pregunta: "¿Y si el problema no fuera la dinámica?",
     q: "Dejé de buscar dinámicas nuevas. Empecé a preguntarme para qué usaba las de siempre.",
     a: "Facilitadora, Bogotá",
   },
   {
+    pregunta: "¿Qué pasa cuando la sala no responde?",
     q: "Nos enseñó a leer la sala. Eso no estaba en ningún manual que hubiéramos comprado.",
     a: "Responsable de aprendizaje, Madrid",
   },
 ];
+
 
 export function Autoridad() {
   const { ref, visible } = useReveal<HTMLDivElement>(0.2);

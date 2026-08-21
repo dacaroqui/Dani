@@ -53,18 +53,42 @@ export function Diagnostico() {
           No te vamos a preguntar cuántas dinámicas conoces.
         </p>
 
-        <div className="mt-14 flex flex-col gap-6 sm:flex-row sm:items-center">
+        <div className="mt-14 grid gap-px border border-border bg-border md:grid-cols-2">
           <a
-            href="#contacto"
-            className="group inline-flex items-center gap-4 bg-primary px-8 py-5 text-xs tracking-[0.22em] uppercase text-primary-foreground transition-transform duration-500 hover:-translate-y-1"
+            href="#agenda"
+            className="group bg-background p-8 transition-colors duration-500 hover:bg-graphite md:p-10"
           >
-            Descubre cómo estás facilitando
-            <span className="transition-transform duration-500 group-hover:translate-x-2">→</span>
+            <p className="eyebrow">Opción A — Diagnóstico con Dani</p>
+            <p className="font-display mt-4 text-2xl leading-tight md:text-3xl">
+              Una conversación que te devuelve preguntas, no un diagnóstico enlatado.
+            </p>
+            <p className="mt-4 text-xs tracking-[0.16em] uppercase text-muted-foreground">
+              30 min · online · sin recetas
+            </p>
+            <span className="mt-8 inline-flex items-center gap-3 text-xs tracking-[0.22em] uppercase text-primary">
+              Agendar conversación
+              <span className="transition-transform duration-500 group-hover:translate-x-2">→</span>
+            </span>
           </a>
-          <p className="text-xs tracking-[0.16em] uppercase text-muted-foreground">
-            9 preguntas · 6 minutos · sin recetas
-          </p>
+
+          <a
+            href="mailto:hola@danijimenez.com?subject=Test%20de%20facilitaci%C3%B3n"
+            className="group bg-background p-8 transition-colors duration-500 hover:bg-graphite md:p-10"
+          >
+            <p className="eyebrow">Opción B — Test gratuito</p>
+            <p className="font-display mt-4 text-2xl leading-tight md:text-3xl">
+              9 preguntas para ver desde dónde estás facilitando.
+            </p>
+            <p className="mt-4 text-xs tracking-[0.16em] uppercase text-muted-foreground">
+              6 minutos · resultado inmediato · gratis
+            </p>
+            <span className="mt-8 inline-flex items-center gap-3 text-xs tracking-[0.22em] uppercase transition-colors group-hover:text-primary">
+              Hacer el test
+              <span className="transition-transform duration-500 group-hover:translate-x-2">→</span>
+            </span>
+          </a>
         </div>
+
       </div>
     </section>
   );
