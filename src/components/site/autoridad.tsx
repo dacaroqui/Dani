@@ -82,19 +82,36 @@ export function Autoridad() {
               Dani Jiménez — observación como método
             </p>
 
-            <div className="mt-12 space-y-8">
-              {testimonios.map((t) => (
-                <blockquote key={t.a} className="border-l border-border pl-6">
-                  <p className="font-display text-xl leading-snug md:text-2xl">“{t.q}”</p>
-                  <footer className="mt-3 text-[11px] tracking-[0.2em] uppercase text-muted-foreground">
-                    {t.a}
-                  </footer>
-                </blockquote>
-              ))}
-            </div>
           </div>
+        </div>
+
+        {/* Voces: banda ancha e interactiva, sin espacio muerto a la izquierda */}
+        <div className="reveal mt-24 border-t border-border" data-visible={visible}>
+          {testimonios.map((t, i) => (
+            <article
+              key={t.a}
+              className="group relative grid gap-6 border-b border-border py-12 md:grid-cols-[0.42fr_1fr] md:gap-12 md:py-16"
+            >
+              <span className="absolute bottom-0 left-0 h-px w-0 bg-primary transition-all duration-700 group-hover:w-full" />
+              <div>
+                <p className="eyebrow">{String(i + 1).padStart(2, "0")} — Voz</p>
+                <p className="font-display mt-4 text-2xl leading-tight text-muted-foreground transition-colors duration-500 group-hover:text-primary md:text-3xl">
+                  {t.pregunta}
+                </p>
+                <p className="mt-4 text-[11px] tracking-[0.2em] uppercase text-muted-foreground">
+                  {t.a}
+                </p>
+              </div>
+              <blockquote>
+                <p className="font-display text-3xl leading-[1.15] transition-transform duration-700 group-hover:translate-x-2 md:text-5xl">
+                  “{t.q}”
+                </p>
+              </blockquote>
+            </article>
+          ))}
         </div>
       </div>
     </section>
   );
 }
+
