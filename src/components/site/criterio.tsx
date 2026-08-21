@@ -35,11 +35,8 @@ export function Criterio() {
     () =>
       tools.map((t, i) => ({
         t,
-        left: 4 + ((i * 37) % 86),
-        top: 6 + ((i * 53) % 78),
-        rot: ((i * 47) % 17) - 8,
-        appear: 0.06 + (i / tools.length) * 0.34,
-        vanish: 0.5 + ((i * 7) % tools.length) / tools.length * 0.3,
+        // ordered fade-out: column by column, top to bottom
+        vanish: 0.18 + (i / tools.length) * 0.4,
       })),
     [],
   );
@@ -50,30 +47,32 @@ export function Criterio() {
     <section id="criterio" ref={ref} className="relative h-[400svh] border-t border-border">
       <div className="sticky top-0 flex h-svh items-center overflow-hidden">
         <div className="relative mx-auto h-full w-full max-w-[1400px] px-5 md:px-10">
-          {/* noise field */}
+          {/* ordered index of techniques, quietly dissolving */}
           <div
-            className="absolute inset-0"
-            style={{ opacity: 1 - clarity, transition: "opacity 300ms linear" }}
+            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+            style={{ opacity: 1 - clarity, transition: "opacity 400ms linear" }}
           >
-            {items.map((it, i) => {
-              const shown = progress > it.appear && progress < it.vanish;
-              return (
-                <span
-                  key={i}
-                  className="absolute border border-border bg-graphite px-3 py-2 text-[11px] tracking-[0.08em] text-muted-foreground"
-                  style={{
-                    left: `${it.left}%`,
-                    top: `${it.top}%`,
-                    transform: `rotate(${it.rot}deg) scale(${shown ? 1 : 0.85})`,
-                    opacity: shown ? 1 : 0,
-                    transition: "opacity 450ms ease, transform 550ms cubic-bezier(0.16,1,0.3,1)",
-                  }}
-                >
-                  {it.t}
-                </span>
-              );
-            })}
+            <div className="grid w-full max-w-5xl grid-cols-2 gap-x-10 gap-y-2 border-y border-border py-10 md:grid-cols-4">
+              {items.map((it, i) => {
+                const gone = progress > it.vanish;
+                return (
+                  <span
+                    key={i}
+                    className="text-[11px] tracking-[0.16em] uppercase text-muted-foreground"
+                    style={{
+                      opacity: gone ? 0.08 : 0.7,
+                      transform: gone ? "translateY(-4px)" : "none",
+                      transition:
+                        "opacity 700ms ease, transform 700ms cubic-bezier(0.16,1,0.3,1)",
+                    }}
+                  >
+                    {it.t}
+                  </span>
+                );
+              })}
+            </div>
           </div>
+
 
           <div className="relative flex h-full flex-col items-center justify-center text-center">
             <p className="eyebrow mb-8">02 — Técnica vs criterio</p>

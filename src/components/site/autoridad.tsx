@@ -1,5 +1,5 @@
 import { useReveal } from "@/hooks/use-reveal";
-import dani from "@/assets/dani.png.asset.json";
+import dani from "@/assets/dani-retrato.png.asset.json";
 
 const figures = [
   { n: "26", l: "años facilitando" },
