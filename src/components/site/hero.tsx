@@ -98,6 +98,16 @@ export function Hero() {
     <section id="top" className="relative min-h-svh overflow-hidden pt-16">
       <Lattice stage={stage} />
       <div className="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-[1400px] flex-col justify-center px-5 py-24 md:px-10">
+        <img
+          src={logo.url}
+          alt="Dani Jiménez"
+          className="mb-10 h-10 w-auto object-contain opacity-90 md:h-12"
+          style={{
+            opacity: stage >= 1 ? 0.9 : 0,
+            transition: "opacity 1400ms ease",
+          }}
+        />
+
         <p
           className="eyebrow"
           style={{
@@ -107,6 +117,7 @@ export function Hero() {
         >
           Facilitación · Formación de facilitadores
         </p>
+
 
         <h1
           className="font-display mt-6 text-[13vw] leading-[0.9] tracking-[0.02em] md:text-[7.5vw]"
