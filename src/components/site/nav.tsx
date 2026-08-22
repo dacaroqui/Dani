@@ -26,9 +26,9 @@ export function Nav() {
         solid ? "border-b border-border bg-background/85 backdrop-blur-md" : ""
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 md:px-10">
+      <nav className="mx-auto flex h-20 max-w-[1400px] items-center justify-between px-5 md:px-10">
         <a href="#top" className="flex items-center" aria-label="Dani Jiménez — inicio">
-          <img src={logo.url} alt="Dani Jiménez" className="h-6 w-auto object-contain md:h-7" />
+          <img src={logo.url} alt="Dani Jiménez" className="h-9 w-auto object-contain md:h-11" />
         </a>
 
         <div className="hidden items-center gap-9 md:flex">
