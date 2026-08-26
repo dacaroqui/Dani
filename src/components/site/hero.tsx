@@ -17,30 +17,15 @@ const OFF = { x: 250, y: 200 };
 
 const DEVIATION = `M${JUNCTION.x} ${JUNCTION.y} C ${JUNCTION.x + 40} ${JUNCTION.y}, ${OFF.x - 10} ${OFF.y + 70}, ${OFF.x} ${OFF.y}`;
 
-/**
- * La identidad se construye en tres actos:
- *   1. una D  →  2. una J  →  3. la unión de ambas: el símbolo-libro.
- */
-type Stroke = { d: string; len: number; accent?: boolean };
-
-const LETTER_D: Stroke[] = [
-  { d: "M196 186 L196 342", len: 156 },
-  { d: "M196 186 C258 190 264 250 250 292 C243 317 223 334 196 342", len: 230 },
+/** Símbolo-libro (D + J), trazado para revelarse progresivamente. */
+const SYMBOL: { d: string; len: number; accent?: boolean }[] = [
+  { d: "M204 206 L204 286 C204 306 224 312 250 330", len: 150 },
+  { d: "M296 206 L296 286 C296 306 276 312 250 330", len: 150 },
+  { d: "M222 214 C242 226 250 244 250 264 L250 330", len: 130 },
+  { d: "M278 214 C258 226 250 244 250 264", len: 70 },
+  { d: "M226 212 C238 216 246 224 250 236", len: 45, accent: true },
+  { d: "M274 212 C262 216 254 224 250 236", len: 45, accent: true },
 ];
-
-const LETTER_J: Stroke[] = [
-  { d: "M276 186 L326 186", len: 50 },
-  { d: "M308 186 L308 300 C308 331 281 345 258 330", len: 180 },
-];
-
-const UNION: Stroke[] = [
-  { d: "M252 200 L252 346", len: 146, accent: true },
-  { d: "M196 186 C216 190 240 194 252 200", len: 60 },
-  { d: "M308 186 C292 190 264 194 252 200", len: 60 },
-  { d: "M196 342 C214 351 240 352 252 346", len: 60 },
-  { d: "M258 330 C252 336 252 341 252 346", len: 20 },
-];
-
 
 function clamp01(v: number) {
   return Math.min(1, Math.max(0, v));
@@ -57,7 +42,7 @@ function RightNarrative({ p }: { p: number }) {
   const anomaly = p > 0.44;
   const pos = anomaly ? OFF : moved ? JUNCTION : START;
 
-  const descend = ramp(p, 0.92, 1);
+  const descend = ramp(p, 0.82, 1);
   const dotY = pos.y + descend * (VB_H + 40 - pos.y);
   const dotX = pos.x;
 
@@ -134,77 +119,28 @@ function RightNarrative({ p }: { p: number }) {
         style={{ transition: "stroke-dashoffset 1800ms cubic-bezier(0.16,1,0.3,1)" }}
       />
 
-      {/* Acto 1 — la D. Acto 2 — la J. Acto 3 — su unión: el símbolo. */}
-      {(() => {
-        const dT = (i: number) => ramp(p, 0.46 + i * 0.05, 0.58 + i * 0.05);
-        const jT = (i: number) => ramp(p, 0.6 + i * 0.04, 0.72 + i * 0.04);
-        const uT = (i: number) => ramp(p, 0.76 + i * 0.02, 0.88 + i * 0.02);
-        const union = ramp(p, 0.76, 0.94);
-        const dLabel = ramp(p, 0.5, 0.56) * (1 - ramp(p, 0.66, 0.74));
-        const jLabel = ramp(p, 0.64, 0.7) * (1 - ramp(p, 0.76, 0.82));
-
-        const draw = (s: Stroke, i: number, t: number) => (
-          <path
-            key={i}
-            d={s.d}
-            stroke={s.accent ? "var(--primary)" : "var(--foreground)"}
-            strokeWidth={s.accent ? 1.4 : 1.1}
-            opacity={(s.accent ? 0.8 : 0.42) * t}
-            strokeDasharray={s.len}
-            strokeDashoffset={s.len * (1 - t)}
-          />
-        );
-
-        return (
-          <g fill="none" strokeLinecap="round">
-            <g style={{ transform: `translateX(${union * 5}px)`, transition: "transform 900ms cubic-bezier(0.16,1,0.3,1)" }}>
-              {LETTER_D.map((s, i) => draw(s, i, dT(i)))}
-            </g>
-            <g style={{ transform: `translateX(${union * -5}px)`, transition: "transform 900ms cubic-bezier(0.16,1,0.3,1)" }}>
-              {LETTER_J.map((s, i) => draw(s, i, jT(i)))}
-            </g>
-            {UNION.map((s, i) => draw(s, i, uT(i)))}
-
-            <text
-              x="150"
-              y="372"
-              fill="var(--muted-foreground)"
-              fontSize="10"
-              letterSpacing="4"
-              opacity={dLabel * 0.8}
-            >
-              D
-            </text>
-            <text
-              x="330"
-              y="372"
-              fill="var(--muted-foreground)"
-              fontSize="10"
-              letterSpacing="4"
-              opacity={jLabel * 0.8}
-            >
-              J
-            </text>
-            <text
-              x="252"
-              y="392"
-              textAnchor="middle"
-              fill="var(--muted-foreground)"
-              fontSize="9"
-              letterSpacing="5"
-              opacity={ramp(p, 0.86, 0.94) * 0.7}
-            >
-              D + J
-            </text>
-          </g>
-        );
-      })()}
-
+      {/* el símbolo que nace de la intervención */}
+      <g fill="none" strokeLinecap="round">
+        {SYMBOL.map((s, i) => {
+          const t = ramp(p, 0.5 + i * 0.045, 0.68 + i * 0.045);
+          return (
+            <path
+              key={i}
+              d={s.d}
+              stroke={s.accent ? "var(--primary)" : "var(--foreground)"}
+              strokeWidth={s.accent ? 1.6 : 1.1}
+              opacity={(s.accent ? 0.85 : 0.3) * t}
+              strokeDasharray={s.len}
+              strokeDashoffset={s.len * (1 - t)}
+            />
+          );
+        })}
+      </g>
 
       {/* la línea continúa hacia la siguiente sección */}
       <line
         x1={OFF.x}
-        y1={346}
+        y1={330}
         x2={OFF.x}
         y2={VB_H + 40}
         stroke="var(--primary)"
