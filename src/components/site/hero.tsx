@@ -57,7 +57,7 @@ function RightNarrative({ p }: { p: number }) {
   const anomaly = p > 0.44;
   const pos = anomaly ? OFF : moved ? JUNCTION : START;
 
-  const descend = ramp(p, 0.82, 1);
+  const descend = ramp(p, 0.92, 1);
   const dotY = pos.y + descend * (VB_H + 40 - pos.y);
   const dotX = pos.x;
 
@@ -204,7 +204,7 @@ function RightNarrative({ p }: { p: number }) {
       {/* la línea continúa hacia la siguiente sección */}
       <line
         x1={OFF.x}
-        y1={330}
+        y1={346}
         x2={OFF.x}
         y2={VB_H + 40}
         stroke="var(--primary)"
