@@ -26,6 +26,16 @@ function Beat({
 export function Friccion() {
   return (
     <section id="friccion" className="relative border-t border-border">
+      {/* el hilo que viene del hero y sigue pensando hacia abajo */}
+      <div
+        className="pointer-events-none absolute top-0 hidden h-[38svh] w-px md:block"
+        style={{
+          left: "calc(50% + 24%)",
+          background: "linear-gradient(to bottom, var(--primary), transparent)",
+          opacity: 0.35,
+        }}
+        aria-hidden="true"
+      />
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <div className="flex min-h-[80svh] items-center">
           <Beat>
