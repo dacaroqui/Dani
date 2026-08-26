@@ -1,91 +1,178 @@
 import { useEffect, useRef, useState } from "react";
-import logo from "@/assets/logo-wide.png.asset.json";
 
 /**
- * Fricción consciente:
- * estructura → anomalía → observación → intervención → criterio.
- * La retícula es el método; el punto naranja es la intervención.
- * La narrativa avanza con el scroll: el lector provoca la fricción.
+ * Fricción consciente.
+ * Izquierda: la afirmación. Derecha: la estructura, la desviación
+ * y el símbolo oficial (D + J / libro) que emerge de esa intervención.
+ * Todo avanza con el scroll; la línea continúa hacia "01".
  */
 
-const COLS = 9;
-const ROWS = 5;
-const X0 = 60;
-const Y0 = 90;
-const STEP = 110;
+const VB_W = 400;
+const VB_H = 620;
 
 /** Waypoints of the orange dot inside the structure. */
-const START = { x: X0 + STEP, y: Y0 + STEP * 2 };
-const JUNCTION = { x: X0 + STEP * 5, y: Y0 + STEP * 2 };
-const OFF = { x: X0 + STEP * 6.6, y: Y0 + STEP * 0.75 };
+const START = { x: 50, y: 310 };
+const JUNCTION = { x: 200, y: 310 };
+const OFF = { x: 250, y: 200 };
 
-/** Scroll progress (0→1 across the tall hero track) at which each stage begins. */
-const THRESHOLDS = [0, 0.06, 0.16, 0.28, 0.4, 0.5, 0.58, 0.72, 0.84];
+const DEVIATION = `M${JUNCTION.x} ${JUNCTION.y} C ${JUNCTION.x + 40} ${JUNCTION.y}, ${OFF.x - 10} ${OFF.y + 70}, ${OFF.x} ${OFF.y}`;
 
-function stageFor(p: number) {
-  let s = 0;
-  for (let i = 0; i < THRESHOLDS.length; i++) if (p >= THRESHOLDS[i]) s = i;
-  return s;
+/** Símbolo-libro (D + J), trazado para revelarse progresivamente. */
+const SYMBOL: { d: string; len: number; accent?: boolean }[] = [
+  { d: "M204 206 L204 286 C204 306 224 312 250 330", len: 150 },
+  { d: "M296 206 L296 286 C296 306 276 312 250 330", len: 150 },
+  { d: "M222 214 C242 226 250 244 250 264 L250 330", len: 130 },
+  { d: "M278 214 C258 226 250 244 250 264", len: 70 },
+  { d: "M226 212 C238 216 246 224 250 236", len: 45, accent: true },
+  { d: "M274 212 C262 216 254 224 250 236", len: 45, accent: true },
+];
+
+function clamp01(v: number) {
+  return Math.min(1, Math.max(0, v));
 }
 
-function Structure({ stage, anomaly }: { stage: number; anomaly: boolean }) {
+function ramp(p: number, from: number, to: number) {
+  return clamp01((p - from) / (to - from));
+}
+
+function RightNarrative({ p }: { p: number }) {
+  const gridIn = p > 0.03;
+  const moved = p > 0.28;
+  const ring = p > 0.36 && p < 0.46;
+  const anomaly = p > 0.44;
+  const pos = anomaly ? OFF : moved ? JUNCTION : START;
+
+  const descend = ramp(p, 0.82, 1);
+  const dotY = pos.y + descend * (VB_H + 40 - pos.y);
+  const dotX = pos.x;
+
   return (
     <svg
-      viewBox="0 0 1000 620"
-      preserveAspectRatio="xMidYMid slice"
-      className="pointer-events-none absolute inset-0 h-full w-full"
+      viewBox={`0 0 ${VB_W} ${VB_H}`}
+      preserveAspectRatio="xMidYMid meet"
+      className="pointer-events-none h-full w-full"
       aria-hidden="true"
     >
-      <g stroke="var(--line)" strokeWidth="1" opacity="0.55">
-        {Array.from({ length: ROWS }).map((_, r) => {
-          // the row just above the junction is the one that quietly shifts
-          const shifted = anomaly && r === 1;
+      {/* retícula: la estructura */}
+      <g stroke="var(--line)" strokeWidth="1">
+        {Array.from({ length: 11 }).map((_, r) => {
+          const y = 60 + r * 50;
+          const shifted = anomaly && r === 4;
           return (
             <line
               key={`h${r}`}
-              x1={X0}
-              x2={1000 - X0}
-              y1={Y0 + r * STEP}
-              y2={Y0 + r * STEP}
+              x1={0}
+              x2={VB_W}
+              y1={y}
+              y2={y}
               style={{
-                opacity: stage >= 1 ? 1 : 0,
-                transform: shifted ? "translateY(-9px)" : "none",
-                transition: `opacity 1600ms ease ${r * 140}ms, transform 2200ms cubic-bezier(0.16,1,0.3,1)`,
+                opacity: gridIn ? 1 : 0,
+                transform: shifted ? "translateY(-7px)" : "none",
+                transition: `opacity 1400ms ease ${r * 90}ms, transform 2000ms cubic-bezier(0.16,1,0.3,1)`,
               }}
             />
           );
         })}
-        {Array.from({ length: COLS }).map((_, c) => {
-          const shifted = anomaly && c === 6;
+        {Array.from({ length: 9 }).map((_, c) => {
+          const x = c * 50;
+          const shifted = anomaly && c === 5;
           return (
             <line
               key={`v${c}`}
-              x1={X0 + c * STEP}
-              x2={X0 + c * STEP}
-              y1={Y0}
-              y2={Y0 + (ROWS - 1) * STEP}
+              x1={x}
+              x2={x}
+              y1={40}
+              y2={VB_H}
               style={{
-                opacity: stage >= 1 ? 1 : 0,
-                transform: shifted ? "translateX(11px)" : "none",
-                transition: `opacity 1600ms ease ${c * 110}ms, transform 2200ms cubic-bezier(0.16,1,0.3,1)`,
+                opacity: gridIn ? 1 : 0,
+                transform: shifted ? "translateX(9px)" : "none",
+                transition: `opacity 1400ms ease ${c * 90}ms, transform 2000ms cubic-bezier(0.16,1,0.3,1)`,
               }}
             />
           );
         })}
       </g>
 
-      {/* the trace the dot leaves once it abandons the expected path */}
+      {/* trayectoria esperada */}
+      <line
+        x1={START.x}
+        y1={START.y}
+        x2={JUNCTION.x}
+        y2={JUNCTION.y}
+        stroke="var(--primary)"
+        strokeWidth="1"
+        opacity="0.35"
+        strokeDasharray="150"
+        strokeDashoffset={moved ? 0 : 150}
+        style={{ transition: "stroke-dashoffset 1600ms cubic-bezier(0.22,1,0.36,1)" }}
+      />
+
+      {/* la desviación */}
       <path
-        d={`M${JUNCTION.x} ${JUNCTION.y} C ${JUNCTION.x + 90} ${JUNCTION.y}, ${OFF.x - 40} ${
-          OFF.y + 90
-        }, ${OFF.x} ${OFF.y}`}
+        d={DEVIATION}
         fill="none"
         stroke="var(--primary)"
         strokeWidth="1"
-        opacity="0.5"
-        strokeDasharray="360"
-        strokeDashoffset={anomaly ? 0 : 360}
-        style={{ transition: "stroke-dashoffset 2200ms cubic-bezier(0.16,1,0.3,1)" }}
+        opacity="0.55"
+        strokeDasharray="200"
+        strokeDashoffset={anomaly ? 0 : 200}
+        style={{ transition: "stroke-dashoffset 1800ms cubic-bezier(0.16,1,0.3,1)" }}
+      />
+
+      {/* el símbolo que nace de la intervención */}
+      <g fill="none" strokeLinecap="round">
+        {SYMBOL.map((s, i) => {
+          const t = ramp(p, 0.5 + i * 0.045, 0.68 + i * 0.045);
+          return (
+            <path
+              key={i}
+              d={s.d}
+              stroke={s.accent ? "var(--primary)" : "var(--foreground)"}
+              strokeWidth={s.accent ? 1.6 : 1.1}
+              opacity={(s.accent ? 0.85 : 0.3) * t}
+              strokeDasharray={s.len}
+              strokeDashoffset={s.len * (1 - t)}
+            />
+          );
+        })}
+      </g>
+
+      {/* la línea continúa hacia la siguiente sección */}
+      <line
+        x1={OFF.x}
+        y1={330}
+        x2={OFF.x}
+        y2={VB_H + 40}
+        stroke="var(--primary)"
+        strokeWidth="1"
+        opacity="0.4"
+        strokeDasharray={VB_H}
+        strokeDashoffset={VB_H * (1 - descend)}
+      />
+
+      {/* el punto: la intervención */}
+      <circle
+        cx={dotX}
+        cy={dotY}
+        r={anomaly ? 4.5 : 3.5}
+        fill="var(--primary)"
+        style={{
+          opacity: p > 0.18 ? 1 : 0,
+          transition:
+            "cx 2000ms cubic-bezier(0.22,1,0.36,1), r 800ms ease, opacity 800ms ease",
+        }}
+      />
+      <circle
+        cx={pos.x}
+        cy={pos.y}
+        r="13"
+        fill="none"
+        stroke="var(--primary)"
+        strokeWidth="1"
+        style={{
+          opacity: ring ? 0.4 : 0,
+          transition: "cx 2000ms cubic-bezier(0.22,1,0.36,1), opacity 800ms ease",
+        }}
       />
     </svg>
   );
@@ -98,7 +185,7 @@ export function Hero() {
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
-      setProgress(1);
+      setProgress(0.8);
       return;
     }
     let frame = 0;
@@ -109,7 +196,7 @@ export function Hero() {
       const rect = el.getBoundingClientRect();
       const total = rect.height - window.innerHeight;
       const p = total > 0 ? -rect.top / total : 1;
-      setProgress(Math.min(1, Math.max(0, p)));
+      setProgress(clamp01(p));
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -124,123 +211,71 @@ export function Hero() {
     };
   }, []);
 
-  const stage = stageFor(progress);
-  const moved = stage >= 4; // travelled along the grid line
-  const anomaly = stage >= 6; // left the expected trajectory
-  const pos = anomaly ? OFF : moved ? JUNCTION : START;
-
-  // near the end of the track the dot keeps going down and hands over to 01
-  const handoff = progress > 0.9;
-  const handoffT = handoff ? Math.min(1, (progress - 0.9) / 0.1) : 0;
+  const p = progress;
 
   return (
-    <section id="top" ref={trackRef} className="relative h-[320svh]">
-      <div className="sticky top-0 h-svh overflow-hidden pt-16">
-        <Structure stage={stage} anomaly={anomaly} />
-
-        {/* the orange dot lives in the same coordinate space as the structure */}
-        <svg
-          viewBox="0 0 1000 620"
-          preserveAspectRatio="xMidYMid slice"
-          className="pointer-events-none absolute inset-0 h-full w-full"
-          aria-hidden="true"
-        >
-          <circle
-            cx={pos.x}
-            cy={pos.y}
-            r={anomaly ? 5 : 3.5}
-            fill="var(--primary)"
-            style={{
-              opacity: stage >= 3 ? Math.max(0, 1 - handoffT * 1.6) : 0,
-              transform: `translateY(${handoffT * 520}px)`,
-              transition:
-                "cx 2600ms cubic-bezier(0.22,1,0.36,1), cy 2200ms cubic-bezier(0.16,1,0.3,1), r 900ms ease, opacity 900ms ease",
-            }}
-          />
-          <circle
-            cx={pos.x}
-            cy={pos.y}
-            r="14"
-            fill="none"
-            stroke="var(--primary)"
-            strokeWidth="1"
-            style={{
-              opacity: stage === 5 ? 0.45 : 0,
-              transform: `translateY(${handoffT * 520}px)`,
-              transition:
-                "cx 2600ms cubic-bezier(0.22,1,0.36,1), cy 2200ms ease, opacity 900ms ease",
-            }}
-          />
-        </svg>
-
-        <div className="relative mx-auto flex h-[calc(100svh-4rem)] max-w-[1400px] flex-col justify-center px-5 py-24 md:px-10">
-          <img
-            src={logo.url}
-            alt="Dani Jiménez"
-            className="h-8 w-auto object-contain md:h-10"
-            style={{ opacity: stage >= 1 ? 1 : 0, transition: "opacity 1400ms ease" }}
-          />
-
-          <p
-            className="eyebrow mt-10"
-            style={{ opacity: stage >= 1 ? 1 : 0, transition: "opacity 1400ms ease 200ms" }}
-          >
-            Facilitación · Formación de facilitadores
-          </p>
-
-          <h1
-            className="font-display mt-8 max-w-[16ch] text-[13vw] leading-[0.95] tracking-[0.01em] md:max-w-[13ch] md:text-[6.4vw]"
-            style={{
-              opacity: stage >= 2 ? 1 : 0,
-              transform: stage >= 2 ? "none" : "translateY(24px)",
-              transition: "opacity 1600ms ease, transform 1600ms cubic-bezier(0.16,1,0.3,1)",
-            }}
-          >
-            Quizás no necesitas otra dinámica.
-          </h1>
-
-          <p
-            className="mt-12 max-w-xl text-lg leading-snug text-muted-foreground md:text-2xl"
-            style={{
-              opacity: stage >= 7 ? 1 : 0,
-              transform: stage >= 7 ? "none" : "translateY(14px)",
-              transition: "opacity 1400ms ease, transform 1400ms cubic-bezier(0.16,1,0.3,1)",
-            }}
-          >
-            Quizás necesitas entender <span className="text-primary">por qué</span> sigues usando
-            las mismas.
-          </p>
-
-          <div
-            className="mt-14 flex flex-col items-start gap-8"
-            style={{
-              opacity: stage >= 8 ? 1 : 0,
-              transform: stage >= 8 ? "none" : "translateY(12px)",
-              transition: "opacity 1400ms ease, transform 1400ms cubic-bezier(0.16,1,0.3,1)",
-            }}
-          >
-            <div className="flex items-center gap-5">
-              <span className="h-px w-12 bg-primary" />
-              <p className="font-display text-2xl md:text-4xl">Facilitación con criterio.</p>
-            </div>
-
-            <a
-              href="#friccion"
-              className="group inline-flex items-center gap-4 border border-border px-6 py-4 text-xs tracking-[0.22em] uppercase transition-colors hover:border-primary hover:text-primary"
+    <section id="top" ref={trackRef} className="relative h-[340svh]">
+      <div className="sticky top-0 h-svh overflow-hidden pt-20">
+        <div className="mx-auto grid h-[calc(100svh-5rem)] max-w-[1400px] grid-cols-1 items-center gap-10 px-5 md:grid-cols-[1.05fr_0.95fr] md:px-10">
+          <div className="flex flex-col justify-center py-16">
+            <p
+              className="eyebrow"
+              style={{ opacity: p > 0.03 ? 1 : 0, transition: "opacity 1200ms ease" }}
             >
-              Cuestiona cómo estás facilitando
-              <span className="transition-transform duration-500 group-hover:translate-x-2">→</span>
-            </a>
+              Facilitación · Formación de facilitadores
+            </p>
+
+            <h1
+              className="font-display mt-8 max-w-[15ch] text-[12vw] leading-[0.95] tracking-[0.01em] md:text-[5.4vw]"
+              style={{
+                opacity: p > 0.1 ? 1 : 0,
+                transform: p > 0.1 ? "none" : "translateY(22px)",
+                transition: "opacity 1500ms ease, transform 1500ms cubic-bezier(0.16,1,0.3,1)",
+              }}
+            >
+              Quizás no necesitas otra dinámica.
+            </h1>
+
+            <p
+              className="mt-12 max-w-xl text-lg leading-snug text-muted-foreground md:text-2xl"
+              style={{
+                opacity: p > 0.58 ? 1 : 0,
+                transform: p > 0.58 ? "none" : "translateY(14px)",
+                transition: "opacity 1300ms ease, transform 1300ms cubic-bezier(0.16,1,0.3,1)",
+              }}
+            >
+              Quizás necesitas entender <span className="text-primary">por qué</span> sigues usando
+              las mismas.
+            </p>
+
+            <div
+              className="mt-14"
+              style={{
+                opacity: p > 0.72 ? 1 : 0,
+                transform: p > 0.72 ? "none" : "translateY(12px)",
+                transition: "opacity 1300ms ease, transform 1300ms cubic-bezier(0.16,1,0.3,1)",
+              }}
+            >
+              <a
+                href="#friccion"
+                className="group inline-flex items-center gap-4 border border-border px-6 py-4 text-xs tracking-[0.22em] uppercase transition-colors hover:border-primary hover:text-primary"
+              >
+                Cuestiona cómo estás facilitando
+                <span className="transition-transform duration-500 group-hover:translate-x-2">
+                  →
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div className="relative hidden h-full items-center md:flex">
+            <RightNarrative p={p} />
           </div>
         </div>
 
-        {/* scroll hint: the reader drives the story */}
         <p
-          className="eyebrow absolute bottom-8 left-1/2 -translate-x-1/2"
-          style={{
-            opacity: stage < 4 ? 0.7 : 0,
-            transition: "opacity 900ms ease",
-          }}
+          className="eyebrow absolute bottom-8 left-5 md:left-10"
+          style={{ opacity: p < 0.25 ? 0.7 : 0, transition: "opacity 800ms ease" }}
         >
           Desliza para observar
         </p>
