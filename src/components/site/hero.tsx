@@ -17,15 +17,30 @@ const OFF = { x: 250, y: 200 };
 
 const DEVIATION = `M${JUNCTION.x} ${JUNCTION.y} C ${JUNCTION.x + 40} ${JUNCTION.y}, ${OFF.x - 10} ${OFF.y + 70}, ${OFF.x} ${OFF.y}`;
 
-/** Símbolo-libro (D + J), trazado para revelarse progresivamente. */
-const SYMBOL: { d: string; len: number; accent?: boolean }[] = [
-  { d: "M204 206 L204 286 C204 306 224 312 250 330", len: 150 },
-  { d: "M296 206 L296 286 C296 306 276 312 250 330", len: 150 },
-  { d: "M222 214 C242 226 250 244 250 264 L250 330", len: 130 },
-  { d: "M278 214 C258 226 250 244 250 264", len: 70 },
-  { d: "M226 212 C238 216 246 224 250 236", len: 45, accent: true },
-  { d: "M274 212 C262 216 254 224 250 236", len: 45, accent: true },
+/**
+ * La identidad se construye en tres actos:
+ *   1. una D  →  2. una J  →  3. la unión de ambas: el símbolo-libro.
+ */
+type Stroke = { d: string; len: number; accent?: boolean };
+
+const LETTER_D: Stroke[] = [
+  { d: "M196 186 L196 342", len: 156 },
+  { d: "M196 186 C258 190 264 250 250 292 C243 317 223 334 196 342", len: 230 },
 ];
+
+const LETTER_J: Stroke[] = [
+  { d: "M276 186 L326 186", len: 50 },
+  { d: "M308 186 L308 300 C308 331 281 345 258 330", len: 180 },
+];
+
+const UNION: Stroke[] = [
+  { d: "M252 200 L252 346", len: 146, accent: true },
+  { d: "M196 186 C216 190 240 194 252 200", len: 60 },
+  { d: "M308 186 C292 190 264 194 252 200", len: 60 },
+  { d: "M196 342 C214 351 240 352 252 346", len: 60 },
+  { d: "M258 330 C252 336 252 341 252 346", len: 20 },
+];
+
 
 function clamp01(v: number) {
   return Math.min(1, Math.max(0, v));
