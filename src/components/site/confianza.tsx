@@ -58,7 +58,7 @@ export function Confianza() {
               <div className="absolute -right-4 -bottom-6 hidden h-32 w-px bg-primary md:block" />
             </div>
             <p className="mt-6 text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
-              Dani Jiménez — observación como método
+              Dani Jiménez — deformación con criterio
             </p>
             <Link
               to="/sobre-dani"

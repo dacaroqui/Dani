@@ -7,7 +7,7 @@ export const Route = createFileRoute("/deformacion")({
   head: () => ({
     meta: [
       { title },
-      { name: "description", content: "Deformación auténtica: anotación, no centro. El libro y el hilo." },
+      { name: "description", content: "Deformación auténtica: el hilo que recorre el trabajo. El libro acompaña." },
     ],
   }),
   component: DeformacionPage,

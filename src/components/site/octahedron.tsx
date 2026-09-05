@@ -249,9 +249,6 @@ export function Octahedron({ className = "" }: { className?: string }) {
         aria-label="Octaedro interactivo: arrastra o usa las flechas para girarlo."
         className="h-full w-full cursor-grab touch-none active:cursor-grabbing"
       />
-      <p className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 text-[10px] tracking-[0.2em] text-muted-foreground uppercase">
-        Arrastra para girar
-      </p>
     </div>
   );
 }

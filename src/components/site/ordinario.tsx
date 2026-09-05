@@ -30,7 +30,6 @@ export function Ordinario() {
           <div className="grid-field absolute inset-0 opacity-70" />
         </div>
       </div>
-      <p className="eyebrow absolute bottom-8 left-5 md:left-10">Desliza para observar</p>
     </section>
   );
 }

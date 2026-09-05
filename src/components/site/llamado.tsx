@@ -1,6 +1,5 @@
 import { useReveal } from "@/hooks/use-reveal";
 import { Octahedron } from "@/components/site/octahedron";
-import { site } from "@/content";
 
 export function Llamado() {
   const { ref, visible } = useReveal<HTMLElement>(0.15);
@@ -14,7 +13,7 @@ export function Llamado() {
             Todo lo importante ocurre en una interacción.
           </h2>
           <p className="mt-8 max-w-md text-base text-muted-foreground md:text-lg">
-            Fuera, la jaula. Dentro, el huso. {site.axis.join(" → ")}.
+            Misma figura. Distintas perspectivas. La interacción la deforma.
           </p>
         </div>
         <Octahedron className="mx-auto h-[58vw] max-h-[460px] w-full max-w-[460px] md:h-[420px]" />

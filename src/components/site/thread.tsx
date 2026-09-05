@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-/** Hilo fino de lectura. Deformación en una sola línea. */
+/** Hilo fino de lectura. Sin leyenda: el riel no habla. */
 export function Thread() {
   const [p, setP] = useState(0);
 
@@ -31,12 +31,6 @@ export function Thread() {
           className="absolute -left-[3px] h-[7px] w-[7px] rounded-full bg-primary"
           style={{ top: `calc(${p * 100}% - 3px)` }}
         />
-        <p
-          className="absolute top-1/2 left-4 -translate-y-1/2 whitespace-nowrap text-[10px] tracking-[0.14em] text-muted-foreground"
-          style={{ opacity: p > 0.12 && p < 0.9 ? 0.65 : 0, transition: "opacity 500ms ease" }}
-        >
-          Deformación — anotación, no centro
-        </p>
       </div>
     </div>
   );
