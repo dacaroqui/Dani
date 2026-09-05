@@ -11,19 +11,15 @@ export function Transformacion() {
         <h2 className="font-display mt-6 max-w-3xl text-4xl leading-tight md:text-7xl">
           Un recorrido corto. No cinco silos.
         </h2>
-        <div className="relative mt-20 md:pl-10">
-          <div className="absolute top-0 bottom-0 left-0 hidden w-px bg-border md:block" />
+        <div className="mt-16 grid grid-cols-3 gap-3 md:gap-6">
           {pathSteps.map((s) => (
             <div
               key={s.name}
-              className="group relative grid gap-4 border-b border-border py-10 md:grid-cols-[120px_1fr_1fr] md:items-baseline md:gap-10"
+              className="rounded-2xl border border-border bg-card p-4 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] md:p-8"
             >
-              <span className="absolute -left-[7px] top-12 hidden h-[7px] w-[7px] rounded-full bg-border transition-colors duration-500 group-hover:bg-primary md:block" />
               <p className="eyebrow">{s.n}</p>
-              <h3 className="font-display text-3xl leading-tight transition-colors duration-500 group-hover:text-primary md:text-5xl">
-                {s.name}
-              </h3>
-              <p className="max-w-md text-sm leading-relaxed text-muted-foreground md:text-base">{s.text}</p>
+              <h3 className="font-display mt-3 text-base leading-tight md:text-3xl">{s.name}</h3>
+              <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground md:text-sm">{s.text}</p>
             </div>
           ))}
         </div>

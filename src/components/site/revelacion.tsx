@@ -78,11 +78,14 @@ export function Revelacion() {
                     return (
                       <span
                         key={i}
-                        className="text-[11px] tracking-[0.16em] text-muted-foreground uppercase"
+                        className={`text-[11px] tracking-[0.16em] uppercase ${
+                          gone ? "text-muted-foreground" : "text-foreground"
+                        }`}
                         style={{
-                          opacity: gone ? 0.08 : 0.75,
+                          opacity: gone ? 0.22 : 1,
                           transform: gone ? "translateY(-4px)" : "none",
-                          transition: "opacity 700ms ease, transform 700ms cubic-bezier(0.16,1,0.3,1)",
+                          transition:
+                            "opacity 700ms ease, color 700ms ease, transform 700ms cubic-bezier(0.16,1,0.3,1)",
                         }}
                       >
                         {it.t}

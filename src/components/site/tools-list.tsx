@@ -1,10 +1,13 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { tools } from "@/content";
+import { useKeepInView } from "@/hooks/use-keep-in-view";
 
 /** Lista vertical de producción: filas, divisores, acento verde + punto. */
 export function ToolsList() {
   const [open, setOpen] = useState(tools[0]?.id ?? "");
   const current = tools.find((t) => t.id === open) ?? tools[0];
+  const panelRef = useRef<HTMLElement>(null);
+  useKeepInView(panelRef, open);
 
   return (
     <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
@@ -32,7 +35,7 @@ export function ToolsList() {
         })}
       </ul>
       {current ? (
-        <article>
+        <article ref={panelRef} className="lg:sticky lg:top-28">
           <h3 className="font-display text-3xl md:text-4xl">{current.name}</h3>
           <dl className="mt-8 space-y-6">
             <div>

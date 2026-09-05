@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { englishProducts, interaccionProducts, type Product, type ProductLine } from "@/content";
+import { useKeepInView } from "@/hooks/use-keep-in-view";
 
 const lineMeta: Record<
   ProductLine,
@@ -22,14 +23,19 @@ function Card({
   open: boolean;
   onToggle: () => void;
 }) {
+  const ref = useRef<HTMLButtonElement>(null);
+  useKeepInView(ref, open);
+
   return (
     <button
+      ref={ref}
       type="button"
       aria-expanded={open}
       onClick={onToggle}
       className={`group w-full text-left ${cardShell} ${open ? "border-primary" : ""}`}
+      style={{ overflowAnchor: open ? "auto" : "none" }}
     >
-      <p className={`eyebrow ${product.line === "en" ? "text-teal" : "text-ochre"}`}>
+      <p className={`eyebrow ${product.line === "en" ? "text-teal" : "text-primary"}`}>
         {product.line === "en" ? "English" : "Interacciones"}
       </p>
       <h3 className="mt-4 text-xl leading-tight md:text-2xl">{product.title}</h3>
@@ -75,7 +81,7 @@ function Column({
   const meta = lineMeta[line];
   return (
     <div>
-      <p className={`eyebrow ${line === "en" ? "text-teal" : "text-ochre"}`}>{meta.kicker}</p>
+      <p className={`eyebrow ${line === "en" ? "text-teal" : "text-primary"}`}>{meta.kicker}</p>
       <div className="mt-6 grid gap-4">
         {products.map((p) => (
           <Card key={p.id} product={p} open={openId === p.id} onToggle={() => onToggle(p.id)} />

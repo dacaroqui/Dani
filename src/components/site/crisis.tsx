@@ -1,39 +1,24 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useReveal } from "@/hooks/use-reveal";
+import { useKeepInView } from "@/hooks/use-keep-in-view";
 import { scenarios } from "@/content";
-
-const CX = 210;
-const CY = 200;
-const R = 150;
-const TILT = 0.72;
 
 export function Crisis() {
   const { ref, visible } = useReveal<HTMLElement>(0.15);
   const [active, setActive] = useState<string | null>(scenarios[0]?.id ?? null);
   const [hover, setHover] = useState<string | null>(null);
+  const panelRef = useRef<HTMLElement>(null);
+  const current = scenarios.find((n) => n.id === (hover ?? active)) ?? scenarios[0];
+  useKeepInView(panelRef, active);
 
   const nodes = useMemo(
     () =>
-      scenarios.map((s, i) => {
-        const a = (i / scenarios.length) * Math.PI * 2 - Math.PI / 2;
-        const x3 = Math.cos(a) * R;
-        const z3 = Math.sin(a) * R;
-        const y3 = z3 * Math.sin(TILT);
-        const z = z3 * Math.cos(TILT);
-        const persp = 280 / (280 + z);
-        return {
-          ...s,
-          x: CX + x3 * persp,
-          y: CY + y3 * persp,
-          z,
-          persp,
-        };
-      }),
+      scenarios.map((s, i) => ({
+        ...s,
+        yaw: (i / scenarios.length) * 360,
+      })),
     [],
   );
-
-  const ordered = useMemo(() => [...nodes].sort((a, b) => a.z - b.z), [nodes]);
-  const current = nodes.find((n) => n.id === (hover ?? active)) ?? nodes[0];
 
   return (
     <section id="crisis" ref={ref} className="border-t border-border">
@@ -49,113 +34,81 @@ export function Crisis() {
           </p>
         </div>
 
-        <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <svg
-            viewBox="0 0 420 400"
-            className="mx-auto w-full max-w-[520px]"
-            role="group"
-            aria-label="Red de escenarios alrededor de la interacción"
+        <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+          <div
+            className="relative mx-auto h-[min(68vw,520px)] w-full max-w-[560px]"
+            style={{ perspective: "920px" }}
           >
-            <ellipse
-              cx={CX}
-              cy={CY}
-              rx={R}
-              ry={R * Math.sin(TILT)}
-              fill="none"
-              stroke="var(--color-border)"
-              strokeDasharray="3 5"
-            />
-            {ordered.map((n) => {
-              const lit = n.id === (hover ?? active);
-              return (
-                <line
-                  key={`l-${n.id}`}
-                  x1={CX}
-                  y1={CY}
-                  x2={n.x}
-                  y2={n.y}
-                  stroke={lit ? "var(--primary)" : "var(--color-border)"}
-                  strokeWidth={(lit ? 1.6 : 1) * n.persp}
-                  opacity={0.45 + n.persp * 0.45}
-                />
-              );
-            })}
-            <circle
-              cx={CX}
-              cy={CY}
-              r={34}
-              fill="var(--color-background)"
-              stroke="var(--primary)"
-              strokeWidth="1.4"
-            />
-            <text
-              x={CX}
-              y={CY}
-              textAnchor="middle"
-              dominantBaseline="middle"
-              fill="var(--primary)"
-              fontSize="9"
-              letterSpacing="0.12em"
+            <div
+              className="crisis-stage absolute inset-0"
+              style={{ transformStyle: "preserve-3d", transform: "rotateX(62deg)" }}
             >
-              INTERACCIÓN
-            </text>
-            {ordered.map((n) => {
-              const lit = n.id === (hover ?? active);
-              const r = (lit ? 10 : 6.5) * n.persp;
-              return (
-                <g key={n.id}>
-                  <ellipse
-                    cx={n.x + 1}
-                    cy={n.y + 7 * n.persp}
-                    rx={r * 1.4}
-                    ry={r * 0.35}
-                    fill="oklch(0 0 0 / 0.35)"
-                  />
-                  <circle
-                    cx={n.x}
-                    cy={n.y}
-                    r={r}
-                    fill={lit ? "var(--primary)" : "var(--color-background)"}
-                    stroke="var(--primary)"
-                    strokeWidth={lit ? 0 : 1.2}
-                    className="cursor-pointer outline-none"
-                    role="button"
-                    tabIndex={0}
+              <div
+                className="absolute top-1/2 left-1/2 h-[72%] w-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-border"
+                style={{ transform: "rotateX(90deg) translateZ(-8px)" }}
+              />
+              <div
+                className="absolute top-1/2 left-1/2 h-[58%] w-[58%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,oklch(0.84_0.21_142/0.12),transparent_68%)]"
+                style={{ transform: "rotateX(90deg) translateZ(-18px)" }}
+              />
+
+              {nodes.map((n) => {
+                const lit = n.id === (hover ?? active);
+                return (
+                  <button
+                    key={n.id}
+                    type="button"
                     aria-pressed={active === n.id}
                     aria-label={n.label}
+                    onMouseDown={(e) => e.preventDefault()}
                     onClick={() => setActive(n.id)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        setActive(n.id);
-                      }
-                    }}
                     onMouseEnter={() => setHover(n.id)}
                     onMouseLeave={() => setHover(null)}
                     onFocus={() => setHover(n.id)}
                     onBlur={() => setHover(null)}
-                  />
-                  <text
-                    x={n.x}
-                    y={n.y + (n.y >= CY ? 18 : -14) * n.persp}
-                    textAnchor="middle"
-                    fill={lit ? "var(--foreground)" : "var(--muted-foreground)"}
-                    fontSize={7.5 * n.persp}
-                    className="pointer-events-none"
-                    opacity={0.55 + n.persp * 0.45}
+                    className="absolute top-1/2 left-1/2 outline-none"
+                    style={{
+                      transform: `rotateY(${n.yaw}deg) translateZ(160px)`,
+                      transformStyle: "preserve-3d",
+                    }}
                   >
-                    {n.short}
-                  </text>
-                </g>
-              );
-            })}
-          </svg>
+                    <span
+                      className={`block h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full md:h-5 md:w-5 ${
+                        lit ? "bg-primary" : "border border-primary bg-background"
+                      }`}
+                      style={{
+                        boxShadow: lit ? "0 10px 24px oklch(0.84 0.21 142 / 0.45)" : "0 8px 16px oklch(0 0 0 / 0.45)",
+                        transform: "rotateX(-62deg)",
+                      }}
+                    />
+                    <span
+                      className={`absolute top-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] tracking-[0.14em] uppercase md:text-xs ${
+                        lit ? "text-foreground" : "text-muted-foreground"
+                      }`}
+                      style={{ transform: "rotateX(-62deg)" }}
+                    >
+                      {n.short}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
 
-          <div className="border border-border bg-background p-8 transition-colors hover:bg-graphite md:p-10">
+            <div className="pointer-events-none absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
+              <div className="flex h-20 w-20 items-center justify-center rounded-full border border-primary bg-background md:h-24 md:w-24">
+                <p className="text-[9px] tracking-[0.16em] text-primary uppercase">Interacción</p>
+              </div>
+            </div>
+          </div>
+
+          <article
+            ref={panelRef}
+            className="rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] lg:sticky lg:top-28 md:p-10"
+          >
             <p className="eyebrow">Escenario</p>
             <h3 className="font-display mt-4 text-3xl md:text-4xl">{current?.label}</h3>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">{current?.text}</p>
-          </div>
+          </article>
         </div>
       </div>
     </section>
