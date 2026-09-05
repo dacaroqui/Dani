@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout, PageIntro } from "@/components/site/layout";
 import dani from "@/assets/dani-retrato.png.asset.json";
+import { onAssetError } from "@/lib/asset";
 import { figures, site } from "@/content";
 
 const title = "Sobre Dani Jiménez";
@@ -30,6 +31,7 @@ function SobreDaniPage() {
             alt="Retrato de Dani Jiménez"
             className="w-full object-cover"
             style={{ clipPath: "polygon(0 0, 100% 5%, 100% 100%, 0 95%)" }}
+            onError={(e) => onAssetError(e.currentTarget, dani.url)}
           />
           <div>
             <div className="grid grid-cols-3 gap-4 border-y border-border py-8">

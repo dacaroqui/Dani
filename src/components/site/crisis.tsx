@@ -81,7 +81,7 @@ export function Crisis() {
                     fill={lit ? "var(--primary)" : "var(--color-graphite-soft)"}
                     stroke="var(--primary)"
                     strokeWidth={lit ? 0 : 1}
-                    className="cursor-pointer transition-all duration-300"
+                    className="cursor-pointer outline-none transition-all duration-300"
                     role="button"
                     tabIndex={0}
                     aria-pressed={active === n.id}
@@ -106,7 +106,7 @@ export function Crisis() {
                     fontSize="8"
                     className="pointer-events-none"
                   >
-                    {n.label}
+                    {n.short}
                   </text>
                 </g>
               );

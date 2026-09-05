@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import logo from "@/assets/logo-wide.png.asset.json";
 import { navLinks } from "@/content";
+import { onAssetError } from "@/lib/asset";
 
 export function Nav() {
   const [solid, setSolid] = useState(false);
@@ -29,7 +30,12 @@ export function Nav() {
     >
       <nav className="mx-auto flex h-20 max-w-[1400px] items-center justify-between px-5 md:px-10">
         <Link to="/" className="flex items-center" aria-label="Dani Jiménez — inicio">
-          <img src={logo.url} alt="Dani Jiménez" className="h-9 w-auto object-contain md:h-11" />
+          <img
+            src={logo.url}
+            alt="Dani Jiménez"
+            className="h-9 w-auto object-contain md:h-11"
+            onError={(e) => onAssetError(e.currentTarget, logo.url)}
+          />
         </Link>
 
         <div className="hidden items-center gap-8 lg:flex">

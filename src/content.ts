@@ -159,6 +159,7 @@ export const tools: Tool[] = [
 
 export type Scenario = {
   id: string;
+  short: string;
   label: string;
   text: string;
 };
@@ -166,41 +167,49 @@ export type Scenario = {
 export const scenarios: Scenario[] = [
   {
     id: "silencio",
+    short: "Silencio",
     label: "La sala se calla",
     text: "Nadie responde. El plan pedía lluvia de ideas. ¿Empujas otra pregunta o dejas que el silencio trabaje?",
   },
   {
     id: "monopolio",
+    short: "Monopolio",
     label: "Alguien monopoliza",
     text: "Una voz llena el espacio. El resto asiente. ¿Cortas, redistribuyes o dejas que el grupo se haga cargo?",
   },
   {
     id: "conflicto",
+    short: "Conflicto",
     label: "Estalla un conflicto",
     text: "Dos personas se tensan. El resto mira. Aquí no hay dinámica que tape lo que acaba de aparecer.",
   },
   {
     id: "energia",
+    short: "Energía",
     label: "La energía cae",
     text: "Son las cuatro. El contenido sigue. Un energizer taparía el síntoma. ¿Eso es intervenir o huir?",
   },
   {
     id: "guion",
+    short: "Plan",
     label: "El plan se rompe",
     text: "Lo que trajiste ya no sirve. El cliente mira el reloj. Criterio es saber qué soltar.",
   },
   {
     id: "pedido",
+    short: "Pedido",
     label: "Piden una dinámica",
     text: "«¿Tienes algo para romper el hielo?» A veces la respuesta correcta es no.",
   },
   {
     id: "tiempo",
+    short: "Tiempo",
     label: "Se acaba el tiempo",
     text: "Queda el cierre y sobran tres ejercicios. Cerrar bien es una intervención. Completar el guion, no.",
   },
   {
     id: "pregunta",
+    short: "Pregunta",
     label: "La pregunta no funciona",
     text: "Reformular no es rendirse. Es leer que esa puerta no abre y buscar otra.",
   },

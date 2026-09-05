@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useReveal } from "@/hooks/use-reveal";
 import dani from "@/assets/dani-retrato.png.asset.json";
+import { onAssetError } from "@/lib/asset";
 import { figures, site } from "@/content";
 
 export function Confianza() {
@@ -16,13 +17,13 @@ export function Confianza() {
             alt="Retrato de Dani Jiménez"
             className="w-full object-cover"
             style={{ clipPath: "polygon(0 0, 100% 5%, 100% 100%, 0 95%)" }}
+            onError={(e) => onAssetError(e.currentTarget, dani.url)}
           />
         </div>
 
         <div className="reveal" data-visible={visible} style={{ transitionDelay: "80ms" }}>
           <p className="eyebrow">03 — Confianza</p>
-          <p className="mt-4 text-sm tracking-[0.2em] text-primary uppercase">{site.name}</p>
-          <h2 className="font-display mt-3 text-5xl leading-[1.02] md:text-7xl">{site.name}</h2>
+          <h2 className="font-display mt-4 text-5xl leading-[1.02] md:text-7xl">{site.name}</h2>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground md:text-lg">
             26 años, 6 países. Forma a quienes sostienen grupos: no para entregar más herramientas,
             sino para devolver el criterio de decidir en el momento en que la sala se sale del plan.
