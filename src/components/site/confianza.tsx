@@ -69,23 +69,36 @@ export function Confianza() {
           </div>
         </div>
 
-        <div className="reveal mt-24 grid gap-px border border-border bg-border md:grid-cols-2" data-visible={visible}>
+        <div className="reveal mt-24 grid gap-5 md:grid-cols-2" data-visible={visible}>
           {testimonios.map((t, i) => (
             <article
-              key={t.a}
-              className="group relative bg-background p-8 transition-colors duration-500 hover:bg-graphite md:p-10"
+              key={t.name}
+              className="group relative overflow-hidden rounded-2xl border border-border bg-card p-7 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors duration-500 hover:bg-graphite md:p-9"
             >
-              <span className="absolute bottom-0 left-0 h-px w-0 bg-primary transition-all duration-700 group-hover:w-full" />
-              <p className="eyebrow">
-                {String(i + 1).padStart(2, "0")} — Voz
-              </p>
-              <p className="font-display mt-4 text-2xl leading-tight text-muted-foreground transition-colors duration-500 group-hover:text-primary md:text-3xl">
-                {t.pregunta}
-              </p>
-              <blockquote className="mt-6">
-                <p className="text-lg leading-snug md:text-xl">“{t.q}”</p>
-              </blockquote>
-              <p className="mt-6 text-[11px] tracking-[0.2em] text-muted-foreground uppercase">{t.a}</p>
+              <div className="flex items-start gap-5">
+                <img
+                  src={t.photo}
+                  alt={t.name}
+                  width={80}
+                  height={80}
+                  loading="lazy"
+                  className="h-16 w-16 shrink-0 rounded-full object-cover ring-1 ring-border md:h-20 md:w-20"
+                />
+                <div className="min-w-0">
+                  <p className="eyebrow">
+                    {String(i + 1).padStart(2, "0")} — Voz
+                  </p>
+                  <p className="font-display mt-3 text-xl leading-tight text-muted-foreground transition-colors duration-500 group-hover:text-primary md:text-2xl">
+                    {t.pregunta}
+                  </p>
+                  <blockquote className="mt-5">
+                    <p className="text-base leading-snug md:text-lg">“{t.q}”</p>
+                  </blockquote>
+                  <p className="mt-5 text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
+                    {t.name} — {t.a}
+                  </p>
+                </div>
+              </div>
             </article>
           ))}
         </div>

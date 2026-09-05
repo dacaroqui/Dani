@@ -343,11 +343,15 @@ export const testimonios = [
   {
     pregunta: "¿Y si el problema no fuera la dinámica?",
     q: "Dejé de buscar dinámicas nuevas. Empecé a preguntarme para qué usaba las de siempre.",
+    name: "Camila R.",
     a: "Facilitadora, Bogotá",
+    photo: "/voces/camila.png",
   },
   {
     pregunta: "¿Qué pasa cuando la sala no responde?",
     q: "Nos enseñó a leer la sala. Eso no estaba en ningún manual que hubiéramos comprado.",
+    name: "Elena M.",
     a: "Responsable de aprendizaje, Madrid",
+    photo: "/voces/elena.png",
   },
 ] as const;

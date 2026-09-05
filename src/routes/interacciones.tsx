@@ -19,7 +19,7 @@ function InteraccionesPage() {
     <SiteLayout>
       <main>
         <PageIntro
-          eyebrow="Interacciones · ocre → verde"
+          eyebrow="Interacciones"
           title="Intervenir en la sala, no decorarla."
           lede="Deformación es el hilo. Los productos son puertas para diagnosticar, practicar y desarrollar criterio."
         />

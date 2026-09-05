@@ -10,6 +10,9 @@ const lineMeta: Record<
   ix: { kicker: "Interacciones", title: "Interacciones", to: "/interacciones" },
 };
 
+const cardShell =
+  "rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors duration-500 hover:bg-graphite md:p-9";
+
 function Card({
   product,
   open,
@@ -24,9 +27,7 @@ function Card({
       type="button"
       aria-expanded={open}
       onClick={onToggle}
-      className={`group w-full border border-border bg-background p-7 text-left transition-colors duration-500 hover:bg-graphite md:p-8 ${
-        open ? "border-primary" : ""
-      }`}
+      className={`group w-full text-left ${cardShell} ${open ? "border-primary" : ""}`}
     >
       <p className={`eyebrow ${product.line === "en" ? "text-teal" : "text-ochre"}`}>
         {product.line === "en" ? "English" : "Interacciones"}
@@ -75,7 +76,7 @@ function Column({
   return (
     <div>
       <p className={`eyebrow ${line === "en" ? "text-teal" : "text-ochre"}`}>{meta.kicker}</p>
-      <div className="mt-6 grid gap-px border border-border bg-border">
+      <div className="mt-6 grid gap-4">
         {products.map((p) => (
           <Card key={p.id} product={p} open={openId === p.id} onToggle={() => onToggle(p.id)} />
         ))}
@@ -96,7 +97,7 @@ export function ProductList({ line }: { line: ProductLine }) {
 
   return (
     <div className="mx-auto max-w-[1400px] px-5 pb-24 md:px-10">
-      <div className="grid gap-px border border-border bg-border md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         {products.map((p) => (
           <Card
             key={p.id}

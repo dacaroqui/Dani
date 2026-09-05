@@ -19,7 +19,7 @@ function InglesPage() {
     <SiteLayout>
       <main>
         <PageIntro
-          eyebrow="English · teal"
+          eyebrow="English"
           title="Inglés con criterio, no con recetas."
           lede="Cuatro puertas. La misma pregunta: qué necesita esta conversación, no cuántas palabras te faltan."
         />

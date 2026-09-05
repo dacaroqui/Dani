@@ -15,13 +15,13 @@ export function Footer() {
         <h2 className="font-display mt-6 max-w-3xl text-4xl leading-tight md:text-6xl">
           Si algo de todo esto te incomodó un poco, probablemente sea buena señal.
         </h2>
-        <div className="mt-16 grid gap-px border border-border bg-border md:grid-cols-3">
+        <div className="mt-16 grid gap-5 md:grid-cols-3">
           {vias.map((v) =>
             v.href === "/contacto" ? (
               <Link
                 key={v.label}
                 to="/contacto"
-                className="group bg-background p-8 transition-colors duration-500 hover:bg-graphite"
+                className="group rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors duration-500 hover:bg-graphite"
               >
                 <p className="eyebrow">{v.label}</p>
                 <p className="mt-4 text-lg transition-colors duration-300 group-hover:text-primary md:text-xl">
@@ -32,7 +32,7 @@ export function Footer() {
               <a
                 key={v.label}
                 href={v.href}
-                className="group bg-background p-8 transition-colors duration-500 hover:bg-graphite"
+                className="group rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors duration-500 hover:bg-graphite"
               >
                 <p className="eyebrow">{v.label}</p>
                 <p className="mt-4 text-lg transition-colors duration-300 group-hover:text-primary md:text-xl">
