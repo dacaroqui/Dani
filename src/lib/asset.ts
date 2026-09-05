@@ -1,7 +1,13 @@
 const PUBLISHED = "https://conscious-friction-lab.lovable.app";
 
-/** Si el proxy local de Lovable no sirve el asset, cae a la URL publicada. */
+export function assetUrl(path: string) {
+  if (path.startsWith("http")) return path;
+  return `${PUBLISHED}${path}`;
+}
+
+/** Si el src relativo 404 (SSR/local), cae a la URL publicada. */
 export function onAssetError(el: HTMLImageElement, path: string) {
-  if (el.src.startsWith(PUBLISHED)) return;
-  el.src = `${PUBLISHED}${path}`;
+  const next = assetUrl(path);
+  if (el.src === next) return;
+  el.src = next;
 }

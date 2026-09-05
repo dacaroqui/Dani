@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useReveal } from "@/hooks/use-reveal";
 import dani from "@/assets/dani-retrato.png.asset.json";
-import { onAssetError } from "@/lib/asset";
+import { assetUrl, onAssetError } from "@/lib/asset";
 import { figures, site } from "@/content";
 
 export function Confianza() {
@@ -13,7 +13,7 @@ export function Confianza() {
         <div className="reveal relative" data-visible={visible}>
           <div className="absolute -top-5 -left-5 hidden h-20 w-20 border-t border-l border-primary md:block" />
           <img
-            src={dani.url}
+            src={assetUrl(dani.url)}
             alt="Retrato de Dani Jiménez"
             className="w-full object-cover"
             style={{ clipPath: "polygon(0 0, 100% 5%, 100% 100%, 0 95%)" }}

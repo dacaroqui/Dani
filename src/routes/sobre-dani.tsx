@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout, PageIntro } from "@/components/site/layout";
 import dani from "@/assets/dani-retrato.png.asset.json";
-import { onAssetError } from "@/lib/asset";
+import { assetUrl, onAssetError } from "@/lib/asset";
 import { figures, site } from "@/content";
 
 const title = "Sobre Dani Jiménez";
@@ -27,7 +27,7 @@ function SobreDaniPage() {
         />
         <div className="mx-auto grid max-w-[1400px] gap-12 px-5 pb-28 md:grid-cols-2 md:px-10">
           <img
-            src={dani.url}
+            src={assetUrl(dani.url)}
             alt="Retrato de Dani Jiménez"
             className="w-full object-cover"
             style={{ clipPath: "polygon(0 0, 100% 5%, 100% 100%, 0 95%)" }}
