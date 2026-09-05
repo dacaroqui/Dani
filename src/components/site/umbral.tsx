@@ -17,7 +17,7 @@ export function Umbral() {
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           <Link
             to="/test"
-            className="group rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors hover:bg-graphite md:p-10"
+            className="group rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors hover:border-primary hover:bg-primary/10 md:p-10"
           >
             <p className="eyebrow">Test</p>
             <p className="font-display mt-4 text-2xl md:text-3xl">Empezar ahora</p>
@@ -29,7 +29,7 @@ export function Umbral() {
           </Link>
           <Link
             to="/contacto"
-            className="group rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors hover:bg-graphite md:p-10"
+            className="group rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors hover:border-primary hover:bg-primary/10 md:p-10"
           >
             <p className="eyebrow">Conversar</p>
             <p className="font-display mt-4 text-2xl md:text-3xl">Hablar con Dani</p>

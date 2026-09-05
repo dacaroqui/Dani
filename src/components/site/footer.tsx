@@ -21,7 +21,7 @@ export function Footer() {
               <Link
                 key={v.label}
                 to="/contacto"
-                className="group rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors duration-500 hover:bg-graphite"
+                className="group rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors duration-500 hover:border-primary hover:bg-primary/10"
               >
                 <p className="eyebrow">{v.label}</p>
                 <p className="mt-4 text-lg transition-colors duration-300 group-hover:text-primary md:text-xl">
@@ -32,7 +32,7 @@ export function Footer() {
               <a
                 key={v.label}
                 href={v.href}
-                className="group rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors duration-500 hover:bg-graphite"
+                className="group rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors duration-500 hover:border-primary hover:bg-primary/10"
               >
                 <p className="eyebrow">{v.label}</p>
                 <p className="mt-4 text-lg transition-colors duration-300 group-hover:text-primary md:text-xl">

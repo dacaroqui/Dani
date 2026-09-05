@@ -12,7 +12,7 @@ const lineMeta: Record<
 };
 
 const cardShell =
-  "rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors duration-500 hover:bg-graphite md:p-9";
+  "rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors duration-500 md:p-9";
 
 function lineAccent(line: ProductLine) {
   return line === "en" ? "text-teal" : "text-primary";
@@ -20,6 +20,12 @@ function lineAccent(line: ProductLine) {
 
 function lineBorder(line: ProductLine) {
   return line === "en" ? "border-teal" : "border-primary";
+}
+
+function lineHover(line: ProductLine) {
+  return line === "en"
+    ? "hover:border-teal hover:bg-teal/10"
+    : "hover:border-primary hover:bg-primary/10";
 }
 
 function Card({
@@ -40,7 +46,7 @@ function Card({
       type="button"
       aria-expanded={open}
       onClick={onToggle}
-      className={`group w-full text-left ${cardShell} ${open ? lineBorder(product.line) : ""}`}
+      className={`group w-full text-left ${cardShell} ${lineHover(product.line)} ${open ? lineBorder(product.line) : ""}`}
       style={{ overflowAnchor: open ? "auto" : "none" }}
     >
       <p className={`eyebrow ${lineAccent(product.line)}`}>
