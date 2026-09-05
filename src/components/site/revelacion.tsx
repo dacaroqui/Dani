@@ -34,7 +34,11 @@ export function Revelacion() {
   const { ref, progress } = useScrollProgress<HTMLDivElement>();
 
   const items = useMemo(
-    () => catalog.map((t, i) => ({ t, vanish: 0.18 + (i / catalog.length) * 0.4 })),
+    () =>
+      catalog.map((t, i) => {
+        const tNorm = catalog.length <= 1 ? 0 : i / (catalog.length - 1);
+        return { t, leave: 0.26 + tNorm * 0.36 };
+      }),
     [],
   );
   const clarity = Math.max(0, Math.min(1, (progress - 0.62) / 0.3));
@@ -74,18 +78,16 @@ export function Revelacion() {
               >
                 <div className="mx-auto grid max-w-5xl grid-cols-2 gap-x-10 gap-y-2 border-y border-border py-8 md:grid-cols-4">
                   {items.map((it, i) => {
-                    const gone = progress > it.vanish;
+                    const lit = progress < it.leave;
                     return (
                       <span
                         key={i}
-                        className={`text-[11px] tracking-[0.16em] uppercase ${
-                          gone ? "text-muted-foreground" : "text-foreground"
-                        }`}
+                        className="text-[11px] tracking-[0.16em] uppercase"
                         style={{
-                          opacity: gone ? 0.22 : 1,
-                          transform: gone ? "translateY(-4px)" : "none",
+                          color: lit ? "oklch(0.99 0 0)" : "oklch(0.62 0 0 / 0.28)",
+                          transform: lit ? "none" : "translateY(-4px)",
                           transition:
-                            "opacity 700ms ease, color 700ms ease, transform 700ms cubic-bezier(0.16,1,0.3,1)",
+                            "color 700ms ease, transform 700ms cubic-bezier(0.16,1,0.3,1)",
                         }}
                       >
                         {it.t}
