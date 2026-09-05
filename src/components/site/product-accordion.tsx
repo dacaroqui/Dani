@@ -14,6 +14,14 @@ const lineMeta: Record<
 const cardShell =
   "rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors duration-500 hover:bg-graphite md:p-9";
 
+function lineAccent(line: ProductLine) {
+  return line === "en" ? "text-teal" : "text-primary";
+}
+
+function lineBorder(line: ProductLine) {
+  return line === "en" ? "border-teal" : "border-primary";
+}
+
 function Card({
   product,
   open,
@@ -32,10 +40,10 @@ function Card({
       type="button"
       aria-expanded={open}
       onClick={onToggle}
-      className={`group w-full text-left ${cardShell} ${open ? "border-primary" : ""}`}
+      className={`group w-full text-left ${cardShell} ${open ? lineBorder(product.line) : ""}`}
       style={{ overflowAnchor: open ? "auto" : "none" }}
     >
-      <p className={`eyebrow ${product.line === "en" ? "text-teal" : "text-primary"}`}>
+      <p className={`eyebrow ${lineAccent(product.line)}`}>
         {product.line === "en" ? "English" : "Interacciones"}
       </p>
       <h3 className="mt-4 text-xl leading-tight md:text-2xl">{product.title}</h3>
@@ -47,7 +55,7 @@ function Card({
       ) : (
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{product.lede}</p>
       )}
-      <span className="mt-6 inline-flex text-xs tracking-[0.22em] text-primary uppercase">
+      <span className={`mt-6 inline-flex text-xs tracking-[0.22em] uppercase ${lineAccent(product.line)}`}>
         {open ? "Cerrar" : "Ver"}
         <span className="ml-3 transition-transform duration-500 group-hover:translate-x-2">→</span>
       </span>
@@ -81,7 +89,7 @@ function Column({
   const meta = lineMeta[line];
   return (
     <div>
-      <p className={`eyebrow ${line === "en" ? "text-teal" : "text-primary"}`}>{meta.kicker}</p>
+      <p className={`eyebrow ${lineAccent(line)}`}>{meta.kicker}</p>
       <div className="mt-6 grid gap-4">
         {products.map((p) => (
           <Card key={p.id} product={p} open={openId === p.id} onToggle={() => onToggle(p.id)} />
@@ -89,7 +97,9 @@ function Column({
       </div>
       <Link
         to={meta.to}
-        className="hover-shift mt-8 inline-flex text-sm tracking-[0.2em] uppercase text-muted-foreground hover:text-primary"
+        className={`hover-shift mt-8 inline-flex text-sm tracking-[0.2em] uppercase text-muted-foreground ${
+          line === "en" ? "hover:text-teal" : "hover:text-primary"
+        }`}
       >
         Ver {meta.title} →
       </Link>

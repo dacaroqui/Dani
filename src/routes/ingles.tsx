@@ -20,6 +20,7 @@ function InglesPage() {
       <main>
         <PageIntro
           eyebrow="English"
+          eyebrowClass="text-teal"
           title="Inglés con criterio, no con recetas."
           lede="Cuatro puertas. La misma pregunta: qué necesita esta conversación, no cuántas palabras te faltan."
         />

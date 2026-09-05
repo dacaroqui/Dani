@@ -19,14 +19,16 @@ export function PageIntro({
   eyebrow,
   title,
   lede,
+  eyebrowClass,
 }: {
   eyebrow: string;
   title: string;
   lede?: string;
+  eyebrowClass?: string;
 }) {
   return (
     <header className="mx-auto max-w-[1400px] px-5 pt-32 pb-12 md:px-10 md:pt-40 md:pb-16">
-      <p className="eyebrow">{eyebrow}</p>
+      <p className={cn("eyebrow", eyebrowClass)}>{eyebrow}</p>
       <h1 className="font-display mt-6 max-w-[16ch] text-5xl leading-[1.02] md:text-7xl">{title}</h1>
       {lede ? <p className="mt-6 max-w-xl text-lg text-muted-foreground">{lede}</p> : null}
     </header>

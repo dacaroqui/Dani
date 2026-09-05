@@ -20,6 +20,7 @@ function InteraccionesPage() {
       <main>
         <PageIntro
           eyebrow="Interacciones"
+          eyebrowClass="text-primary"
           title="Intervenir en la sala, no decorarla."
           lede="Deformación es el hilo. Los productos son puertas para diagnosticar, practicar y desarrollar criterio."
         />
