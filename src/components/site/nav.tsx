@@ -1,13 +1,7 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import logo from "@/assets/logo-wide.png.asset.json";
-
-const links = [
-  { href: "#criterio", label: "Criterio" },
-  { href: "#intervencion", label: "Intervención" },
-  { href: "#ecosistema", label: "Programas" },
-  { href: "#diagnostico", label: "Diagnóstico" },
-  { href: "#contacto", label: "Contacto" },
-];
+import { navLinks } from "@/content";
 
 export function Nav() {
   const [solid, setSolid] = useState(false);
@@ -20,59 +14,63 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-        solid ? "border-b border-border bg-background/85 backdrop-blur-md" : ""
+        solid || open ? "border-b border-border bg-background/90 backdrop-blur-md" : ""
       }`}
     >
       <nav className="mx-auto flex h-20 max-w-[1400px] items-center justify-between px-5 md:px-10">
-        <a href="#top" className="flex items-center" aria-label="Dani Jiménez — inicio">
+        <Link to="/" className="flex items-center" aria-label="Dani Jiménez — inicio">
           <img src={logo.url} alt="Dani Jiménez" className="h-9 w-auto object-contain md:h-11" />
-        </a>
+        </Link>
 
-        <div className="hidden items-center gap-9 md:flex">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="group relative text-xs tracking-[0.18em] uppercase text-muted-foreground transition-colors hover:text-foreground"
+        <div className="hidden items-center gap-8 lg:flex">
+          {navLinks.map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
+              activeOptions={{ exact: "exact" in l && l.exact }}
+              className="group relative text-sm tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground"
+              activeProps={{ className: "text-foreground" }}
             >
               {l.label}
               <span className="absolute -bottom-1 left-0 h-px w-0 bg-primary transition-all duration-300 group-hover:w-full" />
-            </a>
+            </Link>
           ))}
-          <a
-            href="#diagnostico"
-            className="border border-border px-4 py-2 text-xs tracking-[0.18em] uppercase transition-colors hover:border-primary hover:text-primary"
-          >
-            Diagnóstico
-          </a>
         </div>
 
         <button
           onClick={() => setOpen((v) => !v)}
-          className="text-xs tracking-[0.2em] uppercase text-muted-foreground md:hidden"
+          className="text-base tracking-[0.12em] text-foreground lg:hidden"
           aria-expanded={open}
+          aria-controls="menu-movil"
         >
           {open ? "Cerrar" : "Menú"}
         </button>
       </nav>
 
-      {open && (
-        <div className="border-t border-border bg-background px-5 pb-6 md:hidden">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
+      {open ? (
+        <div id="menu-movil" className="min-h-[calc(100svh-5rem)] bg-background px-5 pb-10 lg:hidden">
+          {navLinks.map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
               onClick={() => setOpen(false)}
-              className="block border-b border-border py-4 text-sm tracking-[0.15em] uppercase"
+              className="block border-b border-border py-5 text-2xl"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
         </div>
-      )}
+      ) : null}
     </header>
   );
 }

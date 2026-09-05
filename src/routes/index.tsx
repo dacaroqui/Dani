@@ -1,20 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Nav } from "@/components/site/nav";
-import { Thread } from "@/components/site/thread";
-import { Hero } from "@/components/site/hero";
-import { Friccion } from "@/components/site/friccion";
-import { Criterio } from "@/components/site/criterio";
-import { Intervencion } from "@/components/site/intervencion";
-import { Ecosistema } from "@/components/site/ecosistema";
-import { Autoridad } from "@/components/site/autoridad";
-import { Diagnostico } from "@/components/site/diagnostico";
-import { Agenda } from "@/components/site/agenda";
-import { Contacto } from "@/components/site/contacto";
+import { SiteLayout } from "@/components/site/layout";
+import { Ordinario } from "@/components/site/ordinario";
+import { Llamado } from "@/components/site/llamado";
+import { Confianza } from "@/components/site/confianza";
+import { Umbral } from "@/components/site/umbral";
+import { Aliados } from "@/components/site/aliados";
+import { Crisis } from "@/components/site/crisis";
+import { Revelacion } from "@/components/site/revelacion";
+import { Transformacion } from "@/components/site/transformacion";
+import { Retorno } from "@/components/site/retorno";
 
-
-const title = "Dani Jiménez — Facilitación con criterio";
+const title = "Dani Jiménez — interacción, criterio, intervenir";
 const description =
-  "Formación de facilitadores con criterio, no con recetas. 26 años, 6 países: aprende cuándo intervenir, por qué y cuándo no hacerlo.";
+  "De la dinámica que no funciona al criterio que sí interviene. Inglés e interacciones, con octaedro y Deformación como hilo.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,17 +30,18 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <main className="relative">
-      <Nav />
-      <Thread />
-      <Hero />
-      <Friccion />
-      <Criterio />
-      <Intervencion />
-      <Ecosistema />
-      <Autoridad />
-      <Diagnostico />
-      <Contacto />
-    </main>
+    <SiteLayout>
+      <main>
+        <Ordinario />
+        <Llamado />
+        <Confianza />
+        <Umbral />
+        <Aliados />
+        <Crisis />
+        <Revelacion />
+        <Transformacion />
+        <Retorno />
+      </main>
+    </SiteLayout>
   );
 }

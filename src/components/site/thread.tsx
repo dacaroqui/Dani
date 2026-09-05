@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-/** The line born in the hero: it follows the reader through the whole page. */
+/** Anotación de Deformación: acompaña, no protagoniza. */
 export function Thread() {
   const [p, setP] = useState(0);
 
@@ -23,17 +23,22 @@ export function Thread() {
     };
   }, []);
 
+  const note = p > 0.18 && p < 0.92;
+
   return (
-    <div className="pointer-events-none fixed top-1/2 left-5 z-40 hidden h-[46svh] -translate-y-1/2 lg:block">
+    <div className="pointer-events-none fixed top-1/2 left-4 z-40 hidden h-[42svh] -translate-y-1/2 xl:block">
       <div className="relative h-full w-px bg-border">
+        <div className="absolute top-0 left-0 w-px bg-primary" style={{ height: `${p * 100}%` }} />
         <div
-          className="absolute top-0 left-0 w-px bg-primary transition-[height] duration-200"
-          style={{ height: `${p * 100}%` }}
-        />
-        <div
-          className="absolute -left-[3px] h-[7px] w-[7px] rounded-full bg-primary transition-[top] duration-200"
+          className="absolute -left-[3px] h-[7px] w-[7px] rounded-full bg-primary"
           style={{ top: `calc(${p * 100}% - 3px)` }}
         />
+        <p
+          className="absolute top-1/2 left-4 max-w-[9rem] text-[10px] leading-snug tracking-[0.18em] text-muted-foreground uppercase"
+          style={{ opacity: note ? 0.7 : 0, transition: "opacity 600ms ease" }}
+        >
+          Deformación — anotación, no centro
+        </p>
       </div>
     </div>
   );

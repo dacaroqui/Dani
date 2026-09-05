@@ -31,6 +31,9 @@
   --color-graphite: var(--graphite);
   --color-graphite-soft: var(--graphite-soft);
   --color-line: var(--line);
+  --color-teal: var(--teal);
+  --color-ochre: var(--ochre);
+  --color-neon: var(--neon);
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
 }
@@ -43,22 +46,25 @@
   --card-foreground: oklch(0.95 0.002 285);
   --popover: oklch(0.17 0.004 285);
   --popover-foreground: oklch(0.95 0.002 285);
-  --primary: oklch(0.68 0.163 51);
-  --primary-foreground: oklch(0.14 0.01 60);
+  --primary: oklch(0.84 0.21 142);
+  --primary-foreground: oklch(0.14 0.03 142);
   --secondary: oklch(0.22 0.004 285);
   --secondary-foreground: oklch(0.95 0.002 285);
   --muted: oklch(0.22 0.004 285);
   --muted-foreground: oklch(0.66 0.004 285);
-  --accent: oklch(0.68 0.163 51);
-  --accent-foreground: oklch(0.14 0.01 60);
+  --accent: oklch(0.84 0.21 142);
+  --accent-foreground: oklch(0.14 0.03 142);
   --destructive: oklch(0.58 0.215 27.5);
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.68 0.163 51);
+  --ring: oklch(0.84 0.21 142);
   --graphite: oklch(0.2 0.004 285);
   --graphite-soft: oklch(0.26 0.004 285);
   --line: oklch(1 0 0 / 4.5%);
+  --teal: oklch(0.74 0.09 205);
+  --ochre: oklch(0.74 0.14 72);
+  --neon: oklch(0.9 0.24 140);
 
 }
 
