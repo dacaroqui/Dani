@@ -34,7 +34,7 @@
   --color-teal: var(--teal);
   --color-ochre: var(--ochre);
   --color-neon: var(--neon);
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -96,8 +96,9 @@
 }
 
 @utility font-display {
-  font-family: var(--font-display);
-  font-weight: 300;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
 @utility grid-field {

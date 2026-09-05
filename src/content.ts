@@ -327,5 +327,27 @@ export function testResult(score: number) {
 export const figures = [
   { n: "26", l: "años facilitando" },
   { n: "6", l: "países" },
-  { n: "+400", l: "procesos" },
+  { n: "+400", l: "procesos acompañados" },
+] as const;
+
+export const orgs = [
+  "Universidades",
+  "ONG internacionales",
+  "Equipos de innovación",
+  "Escuelas de facilitación",
+  "Empresas B",
+  "Administración pública",
+] as const;
+
+export const testimonios = [
+  {
+    pregunta: "¿Y si el problema no fuera la dinámica?",
+    q: "Dejé de buscar dinámicas nuevas. Empecé a preguntarme para qué usaba las de siempre.",
+    a: "Facilitadora, Bogotá",
+  },
+  {
+    pregunta: "¿Qué pasa cuando la sala no responde?",
+    q: "Nos enseñó a leer la sala. Eso no estaba en ningún manual que hubiéramos comprado.",
+    a: "Responsable de aprendizaje, Madrid",
+  },
 ] as const;

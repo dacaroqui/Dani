@@ -2,13 +2,15 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { englishProducts, interaccionProducts, type Product, type ProductLine } from "@/content";
 
-const lineMeta: Record<ProductLine, { kicker: string; title: string; to: "/ingles" | "/interacciones"; tone: string }> =
-  {
-    en: { kicker: "English", title: "Inglés", to: "/ingles", tone: "teal" },
-    ix: { kicker: "Interacciones", title: "Interacciones", to: "/interacciones", tone: "ochre" },
-  };
+const lineMeta: Record<
+  ProductLine,
+  { kicker: string; title: string; to: "/ingles" | "/interacciones" }
+> = {
+  en: { kicker: "English", title: "Inglés", to: "/ingles" },
+  ix: { kicker: "Interacciones", title: "Interacciones", to: "/interacciones" },
+};
 
-function Item({
+function Card({
   product,
   open,
   onToggle,
@@ -17,37 +19,41 @@ function Item({
   open: boolean;
   onToggle: () => void;
 }) {
-  const tone = product.line === "en" ? "text-teal" : "text-ochre";
   return (
-    <div className="border-b border-border">
-      <button
-        type="button"
-        aria-expanded={open}
-        onClick={onToggle}
-        className="flex w-full items-baseline justify-between gap-4 py-5 text-left"
-      >
-        <span className={`font-display text-2xl leading-tight md:text-3xl ${open ? tone : ""}`}>
-          {product.title}
-        </span>
-        <span className="text-muted-foreground">{open ? "–" : "+"}</span>
-      </button>
+    <button
+      type="button"
+      aria-expanded={open}
+      onClick={onToggle}
+      className={`group w-full border border-border bg-background p-7 text-left transition-colors duration-500 hover:bg-graphite md:p-8 ${
+        open ? "border-primary" : ""
+      }`}
+    >
+      <p className={`eyebrow ${product.line === "en" ? "text-teal" : "text-ochre"}`}>
+        {product.line === "en" ? "English" : "Interacciones"}
+      </p>
+      <h3 className="mt-4 text-xl leading-tight md:text-2xl">{product.title}</h3>
       {open ? (
-        <div className="pb-6">
-          <p className="max-w-md text-sm leading-relaxed text-muted-foreground">{product.lede}</p>
-          <p className="mt-3 max-w-md text-sm leading-relaxed">{product.body}</p>
+        <div className="mt-4 space-y-3">
+          <p className="text-sm leading-relaxed text-muted-foreground">{product.lede}</p>
+          <p className="text-sm leading-relaxed text-muted-foreground">{product.body}</p>
         </div>
-      ) : null}
-    </div>
+      ) : (
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{product.lede}</p>
+      )}
+      <span className="mt-6 inline-flex text-xs tracking-[0.22em] text-primary uppercase">
+        {open ? "Cerrar" : "Ver"}
+        <span className="ml-3 transition-transform duration-500 group-hover:translate-x-2">→</span>
+      </span>
+    </button>
   );
 }
 
 export function DualProductAccordion() {
-  const [openId, setOpenId] = useState<string | null>(englishProducts[0]?.id ?? null);
-
+  const [openId, setOpenId] = useState<string | null>(null);
   const toggle = (id: string) => setOpenId((cur) => (cur === id ? null : id));
 
   return (
-    <div className="mt-14 grid gap-12 md:grid-cols-2 md:gap-16">
+    <div className="mt-14 grid gap-8 md:grid-cols-2">
       <Column line="en" products={englishProducts} openId={openId} onToggle={toggle} />
       <Column line="ix" products={interaccionProducts} openId={openId} onToggle={toggle} />
     </div>
@@ -69,14 +75,14 @@ function Column({
   return (
     <div>
       <p className={`eyebrow ${line === "en" ? "text-teal" : "text-ochre"}`}>{meta.kicker}</p>
-      <div className="mt-6">
+      <div className="mt-6 grid gap-px border border-border bg-border">
         {products.map((p) => (
-          <Item key={p.id} product={p} open={openId === p.id} onToggle={() => onToggle(p.id)} />
+          <Card key={p.id} product={p} open={openId === p.id} onToggle={() => onToggle(p.id)} />
         ))}
       </div>
       <Link
         to={meta.to}
-        className="hover-shift mt-8 inline-flex text-sm tracking-[0.16em] uppercase text-muted-foreground hover:text-primary"
+        className="hover-shift mt-8 inline-flex text-sm tracking-[0.2em] uppercase text-muted-foreground hover:text-primary"
       >
         Ver {meta.title} →
       </Link>
@@ -86,18 +92,20 @@ function Column({
 
 export function ProductList({ line }: { line: ProductLine }) {
   const products = line === "en" ? englishProducts : interaccionProducts;
-  const [openId, setOpenId] = useState<string | null>(products[0]?.id ?? null);
+  const [openId, setOpenId] = useState<string | null>(null);
 
   return (
     <div className="mx-auto max-w-[1400px] px-5 pb-24 md:px-10">
-      {products.map((p) => (
-        <Item
-          key={p.id}
-          product={p}
-          open={openId === p.id}
-          onToggle={() => setOpenId((cur) => (cur === p.id ? null : p.id))}
-        />
-      ))}
+      <div className="grid gap-px border border-border bg-border md:grid-cols-2">
+        {products.map((p) => (
+          <Card
+            key={p.id}
+            product={p}
+            open={openId === p.id}
+            onToggle={() => setOpenId((cur) => (cur === p.id ? null : p.id))}
+          />
+        ))}
+      </div>
     </div>
   );
 }

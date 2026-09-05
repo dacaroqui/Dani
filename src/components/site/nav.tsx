@@ -29,16 +29,16 @@ export function Nav() {
       <nav className="mx-auto flex h-20 max-w-[1400px] items-center justify-between px-5 md:px-10">
         <Link to="/" className="flex items-center gap-3" aria-label="Dani Jiménez — inicio">
           <span className="h-2 w-2 bg-primary" aria-hidden />
-          <span className="font-display text-2xl tracking-[0.02em]">Dani Jiménez</span>
+          <span className="text-xs tracking-[0.22em] uppercase">Dani Jiménez</span>
         </Link>
 
-        <div className="hidden items-center gap-8 lg:flex">
+        <div className="hidden items-center gap-9 lg:flex">
           {navLinks.map((l) => (
             <Link
               key={l.to}
               to={l.to}
               activeOptions={{ exact: "exact" in l && l.exact }}
-              className="group relative text-sm tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground"
+              className="group relative text-xs tracking-[0.18em] uppercase text-muted-foreground transition-colors hover:text-foreground"
               activeProps={{ className: "text-foreground" }}
             >
               {l.label}

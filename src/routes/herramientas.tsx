@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, PageIntro } from "@/components/site/layout";
-import { tools } from "@/content";
+import { ToolsList } from "@/components/site/tools-list";
 
 const title = "Herramientas — Dani Jiménez";
 
@@ -23,26 +23,8 @@ function HerramientasPage() {
           title="En un escenario se necesita…"
           lede="Lista curada. Cada herramienta responde tres preguntas: qué es, para qué sirve, cuándo usarla."
         />
-        <div className="mx-auto grid max-w-[1400px] gap-px border-y border-border bg-border px-0 pb-0 md:grid-cols-2">
-          {tools.map((t) => (
-            <article key={t.id} className="bg-background px-5 py-10 md:px-10">
-              <h2 className="font-display text-3xl">{t.name}</h2>
-              <dl className="mt-6 space-y-4 text-sm">
-                <div>
-                  <dt className="eyebrow">Qué</dt>
-                  <dd className="mt-1 text-muted-foreground">{t.what}</dd>
-                </div>
-                <div>
-                  <dt className="eyebrow">Para qué</dt>
-                  <dd className="mt-1 text-muted-foreground">{t.forWhat}</dd>
-                </div>
-                <div>
-                  <dt className="eyebrow">Cuándo</dt>
-                  <dd className="mt-1 text-muted-foreground">{t.when}</dd>
-                </div>
-              </dl>
-            </article>
-          ))}
+        <div className="mx-auto max-w-[1400px] px-5 pb-28 md:px-10 md:pb-40">
+          <ToolsList />
         </div>
       </main>
     </SiteLayout>

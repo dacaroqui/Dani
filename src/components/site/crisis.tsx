@@ -2,9 +2,10 @@ import { useMemo, useState } from "react";
 import { useReveal } from "@/hooks/use-reveal";
 import { scenarios } from "@/content";
 
-const CX = 200;
+const CX = 210;
 const CY = 200;
-const R = 148;
+const R = 150;
+const TILT = 0.72;
 
 export function Crisis() {
   const { ref, visible } = useReveal<HTMLElement>(0.15);
@@ -15,11 +16,23 @@ export function Crisis() {
     () =>
       scenarios.map((s, i) => {
         const a = (i / scenarios.length) * Math.PI * 2 - Math.PI / 2;
-        return { ...s, x: CX + Math.cos(a) * R, y: CY + Math.sin(a) * R };
+        const x3 = Math.cos(a) * R;
+        const z3 = Math.sin(a) * R;
+        const y3 = z3 * Math.sin(TILT);
+        const z = z3 * Math.cos(TILT);
+        const persp = 280 / (280 + z);
+        return {
+          ...s,
+          x: CX + x3 * persp,
+          y: CY + y3 * persp,
+          z,
+          persp,
+        };
       }),
     [],
   );
 
+  const ordered = useMemo(() => [...nodes].sort((a, b) => a.z - b.z), [nodes]);
   const current = nodes.find((n) => n.id === (hover ?? active)) ?? nodes[0];
 
   return (
@@ -38,12 +51,21 @@ export function Crisis() {
 
         <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <svg
-            viewBox="0 0 400 400"
+            viewBox="0 0 420 400"
             className="mx-auto w-full max-w-[520px]"
             role="group"
             aria-label="Red de escenarios alrededor de la interacción"
           >
-            {nodes.map((n) => {
+            <ellipse
+              cx={CX}
+              cy={CY}
+              rx={R}
+              ry={R * Math.sin(TILT)}
+              fill="none"
+              stroke="var(--color-border)"
+              strokeDasharray="3 5"
+            />
+            {ordered.map((n) => {
               const lit = n.id === (hover ?? active);
               return (
                 <line
@@ -53,12 +75,19 @@ export function Crisis() {
                   x2={n.x}
                   y2={n.y}
                   stroke={lit ? "var(--primary)" : "var(--color-border)"}
-                  strokeWidth={lit ? 1.4 : 1}
-                  className="transition-[stroke] duration-300"
+                  strokeWidth={(lit ? 1.6 : 1) * n.persp}
+                  opacity={0.45 + n.persp * 0.45}
                 />
               );
             })}
-            <circle cx={CX} cy={CY} r={36} fill="var(--color-background)" stroke="var(--primary)" />
+            <circle
+              cx={CX}
+              cy={CY}
+              r={34}
+              fill="var(--color-background)"
+              stroke="var(--primary)"
+              strokeWidth="1.4"
+            />
             <text
               x={CX}
               y={CY}
@@ -70,18 +99,26 @@ export function Crisis() {
             >
               INTERACCIÓN
             </text>
-            {nodes.map((n) => {
+            {ordered.map((n) => {
               const lit = n.id === (hover ?? active);
+              const r = (lit ? 10 : 6.5) * n.persp;
               return (
                 <g key={n.id}>
+                  <ellipse
+                    cx={n.x + 1}
+                    cy={n.y + 7 * n.persp}
+                    rx={r * 1.4}
+                    ry={r * 0.35}
+                    fill="oklch(0 0 0 / 0.35)"
+                  />
                   <circle
                     cx={n.x}
                     cy={n.y}
-                    r={lit ? 11 : 7}
-                    fill={lit ? "var(--primary)" : "var(--color-graphite-soft)"}
+                    r={r}
+                    fill={lit ? "var(--primary)" : "var(--color-background)"}
                     stroke="var(--primary)"
-                    strokeWidth={lit ? 0 : 1}
-                    className="cursor-pointer outline-none transition-all duration-300"
+                    strokeWidth={lit ? 0 : 1.2}
+                    className="cursor-pointer outline-none"
                     role="button"
                     tabIndex={0}
                     aria-pressed={active === n.id}
@@ -100,11 +137,12 @@ export function Crisis() {
                   />
                   <text
                     x={n.x}
-                    y={n.y + (n.y >= CY ? 24 : -18)}
+                    y={n.y + (n.y >= CY ? 18 : -14) * n.persp}
                     textAnchor="middle"
                     fill={lit ? "var(--foreground)" : "var(--muted-foreground)"}
-                    fontSize="8"
+                    fontSize={7.5 * n.persp}
                     className="pointer-events-none"
+                    opacity={0.55 + n.persp * 0.45}
                   >
                     {n.short}
                   </text>
@@ -113,7 +151,7 @@ export function Crisis() {
             })}
           </svg>
 
-          <div className="border border-border p-8 md:p-10">
+          <div className="border border-border bg-background p-8 transition-colors hover:bg-graphite md:p-10">
             <p className="eyebrow">Escenario</p>
             <h3 className="font-display mt-4 text-3xl md:text-4xl">{current?.label}</h3>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">{current?.text}</p>

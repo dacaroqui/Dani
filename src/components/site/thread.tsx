@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-/** Anotación de Deformación: acompaña, no protagoniza. */
+/** Hilo fino de lectura. Deformación en una sola línea. */
 export function Thread() {
   const [p, setP] = useState(0);
 
@@ -23,10 +23,8 @@ export function Thread() {
     };
   }, []);
 
-  const note = p > 0.18 && p < 0.92;
-
   return (
-    <div className="pointer-events-none fixed top-1/2 left-4 z-40 hidden h-[42svh] -translate-y-1/2 xl:block">
+    <div className="pointer-events-none fixed top-1/2 left-5 z-40 hidden h-[46svh] -translate-y-1/2 xl:block">
       <div className="relative h-full w-px bg-border">
         <div className="absolute top-0 left-0 w-px bg-primary" style={{ height: `${p * 100}%` }} />
         <div
@@ -34,8 +32,8 @@ export function Thread() {
           style={{ top: `calc(${p * 100}% - 3px)` }}
         />
         <p
-          className="absolute top-1/2 left-4 max-w-[9rem] text-[10px] leading-snug tracking-[0.18em] text-muted-foreground uppercase"
-          style={{ opacity: note ? 0.7 : 0, transition: "opacity 600ms ease" }}
+          className="absolute top-1/2 left-4 -translate-y-1/2 whitespace-nowrap text-[10px] tracking-[0.14em] text-muted-foreground"
+          style={{ opacity: p > 0.12 && p < 0.9 ? 0.65 : 0, transition: "opacity 500ms ease" }}
         >
           Deformación — anotación, no centro
         </p>
