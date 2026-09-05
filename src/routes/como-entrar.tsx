@@ -15,7 +15,8 @@ export const Route = createFileRoute("/como-entrar")({
 });
 
 function EntrarCard({ a }: { a: (typeof audiences)[number] }) {
-  const cls = "bg-background p-8 hover:bg-graphite md:p-10";
+  const cls =
+    "rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors hover:border-primary hover:bg-primary/10 md:p-10";
   const inner = (
     <>
       <h2 className="font-display text-3xl">{a.title}</h2>
@@ -61,7 +62,7 @@ function ComoEntrarPage() {
           lede="Tres audiencias, las mismas puertas: test, conversación o un escrito. Sin /programas sueltos."
         />
         <div className="mx-auto max-w-[1400px] px-5 pb-28 md:px-10">
-          <div className="grid gap-px border border-border bg-border md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-3">
             {audiences.map((a) => (
               <EntrarCard key={a.id} a={a} />
             ))}

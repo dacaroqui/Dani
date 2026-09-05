@@ -12,7 +12,8 @@ function AudienceCard({ a }: { a: (typeof audiences)[number] }) {
       </span>
     </>
   );
-  const cls = "flex h-full flex-col bg-background p-8 transition-colors hover:bg-graphite md:p-10";
+  const cls =
+    "flex h-full flex-col rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors hover:border-primary hover:bg-primary/10 md:p-10";
   switch (a.href) {
     case "/contacto":
       return (
@@ -49,7 +50,7 @@ export function Retorno() {
         <h2 className="font-display mt-6 max-w-[16ch] text-4xl leading-[1.05] md:text-6xl">
           Tres formas de entrar.
         </h2>
-        <div className="mt-14 grid gap-px border border-border bg-border md:grid-cols-3">
+        <div className="mt-14 grid gap-5 md:grid-cols-3">
           {audiences.map((a) => (
             <AudienceCard key={a.id} a={a} />
           ))}
