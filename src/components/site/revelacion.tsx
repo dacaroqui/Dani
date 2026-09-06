@@ -46,11 +46,11 @@ export function Revelacion() {
   return (
     <>
       <section id="revelacion" ref={ref} className="relative h-[400svh] border-t border-border">
-        <div className="sticky top-0 flex h-svh items-center overflow-hidden">
+        <div className="sticky top-0 flex h-svh items-center overflow-x-hidden">
           <div className="mx-auto w-full max-w-[1400px] px-5 md:px-10">
             <p className="eyebrow text-center">07 — Revelación</p>
 
-            <div className="relative mt-8 flex h-[6rem] items-center justify-center md:h-[9rem]">
+            <div className="relative mt-5 flex h-[5rem] items-center justify-center md:mt-8 md:h-[8rem]">
               <h2
                 className="font-display absolute text-6xl tracking-[0.04em] md:text-8xl"
                 style={{
@@ -71,7 +71,7 @@ export function Revelacion() {
               </h2>
             </div>
 
-            <div className="relative mt-10 min-h-[13rem] md:min-h-[11rem]">
+            <div className="relative mt-6 min-h-[18rem] md:mt-8 md:min-h-[20rem]">
               <div
                 className="absolute inset-x-0 top-0"
                 style={{ opacity: 1 - clarity, transition: "opacity 400ms linear" }}
@@ -105,7 +105,13 @@ export function Revelacion() {
                   transition: "opacity 400ms ease",
                 }}
               >
-                <div className="mx-auto grid max-w-3xl gap-2 border-y border-border py-8 text-center text-base md:grid-cols-2 md:text-xl">
+                <p className="font-display text-center text-xl leading-tight md:text-4xl">
+                  En un escenario se necesita…
+                </p>
+                <p className="mx-auto mt-3 max-w-xl text-center text-sm text-muted-foreground md:text-base">
+                  Cómo usamos el criterio en las dinámicas que siguen, para tu equipo.
+                </p>
+                <div className="mx-auto mt-6 grid max-w-3xl gap-2 border-y border-border py-6 text-center text-base md:mt-8 md:py-8 md:grid-cols-2 md:text-xl">
                   {["Saber qué hacer.", "Cuándo hacerlo.", "Por qué hacerlo.", "Y cuándo no intervenir."].map(
                     (l, i) => (
                       <p key={l} className={i === 3 ? "text-foreground" : "text-muted-foreground"}>
@@ -129,13 +135,7 @@ export function Revelacion() {
 
       <section id="herramientas-escenario" className="border-t border-border py-28 md:py-40">
         <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-          <p className="font-display text-3xl leading-tight md:text-5xl">En un escenario se necesita…</p>
-          <p className="mt-5 max-w-2xl text-base text-muted-foreground md:text-lg">
-            Cómo usamos el criterio en las dinámicas que siguen, para tu equipo.
-          </p>
-          <div className="mt-12">
-            <ToolsList />
-          </div>
+          <ToolsList />
           <Link
             to="/herramientas"
             className="hover-shift mt-10 inline-flex text-sm tracking-[0.2em] uppercase text-muted-foreground hover:text-primary"

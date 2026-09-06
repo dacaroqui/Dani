@@ -8,8 +8,8 @@ export function Transformacion() {
     <section id="transformacion" ref={ref} className="relative border-t border-border py-28 md:py-40">
       <div className="reveal mx-auto max-w-[1400px] px-5 md:px-10" data-visible={visible}>
         <p className="eyebrow">08 — Transformación</p>
-        <h2 className="font-display mt-6 max-w-3xl text-4xl leading-tight md:text-7xl">
-          Un recorrido corto. No cinco silos.
+        <h2 className="font-display mt-6 whitespace-nowrap text-[clamp(0.78rem,3.05vw,3.75rem)] leading-none tracking-tight">
+          De la deformación al criterio, en tres pasos.
         </h2>
         <div className="relative mt-20">
           <div
