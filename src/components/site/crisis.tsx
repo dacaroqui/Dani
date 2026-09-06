@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type MouseEvent } from "react";
+import { useMemo, useRef, useState, type PointerEvent } from "react";
 import { useReveal } from "@/hooks/use-reveal";
 import { useKeepInView } from "@/hooks/use-keep-in-view";
 import { scenarios } from "@/content";
@@ -7,11 +7,83 @@ const CX = 200;
 const CY = 200;
 const R = 148;
 
+type Pt = { x: number; y: number };
+
+function meshPoints(cols: number, rows: number): Pt[] {
+  const pts: Pt[] = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const u = c / (cols - 1);
+      const v = r / (rows - 1);
+      const z = 0.14 * Math.sin(c * 1.2 + r * 0.7);
+      const persp = 1 / (1.12 + z);
+      const jitter = ((c * 17 + r * 31) % 10) / 10 - 0.5;
+      pts.push({
+        x: (u - 0.5) * persp + 0.5 + jitter * 0.018,
+        y: (v - 0.5) * persp + 0.5 + jitter * 0.012,
+      });
+    }
+  }
+  return pts;
+}
+
+function meshFaces(cols: number, rows: number) {
+  const faces: [number, number, number][] = [];
+  for (let r = 0; r < rows - 1; r++) {
+    for (let c = 0; c < cols - 1; c++) {
+      const i = r * cols + c;
+      faces.push([i, i + 1, i + cols]);
+      faces.push([i + 1, i + cols + 1, i + cols]);
+    }
+  }
+  return faces;
+}
+
+function MeshField({
+  cursor,
+}: {
+  cursor: { x: number; y: number; on: boolean };
+}) {
+  const cols = 11;
+  const rows = 8;
+  const pts = useMemo(() => meshPoints(cols, rows), []);
+  const faces = useMemo(() => meshFaces(cols, rows), []);
+
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 1 1"
+      preserveAspectRatio="none"
+      className="pointer-events-none absolute inset-0 h-full w-full"
+    >
+      {faces.map(([a, b, c], i) => {
+        const pa = pts[a];
+        const pb = pts[b];
+        const pc = pts[c];
+        if (!pa || !pb || !pc) return null;
+        const cx = (pa.x + pb.x + pc.x) / 3;
+        const cy = (pa.y + pb.y + pc.y) / 3;
+        const d = cursor.on ? Math.hypot(cx - cursor.x, cy - cursor.y) : 1;
+        const glow = Math.max(0, 1 - d / 0.2);
+        return (
+          <polygon
+            key={i}
+            points={`${pa.x},${pa.y} ${pb.x},${pb.y} ${pc.x},${pc.y}`}
+            fill={`oklch(0.9 0.24 140 / ${glow * 0.1})`}
+            stroke={`oklch(0.9 0.24 140 / ${0.035 + glow * 0.42})`}
+            strokeWidth={0.0018 + glow * 0.002}
+          />
+        );
+      })}
+    </svg>
+  );
+}
+
 export function Crisis() {
   const { ref, visible } = useReveal<HTMLElement>(0.15);
   const [active, setActive] = useState(scenarios[0]?.id ?? "");
   const [hover, setHover] = useState<string | null>(null);
-  const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const [cursor, setCursor] = useState({ x: 0.5, y: 0.5, on: false });
   const panelRef = useRef<HTMLElement>(null);
   useKeepInView(panelRef, active);
 
@@ -32,17 +104,25 @@ export function Crisis() {
   const next = nodes[(focusI + 1) % nCount];
   const formation = current && prev && next;
 
-  const onMove = (e: MouseEvent<HTMLDivElement>) => {
+  const onMove = (e: PointerEvent<HTMLElement>) => {
     const box = e.currentTarget.getBoundingClientRect();
-    setParallax({
-      x: ((e.clientX - box.left) / box.width - 0.5) * 10,
-      y: ((e.clientY - box.top) / box.height - 0.5) * 8,
+    setCursor({
+      x: (e.clientX - box.left) / box.width,
+      y: (e.clientY - box.top) / box.height,
+      on: true,
     });
   };
 
   return (
-    <section id="crisis" ref={ref} className="border-t border-border">
-      <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
+    <section
+      id="crisis"
+      ref={ref}
+      className="relative overflow-hidden border-t border-border"
+      onPointerMove={onMove}
+      onPointerLeave={() => setCursor((c) => ({ ...c, on: false }))}
+    >
+      <MeshField cursor={cursor} />
+      <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
         <div className="reveal" data-visible={visible}>
           <p className="eyebrow">06 — Crisis</p>
           <h2 className="font-display mt-6 max-w-[16ch] text-4xl leading-[1.05] md:text-6xl">
@@ -55,20 +135,12 @@ export function Crisis() {
         </div>
 
         <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <div
-            className="mx-auto w-full max-w-[520px]"
-            onMouseMove={onMove}
-            onMouseLeave={() => setParallax({ x: 0, y: 0 })}
-          >
+          <div className="mx-auto w-full max-w-[520px]">
             <svg
               viewBox="0 0 400 400"
               className="w-full"
               role="group"
               aria-label="Red de escenarios alrededor de la interacción"
-              style={{
-                transform: `translate(${parallax.x}px, ${parallax.y}px)`,
-                transition: "transform 400ms ease",
-              }}
             >
               <circle
                 cx={CX}
