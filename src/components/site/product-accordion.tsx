@@ -1,7 +1,31 @@
 import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import {
+  BookOpen,
+  Briefcase,
+  ClipboardCheck,
+  Compass,
+  MessagesSquare,
+  Mic,
+  ScanSearch,
+  Users,
+  Waves,
+  type LucideIcon,
+} from "lucide-react";
 import { englishProducts, interaccionProducts, type Product, type ProductLine } from "@/content";
 import { useKeepInView } from "@/hooks/use-keep-in-view";
+
+const productIcon: Record<string, LucideIcon> = {
+  "en-test": ClipboardCheck,
+  "en-entrevistas": MessagesSquare,
+  "en-coaching": Compass,
+  "en-orales": Mic,
+  "ix-test": ScanSearch,
+  "ix-libro": BookOpen,
+  "ix-maletin": Briefcase,
+  "ix-flow": Waves,
+  "ix-lideres": Users,
+};
 
 const lineMeta: Record<
   ProductLine,
@@ -38,6 +62,7 @@ function Card({
   onToggle: () => void;
 }) {
   const ref = useRef<HTMLButtonElement>(null);
+  const Icon = productIcon[product.id];
   useKeepInView(ref, open);
 
   return (
@@ -49,9 +74,18 @@ function Card({
       className={`group w-full text-left ${cardShell} ${lineHover(product.line)} ${open ? lineBorder(product.line) : ""}`}
       style={{ overflowAnchor: open ? "auto" : "none" }}
     >
-      <p className={`eyebrow ${lineAccent(product.line)}`}>
-        {product.line === "en" ? "English" : "Interacciones"}
-      </p>
+      <div className="flex items-start justify-between gap-4">
+        <p className={`eyebrow ${lineAccent(product.line)}`}>
+          {product.line === "en" ? "English" : "Interacciones"}
+        </p>
+        {Icon ? (
+          <Icon
+            aria-hidden
+            strokeWidth={1.25}
+            className={`h-5 w-5 shrink-0 ${lineAccent(product.line)}`}
+          />
+        ) : null}
+      </div>
       <h3 className="mt-4 text-xl leading-tight md:text-2xl">{product.title}</h3>
       {open ? (
         <div className="mt-4 space-y-3">
