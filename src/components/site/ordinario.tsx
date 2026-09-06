@@ -1,4 +1,5 @@
 import { useReveal } from "@/hooks/use-reveal";
+import { HeroMesh } from "@/components/site/hero-mesh";
 import { site } from "@/content";
 
 export function Ordinario() {
@@ -19,8 +20,8 @@ export function Ordinario() {
             {site.tagline}
           </p>
         </div>
-        <div className="relative hidden h-full min-h-[50vh] md:block">
-          <div className="grid-field absolute inset-0 opacity-70" />
+        <div className="relative hidden h-full min-h-[50vh] md:block" aria-hidden>
+          <HeroMesh />
         </div>
       </div>
     </section>
