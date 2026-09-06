@@ -18,13 +18,6 @@ export function Ordinario() {
           <p className="mt-12 max-w-xl text-lg leading-snug text-muted-foreground md:text-2xl">
             {site.tagline}
           </p>
-          <a
-            href="#llamado"
-            className="group mt-14 inline-flex items-center gap-4 border border-border px-6 py-4 text-xs tracking-[0.22em] uppercase transition-colors hover:border-primary hover:text-primary"
-          >
-            Cuestiona cómo estás facilitando
-            <span className="transition-transform duration-500 group-hover:translate-x-2">→</span>
-          </a>
         </div>
         <div className="relative hidden h-full min-h-[50vh] md:block">
           <div className="grid-field absolute inset-0 opacity-70" />
