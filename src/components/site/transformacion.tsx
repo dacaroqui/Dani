@@ -11,17 +11,26 @@ export function Transformacion() {
         <h2 className="font-display mt-6 max-w-3xl text-4xl leading-tight md:text-7xl">
           Un recorrido corto. No cinco silos.
         </h2>
-        <div className="mt-16 grid grid-cols-3 gap-3 md:gap-6">
-          {pathSteps.map((s) => (
-            <div
-              key={s.name}
-              className="rounded-2xl border border-border bg-card p-4 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] md:p-8"
-            >
-              <p className="eyebrow">{s.n}</p>
-              <h3 className="font-display mt-3 text-base leading-tight md:text-3xl">{s.name}</h3>
-              <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground md:text-sm">{s.text}</p>
-            </div>
-          ))}
+        <div className="relative mt-20">
+          <div
+            aria-hidden
+            className="absolute top-[5px] right-[16.666%] left-[16.666%] h-px bg-border"
+          />
+          <ol className="grid grid-cols-3 gap-3 md:gap-8">
+            {pathSteps.map((s) => (
+              <li key={s.name} className="relative text-center">
+                <span
+                  aria-hidden
+                  className="relative z-10 mx-auto block h-2.5 w-2.5 rounded-full bg-primary"
+                />
+                <p className="eyebrow mt-6">{s.n}</p>
+                <h3 className="font-display mt-2 text-lg leading-tight md:text-3xl">{s.name}</h3>
+                <p className="mx-auto mt-3 max-w-xs text-[11px] leading-relaxed text-muted-foreground md:text-sm">
+                  {s.text}
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

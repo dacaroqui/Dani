@@ -21,7 +21,7 @@ function HerramientasPage() {
         <PageIntro
           eyebrow="Criterio"
           title="En un escenario se necesita…"
-          lede="Lista curada. Cada herramienta responde tres preguntas: qué es, para qué sirve, cuándo usarla."
+          lede="Cómo usamos el criterio en las dinámicas que siguen, para tu equipo."
         />
         <div className="mx-auto max-w-[1400px] px-5 pb-28 md:px-10 md:pb-40">
           <ToolsList />

@@ -129,8 +129,11 @@ export function Revelacion() {
 
       <section id="herramientas-escenario" className="border-t border-border py-28 md:py-40">
         <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-          <p className="eyebrow">En un escenario se necesita…</p>
-          <div className="mt-10">
+          <p className="font-display text-3xl leading-tight md:text-5xl">En un escenario se necesita…</p>
+          <p className="mt-5 max-w-2xl text-base text-muted-foreground md:text-lg">
+            Cómo usamos el criterio en las dinámicas que siguen, para tu equipo.
+          </p>
+          <div className="mt-12">
             <ToolsList />
           </div>
           <Link
