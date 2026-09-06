@@ -8,7 +8,7 @@ export function Umbral() {
     <section id="umbral" ref={ref} className="border-t border-border">
       <div className="reveal mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32" data-visible={visible}>
         <p className="eyebrow">04 — Umbral</p>
-        <h2 className="font-display mt-6 max-w-[16ch] text-4xl leading-[1.05] md:text-7xl">
+        <h2 className="font-display mt-6 whitespace-nowrap text-[clamp(1.05rem,4.8vw,4.5rem)] leading-none tracking-tight">
           ¿Qué tan deformado estás?
         </h2>
         <p className="mt-8 max-w-xl text-lg text-muted-foreground">
