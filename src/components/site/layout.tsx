@@ -2,15 +2,19 @@ import type { ReactNode } from "react";
 import { Nav } from "@/components/site/nav";
 import { Footer } from "@/components/site/footer";
 import { Thread } from "@/components/site/thread";
+import { HeroMesh } from "@/components/site/hero-mesh";
 import { cn } from "@/lib/utils";
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <div className="relative min-h-svh">
-      <Nav />
-      <Thread />
-      {children}
-      <Footer />
+      <HeroMesh />
+      <div className="relative z-10">
+        <Nav />
+        <Thread />
+        {children}
+        <Footer />
+      </div>
     </div>
   );
 }

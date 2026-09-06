@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
-const COLS = 11;
-const ROWS = 13;
+const COLS = 14;
+const ROWS = 10;
 
 type Vert = { u: number; v: number; ph: number };
 
@@ -12,13 +12,14 @@ function verts(): Vert[] {
       list.push({
         u: c / (COLS - 1),
         v: r / (ROWS - 1),
-        ph: (c * 0.7 + r * 1.1) % Math.PI * 2,
+        ph: ((c * 0.7 + r * 1.1) % Math.PI) * 2,
       });
     }
   }
   return list;
 }
 
+/** Retícula de fondo: onda continua, brillo y warp al cursor. Detrás del contenido. */
 export function HeroMesh() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -55,15 +56,15 @@ export function HeroMesh() {
       const pts = mesh.map((v) => {
         const wave = reduced
           ? 0
-          : Math.sin(t * 1.05 + v.u * 4.2 + v.v * 3.1 + v.ph) * 0.032 +
-            Math.sin(t * 0.48 - v.u * 2.4 + v.v * 1.7) * 0.018;
+          : Math.sin(t * 0.85 + v.u * 3.6 + v.v * 2.8 + v.ph) * 0.026 +
+            Math.sin(t * 0.4 - v.u * 2.1 + v.v * 1.5) * 0.014;
         const dx = mouse.x - v.u;
         const dy = mouse.y - v.v;
-        const near = mouse.on ? Math.max(0, 1 - Math.hypot(dx, dy) / 0.3) : 0;
-        const z = wave + near * 0.08;
-        const px = (v.u - 0.5) * (1 + z * 0.5) + 0.5 - near * dx * 0.045;
-        const py = (v.v - 0.5) * (1 + z * 0.38) + 0.5 + wave * 0.85 - near * dy * 0.035;
-        return { x: px * w, y: py * h, near, z };
+        const near = mouse.on ? Math.max(0, 1 - Math.hypot(dx, dy) / 0.26) : 0;
+        const z = wave + near * 0.06;
+        const px = (v.u - 0.5) * (1 + z * 0.4) + 0.5 - near * dx * 0.03;
+        const py = (v.v - 0.5) * (1 + z * 0.3) + 0.5 + wave * 0.7 - near * dy * 0.025;
+        return { x: px * w, y: py * h, near };
       });
 
       for (let r = 0; r < ROWS - 1; r++) {
@@ -84,9 +85,9 @@ export function HeroMesh() {
             ctx.lineTo(pb.x, pb.y);
             ctx.lineTo(pd.x, pd.y);
             ctx.closePath();
-            ctx.fillStyle = `oklch(0.9 0.24 140 / ${0.015 + glow * 0.12})`;
-            ctx.strokeStyle = `oklch(0.9 0.24 140 / ${0.05 + glow * 0.5})`;
-            ctx.lineWidth = 0.7 + glow * 0.9;
+            ctx.fillStyle = `oklch(0.9 0.24 140 / ${0.008 + glow * 0.055})`;
+            ctx.strokeStyle = `oklch(0.9 0.24 140 / ${0.022 + glow * 0.28})`;
+            ctx.lineWidth = 0.6 + glow * 0.7;
             ctx.fill();
             ctx.stroke();
           }
@@ -100,36 +101,32 @@ export function HeroMesh() {
       raf = requestAnimationFrame(tick);
     };
 
-    const onMove = (e: Event) => {
-      const ev = e as globalThis.PointerEvent;
-      const box = canvas.getBoundingClientRect();
-      mouse.x = (ev.clientX - box.left) / box.width;
-      mouse.y = (ev.clientY - box.top) / box.height;
+    const onMove = (e: PointerEvent) => {
+      mouse.x = e.clientX / window.innerWidth;
+      mouse.y = e.clientY / window.innerHeight;
       mouse.on = true;
     };
-    const onLeave = () => {
-      mouse.on = false;
-    };
 
-    const section = wrap.closest("section");
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(wrap);
-    section?.addEventListener("pointermove", onMove);
-    section?.addEventListener("pointerleave", onLeave);
+    window.addEventListener("pointermove", onMove, { passive: true });
     raf = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
-      section?.removeEventListener("pointermove", onMove);
-      section?.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("pointermove", onMove);
     };
   }, []);
 
   return (
-    <div ref={wrapRef} className="absolute inset-0">
-      <canvas ref={canvasRef} className="h-full w-full" aria-hidden />
+    <div
+      ref={wrapRef}
+      className="pointer-events-none fixed inset-0 z-0"
+      aria-hidden
+    >
+      <canvas ref={canvasRef} className="h-full w-full" />
     </div>
   );
 }

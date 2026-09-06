@@ -1,5 +1,4 @@
 import { useReveal } from "@/hooks/use-reveal";
-import { HeroMesh } from "@/components/site/hero-mesh";
 import { site } from "@/content";
 
 export function Ordinario() {
@@ -7,7 +6,7 @@ export function Ordinario() {
 
   return (
     <section id="ordinario" ref={ref} className="relative min-h-svh border-b border-border pt-20">
-      <div className="mx-auto grid min-h-[calc(100svh-5rem)] max-w-[1400px] items-center gap-10 px-5 md:grid-cols-[1.05fr_0.95fr] md:px-10">
+      <div className="mx-auto flex min-h-[calc(100svh-5rem)] max-w-[1400px] items-center px-5 md:px-10">
         <div className="reveal flex flex-col justify-center py-16" data-visible={visible}>
           <p className="eyebrow">01 — Ordinario</p>
           <p className="mt-6 text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
@@ -19,9 +18,6 @@ export function Ordinario() {
           <p className="mt-12 max-w-xl text-lg leading-snug text-muted-foreground md:text-2xl">
             {site.tagline}
           </p>
-        </div>
-        <div className="relative hidden h-full min-h-[50vh] md:block" aria-hidden>
-          <HeroMesh />
         </div>
       </div>
     </section>
