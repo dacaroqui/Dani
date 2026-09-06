@@ -55,6 +55,32 @@ export function Retorno() {
             <AudienceCard key={a.id} a={a} />
           ))}
         </div>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <Link
+            to="/test"
+            className="group rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors hover:border-primary hover:bg-primary/10 md:p-10"
+          >
+            <p className="eyebrow">Test</p>
+            <p className="font-display mt-4 text-2xl md:text-3xl">Empezar ahora</p>
+            <p className="mt-3 text-sm text-muted-foreground">5 preguntas · resultado inmediato · sin registro</p>
+            <span className="mt-8 inline-flex text-sm tracking-[0.16em] text-primary uppercase">
+              Hacer el test
+              <span className="ml-3 transition-transform group-hover:translate-x-2">→</span>
+            </span>
+          </Link>
+          <Link
+            to="/contacto"
+            className="group rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors hover:border-primary hover:bg-primary/10 md:p-10"
+          >
+            <p className="eyebrow">Conversar</p>
+            <p className="font-display mt-4 text-2xl md:text-3xl">Hablar con Dani</p>
+            <p className="mt-3 text-sm text-muted-foreground">30 min · online · sin receta</p>
+            <span className="mt-8 inline-flex text-sm tracking-[0.16em] uppercase transition-colors group-hover:text-primary">
+              Escribir
+              <span className="ml-3 transition-transform group-hover:translate-x-2">→</span>
+            </span>
+          </Link>
+        </div>
       </div>
     </section>
   );
