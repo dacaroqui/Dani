@@ -5,6 +5,17 @@ import { assignCluster, followActivity, gauss } from "@/lib/mesh-membrane";
 const COLS = 16;
 const ROWS = 12;
 
+/** Stroke / fill: rest is readable; peak follows tension, not a neon bloom. */
+const REST_STROKE = 0.07;
+const DEFORM_STROKE = 0.30;
+const REST_FILL = 0.016;
+const DEFORM_FILL = 0.078;
+const REST_WIDTH = 0.7;
+const DEFORM_WIDTH = 0.85;
+const STATIC_STROKE = 0.07;
+const LIGHT_SIGMA_NEAR = 0.13;
+const LIGHT_SIGMA_FAR = 0.24;
+
 type Node = {
   u: number;
   v: number;
@@ -330,23 +341,37 @@ export function HeroMesh() {
       ctx.lineJoin = "round";
       ctx.lineCap = "round";
 
+      // Light follows the tension wave: needs some displacement (no hover-only),
+      // but a wide gaussian so a region reads, not one triangle.
+      const heatAt = new Float64Array(nodes.length);
+      for (const s of sites) {
+        for (const i of s.idxs) {
+          if (i === undefined) continue;
+          heatAt[i] = Math.max(heatAt[i] ?? 0, s.heat);
+        }
+      }
+      const lit = nodes.map((n, i) => {
+        const def = Math.min(1, Math.hypot(n.x - n.rx, n.y - n.ry) / maxDisp);
+        const defSoft = def ** 0.52;
+        const dist = Math.hypot(field.x - n.u, field.y - n.v);
+        const region = 0.58 * gauss(dist, LIGHT_SIGMA_NEAR) + 0.42 * gauss(dist, LIGHT_SIGMA_FAR);
+        return Math.min(
+          1,
+          defSoft * (0.58 + region * 0.62) + region * defSoft * activity * 0.28 + (heatAt[i] ?? 0) * 0.22,
+        );
+      });
       for (const f of faces) {
         const a = nodes[f.a];
         const b = nodes[f.b];
         const c = nodes[f.c];
         if (!a || !b || !c) continue;
-        const def =
-          (Math.hypot(a.x - a.rx, a.y - a.ry) +
-            Math.hypot(b.x - b.rx, b.y - b.ry) +
-            Math.hypot(c.x - c.rx, c.y - c.ry)) /
-          (3 * maxDisp);
-        const d = Math.min(1, def);
+        const L = Math.min(1, ((lit[f.a] ?? 0) + (lit[f.b] ?? 0) + (lit[f.c] ?? 0)) / 3);
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
         ctx.lineTo(c.x, c.y);
         ctx.closePath();
-        ctx.fillStyle = `oklch(0.82 0.1 142 / ${0.01 + d * 0.04})`;
+        ctx.fillStyle = `oklch(0.84 0.11 142 / ${REST_FILL + L * DEFORM_FILL})`;
         ctx.fill();
       }
 
@@ -354,14 +379,12 @@ export function HeroMesh() {
         const a = nodes[e.a];
         const b = nodes[e.b];
         if (!a || !b) continue;
-        const def =
-          (Math.hypot(a.x - a.rx, a.y - a.ry) + Math.hypot(b.x - b.rx, b.y - b.ry)) / (2 * maxDisp);
-        const d = Math.min(1, def);
+        const L = Math.min(1, ((lit[e.a] ?? 0) + (lit[e.b] ?? 0)) / 2);
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
-        ctx.strokeStyle = `oklch(0.84 0.12 142 / ${0.045 + d * 0.16})`;
-        ctx.lineWidth = 0.65 + d * 0.55;
+        ctx.strokeStyle = `oklch(${0.82 + L * 0.06} ${0.09 + L * 0.06} 142 / ${REST_STROKE + L * DEFORM_STROKE})`;
+        ctx.lineWidth = REST_WIDTH + L * DEFORM_WIDTH;
         ctx.stroke();
       }
 
@@ -390,9 +413,9 @@ export function HeroMesh() {
           ctx.moveTo(na.x, na.y);
           ctx.lineTo(nb.x, nb.y);
           ctx.strokeStyle = front
-            ? `oklch(0.86 0.14 142 / ${0.12 + hpow * 0.38})`
-            : `oklch(0.78 0.08 142 / ${0.06 + hpow * 0.16})`;
-          ctx.lineWidth = front ? 1.05 + hpow * 0.55 : 0.65;
+            ? `oklch(0.86 0.15 142 / ${0.16 + hpow * 0.42})`
+            : `oklch(0.78 0.09 142 / ${0.08 + hpow * 0.18})`;
+          ctx.lineWidth = front ? 1.1 + hpow * 0.6 : 0.7;
           if (!front) ctx.setLineDash([3, 5]);
           ctx.stroke();
           ctx.setLineDash([]);
@@ -412,8 +435,8 @@ export function HeroMesh() {
         ctx.beginPath();
         ctx.moveTo(a.rx, a.ry);
         ctx.lineTo(b.rx, b.ry);
-        ctx.strokeStyle = "oklch(0.84 0.08 142 / 0.05)";
-        ctx.lineWidth = 0.65;
+        ctx.strokeStyle = `oklch(0.84 0.09 142 / ${STATIC_STROKE})`;
+        ctx.lineWidth = REST_WIDTH;
         ctx.stroke();
       }
     };
