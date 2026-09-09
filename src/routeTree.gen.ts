@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ComoEntrarRouteImport } from './routes/como-entrar'
+import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as DeformacionRouteImport } from './routes/deformacion'
+import { Route as HerramientasRouteImport } from './routes/herramientas'
+import { Route as InglesRouteImport } from './routes/ingles'
+import { Route as InteraccionesRouteImport } from './routes/interacciones'
+import { Route as SobreDaniRouteImport } from './routes/sobre-dani'
+import { Route as TestRouteImport } from './routes/test'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComoEntrarRoute = ComoEntrarRouteImport.update({
+  id: '/como-entrar',
+  path: '/como-entrar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeformacionRoute = DeformacionRouteImport.update({
+  id: '/deformacion',
+  path: '/deformacion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HerramientasRoute = HerramientasRouteImport.update({
+  id: '/herramientas',
+  path: '/herramientas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InglesRoute = InglesRouteImport.update({
+  id: '/ingles',
+  path: '/ingles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InteraccionesRoute = InteraccionesRouteImport.update({
+  id: '/interacciones',
+  path: '/interacciones',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreDaniRoute = SobreDaniRouteImport.update({
+  id: '/sobre-dani',
+  path: '/sobre-dani',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestRoute = TestRouteImport.update({
+  id: '/test',
+  path: '/test',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/como-entrar': typeof ComoEntrarRoute
+  '/contacto': typeof ContactoRoute
+  '/deformacion': typeof DeformacionRoute
+  '/herramientas': typeof HerramientasRoute
+  '/ingles': typeof InglesRoute
+  '/interacciones': typeof InteraccionesRoute
+  '/sobre-dani': typeof SobreDaniRoute
+  '/test': typeof TestRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/como-entrar': typeof ComoEntrarRoute
+  '/contacto': typeof ContactoRoute
+  '/deformacion': typeof DeformacionRoute
+  '/herramientas': typeof HerramientasRoute
+  '/ingles': typeof InglesRoute
+  '/interacciones': typeof InteraccionesRoute
+  '/sobre-dani': typeof SobreDaniRoute
+  '/test': typeof TestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/como-entrar': typeof ComoEntrarRoute
+  '/contacto': typeof ContactoRoute
+  '/deformacion': typeof DeformacionRoute
+  '/herramientas': typeof HerramientasRoute
+  '/ingles': typeof InglesRoute
+  '/interacciones': typeof InteraccionesRoute
+  '/sobre-dani': typeof SobreDaniRoute
+  '/test': typeof TestRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/como-entrar'
+    | '/contacto'
+    | '/deformacion'
+    | '/herramientas'
+    | '/ingles'
+    | '/interacciones'
+    | '/sobre-dani'
+    | '/test'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/como-entrar'
+    | '/contacto'
+    | '/deformacion'
+    | '/herramientas'
+    | '/ingles'
+    | '/interacciones'
+    | '/sobre-dani'
+    | '/test'
+  id:
+    | '__root__'
+    | '/'
+    | '/como-entrar'
+    | '/contacto'
+    | '/deformacion'
+    | '/herramientas'
+    | '/ingles'
+    | '/interacciones'
+    | '/sobre-dani'
+    | '/test'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ComoEntrarRoute: typeof ComoEntrarRoute
+  ContactoRoute: typeof ContactoRoute
+  DeformacionRoute: typeof DeformacionRoute
+  HerramientasRoute: typeof HerramientasRoute
+  InglesRoute: typeof InglesRoute
+  InteraccionesRoute: typeof InteraccionesRoute
+  SobreDaniRoute: typeof SobreDaniRoute
+  TestRoute: typeof TestRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/como-entrar': {
+      id: '/como-entrar'
+      path: '/como-entrar'
+      fullPath: '/como-entrar'
+      preLoaderRoute: typeof ComoEntrarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/deformacion': {
+      id: '/deformacion'
+      path: '/deformacion'
+      fullPath: '/deformacion'
+      preLoaderRoute: typeof DeformacionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/herramientas': {
+      id: '/herramientas'
+      path: '/herramientas'
+      fullPath: '/herramientas'
+      preLoaderRoute: typeof HerramientasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ingles': {
+      id: '/ingles'
+      path: '/ingles'
+      fullPath: '/ingles'
+      preLoaderRoute: typeof InglesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/interacciones': {
+      id: '/interacciones'
+      path: '/interacciones'
+      fullPath: '/interacciones'
+      preLoaderRoute: typeof InteraccionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre-dani': {
+      id: '/sobre-dani'
+      path: '/sobre-dani'
+      fullPath: '/sobre-dani'
+      preLoaderRoute: typeof SobreDaniRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/test': {
+      id: '/test'
+      path: '/test'
+      fullPath: '/test'
+      preLoaderRoute: typeof TestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ComoEntrarRoute: ComoEntrarRoute,
+  ContactoRoute: ContactoRoute,
+  DeformacionRoute: DeformacionRoute,
+  HerramientasRoute: HerramientasRoute,
+  InglesRoute: InglesRoute,
+  InteraccionesRoute: InteraccionesRoute,
+  SobreDaniRoute: SobreDaniRoute,
+  TestRoute: TestRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

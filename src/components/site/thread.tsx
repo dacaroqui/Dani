@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-/** The line born in the hero: it follows the reader through the whole page. */
+/** Hilo fino de lectura. Sin leyenda: el riel no habla. */
 export function Thread() {
   const [p, setP] = useState(0);
 
@@ -24,14 +24,11 @@ export function Thread() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed top-1/2 left-5 z-40 hidden h-[46svh] -translate-y-1/2 lg:block">
+    <div className="pointer-events-none fixed top-1/2 left-5 z-40 hidden h-[46svh] -translate-y-1/2 xl:block">
       <div className="relative h-full w-px bg-border">
+        <div className="absolute top-0 left-0 w-px bg-primary" style={{ height: `${p * 100}%` }} />
         <div
-          className="absolute top-0 left-0 w-px bg-primary transition-[height] duration-200"
-          style={{ height: `${p * 100}%` }}
-        />
-        <div
-          className="absolute -left-[3px] h-[7px] w-[7px] rounded-full bg-primary transition-[top] duration-200"
+          className="absolute -left-[3px] h-[7px] w-[7px] rounded-full bg-primary"
           style={{ top: `calc(${p * 100}% - 3px)` }}
         />
       </div>
