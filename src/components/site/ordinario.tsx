@@ -6,7 +6,7 @@ export function Ordinario() {
 
   return (
     <section id="ordinario" ref={ref} className="relative min-h-svh border-b border-border pt-20">
-      <div className="mx-auto flex min-h-[calc(100svh-5rem)] max-w-[1400px] items-center px-5 md:px-10">
+      <div className="relative mx-auto flex min-h-[calc(100svh-5rem)] max-w-[1400px] items-center px-5 md:px-10">
         <div className="reveal flex flex-col justify-center py-16" data-visible={visible}>
           <p className="eyebrow">01 — Ordinario</p>
           <p className="mt-6 text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
@@ -19,6 +19,12 @@ export function Ordinario() {
             {site.tagline}
           </p>
         </div>
+        <img
+          src="/favicon.svg"
+          alt=""
+          aria-hidden
+          className="pointer-events-none absolute top-1/2 right-5 hidden w-[min(40vw,320px)] -translate-y-1/2 lg:right-10 lg:block"
+        />
       </div>
     </section>
   );
