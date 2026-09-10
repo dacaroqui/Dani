@@ -28,7 +28,7 @@ export function Nav() {
     >
       <nav className="mx-auto flex h-20 max-w-[1400px] items-center justify-between px-5 md:px-10">
         <Link to="/" className="flex items-center" aria-label="Dani Jiménez">
-          <img src="/favicon.svg" alt="" width={32} height={32} className="h-8 w-8" />
+          <img src="/favicon.svg?v=2" alt="" width={32} height={32} className="h-8 w-8" />
         </Link>
 
         <div className="hidden items-center gap-9 lg:flex">
