@@ -18,34 +18,47 @@ export function Umbral() {
         <div className="mt-8 grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
             <p className="max-w-xl text-lg text-muted-foreground">
-              La mayoría no lo nota: sigue como siempre hasta que la sala se sale del plan. Ahí sí hay una salida.
+              A veces es miedo. A veces es resolver como siempre, porque una vez funcionó, sin preguntar si eso aún cambia algo.
             </p>
-            <div className="mt-12 grid gap-5">
-              <Link
-                to="/test"
-                className="group rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors hover:border-primary hover:bg-primary/10 md:p-10"
-              >
-                <p className="eyebrow">Test</p>
-                <p className="font-display mt-4 text-2xl md:text-3xl">Empezar ahora</p>
-                <p className="mt-3 text-sm text-muted-foreground">5 preguntas · resultado inmediato · sin registro</p>
-                <span className="mt-8 inline-flex text-sm tracking-[0.16em] text-primary uppercase">
-                  Hacer el test
-                  <span className="ml-3 transition-transform group-hover:translate-x-2">→</span>
-                </span>
-              </Link>
-              <Link
-                to="/contacto"
-                className="group rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors hover:border-primary hover:bg-primary/10 md:p-10"
-              >
-                <p className="eyebrow">Conversar</p>
-                <p className="font-display mt-4 text-2xl md:text-3xl">Hablar con Dani</p>
-                <p className="mt-3 text-sm text-muted-foreground">30 min · online · sin receta</p>
-                <span className="mt-8 inline-flex text-sm tracking-[0.16em] uppercase transition-colors group-hover:text-primary">
-                  Escribir
-                  <span className="ml-3 transition-transform group-hover:translate-x-2">→</span>
-                </span>
-              </Link>
-            </div>
+            <p className="mt-10 max-w-xl text-base text-muted-foreground">
+              Por eso creamos dos líneas de trabajo.
+            </p>
+            <ul className="mt-6 max-w-xl space-y-5">
+              <li>
+                <Link
+                  to="/ingles"
+                  className="group flex items-start gap-3.5 text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  <span
+                    className="mt-1.5 h-2.5 w-2.5 shrink-0 rotate-45 border border-teal"
+                    aria-hidden
+                  />
+                  <span>
+                    <span className="eyebrow text-teal">English</span>
+                    <span className="mt-1 block text-base leading-snug">
+                      Cuando el idioma tensó la sala.
+                    </span>
+                  </span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/interacciones"
+                  className="group flex items-start gap-3.5 text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  <span
+                    className="mt-1.5 h-2.5 w-2.5 shrink-0 border border-primary"
+                    aria-hidden
+                  />
+                  <span>
+                    <span className="eyebrow text-primary">Interacciones</span>
+                    <span className="mt-1 block text-base leading-snug">
+                      Cuando la dinámica ya no alcanza.
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            </ul>
           </div>
           <UmbralForm className="mx-auto h-[300px] w-full max-w-[420px] lg:sticky lg:top-28 lg:h-[420px]" />
         </div>
