@@ -9,13 +9,16 @@ export function Umbral() {
     <section id="umbral" ref={ref} className="border-t border-border">
       <div className="reveal mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32" data-visible={visible}>
         <p className="eyebrow">04 — Umbral</p>
-        <h2 className="font-display mt-6 whitespace-nowrap text-[clamp(1.05rem,4.8vw,4.5rem)] leading-none tracking-tight">
+        <p className="mt-6 text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
+          Te has preguntado
+        </p>
+        <h2 className="font-display mt-4 whitespace-nowrap text-[clamp(1.05rem,4.8vw,4.5rem)] leading-none tracking-tight">
           ¿Qué tan deformado estás?
         </h2>
         <div className="mt-8 grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
             <p className="max-w-xl text-lg text-muted-foreground">
-              Un test de autoobservación. Entras directo a las preguntas. El correo no es la puerta.
+              La mayoría no lo nota: sigue como siempre hasta que la sala se sale del plan. Ahí sí hay una salida.
             </p>
             <div className="mt-12 grid gap-5">
               <Link
