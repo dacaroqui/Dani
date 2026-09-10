@@ -19,12 +19,14 @@ export function Ordinario() {
             {site.tagline}
           </p>
         </div>
-        <img
-          src="/favicon.svg"
-          alt=""
-          aria-hidden
-          className="pointer-events-none absolute top-1/2 right-5 hidden w-[min(40vw,320px)] -translate-y-1/2 lg:right-10 lg:block"
-        />
+        <div className="pointer-events-none absolute top-1/2 right-5 hidden w-[min(40vw,320px)] -translate-y-1/2 lg:right-10 lg:block">
+          <img
+            src="/favicon.svg"
+            alt=""
+            aria-hidden
+            className="w-full motion-safe:animate-mark-float"
+          />
+        </div>
       </div>
     </section>
   );
