@@ -20,12 +20,13 @@ export function Ordinario() {
           </p>
         </div>
         <div className="pointer-events-none absolute top-1/2 right-5 hidden w-[min(40vw,320px)] -translate-y-1/2 lg:right-10 lg:block">
-          <img
-            src="/favicon.svg?v=2"
-            alt=""
-            aria-hidden
-            className="w-full motion-safe:animate-mark-float"
-          />
+          <div className="relative motion-safe:animate-mark-float">
+            <img src="/favicon.svg?v=2" alt="" aria-hidden className="relative z-10 w-full" />
+            <span
+              aria-hidden
+              className="absolute bottom-[6%] left-1/2 z-0 h-[10%] w-[58%] -translate-x-1/2 rounded-[100%] bg-primary/30 blur-md motion-safe:animate-mark-glow"
+            />
+          </div>
         </div>
       </div>
     </section>

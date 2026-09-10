@@ -36,7 +36,8 @@
   --color-neon: var(--neon);
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --animate-mark-float: mark-float 5s ease-in-out infinite;
+  --animate-mark-float: mark-float 4s ease-in-out infinite;
+  --animate-mark-glow: mark-glow 4s ease-in-out infinite;
 }
 
 @keyframes mark-float {
@@ -45,7 +46,19 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-3px);
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes mark-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.18;
+    transform: translateX(-50%) scale(0.82);
   }
 }
 
