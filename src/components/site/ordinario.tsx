@@ -11,10 +11,10 @@ export function Ordinario() {
         <div className="reveal flex flex-col justify-center py-16" data-visible={visible}>
           <p className="eyebrow">01 — Ordinario</p>
           <p className="mt-6 text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
-            Facilitación · Formación de facilitadores
+            Interacción · Relacionamiento
           </p>
           <h1 className="font-display mt-8 max-w-[15ch] text-[12vw] leading-[0.95] tracking-[0.01em] md:text-[5.4vw]">
-            Quizás no necesitas otra dinámica…
+            Liderar no es decirles qué hacer.
           </h1>
           <p className="mt-12 max-w-xl text-lg leading-snug text-muted-foreground md:text-2xl">
             {site.tagline}

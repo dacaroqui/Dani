@@ -27,11 +27,11 @@ export function Confianza() {
             </div>
 
             <p className="font-display mt-10 text-3xl leading-tight md:text-5xl">
-              Facilitadores. Coaches. Líderes.
+              Points of Interactions.
             </p>
             <p className="mt-6 max-w-lg text-sm leading-relaxed text-muted-foreground md:text-base">
-              Dani Jiménez forma a quienes sostienen grupos. Su trabajo no consiste en entregar más
-              herramientas, sino en devolverle a cada facilitador la capacidad de decidir con
+              Dani Jiménez trabaja con quienes sostienen equipos. Su trabajo no consiste en entregar
+              más herramientas, sino en devolverle a cada persona la capacidad de decidir con
               criterio propio en el momento en que la sala se sale del plan.
             </p>
 

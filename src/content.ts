@@ -325,7 +325,7 @@ export function testResult(score: number) {
 }
 
 export const figures = [
-  { n: "26", l: "años facilitando" },
+  { n: "26", l: "años de práctica" },
   { n: "6", l: "países" },
   { n: "+400", l: "procesos acompañados" },
 ] as const;
@@ -334,7 +334,7 @@ export const orgs = [
   "Universidades",
   "ONG internacionales",
   "Equipos de innovación",
-  "Escuelas de facilitación",
+  "Escuelas de liderazgo",
   "Empresas B",
   "Administración pública",
 ] as const;
