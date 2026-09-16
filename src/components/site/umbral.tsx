@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useReveal } from "@/hooks/use-reveal";
-import { UmbralForm } from "@/components/site/umbral-form";
+import { MarkSpin } from "@/components/site/umbral-form";
 
 export function Umbral() {
   const { ref, visible } = useReveal<HTMLElement>(0.2);
@@ -19,6 +19,12 @@ export function Umbral() {
           <div>
             <p className="max-w-xl text-lg text-muted-foreground">
               A veces es miedo. A veces es resolver como siempre, porque una vez funcionó, sin preguntar si eso aún cambia algo.
+            </p>
+            <p className="mt-8 max-w-xl text-base text-foreground/80">
+              Equipo trabado. Decisión difícil. Feedback que se pone feo. Dos que no fluyen.
+            </p>
+            <p className="mt-4 max-w-xl text-base text-muted-foreground">
+              Interacción: lo que pasa entre gente cuando hay que avanzar.
             </p>
             <p className="mt-10 max-w-xl text-base text-muted-foreground">
               Por eso creamos dos líneas de trabajo.
@@ -60,7 +66,7 @@ export function Umbral() {
               </li>
             </ul>
           </div>
-          <UmbralForm className="mx-auto h-[300px] w-full max-w-[420px] lg:sticky lg:top-28 lg:h-[420px]" />
+          <MarkSpin className="mx-auto h-[300px] w-full max-w-[420px] lg:sticky lg:top-28 lg:h-[420px]" />
         </div>
       </div>
     </section>

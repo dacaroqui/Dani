@@ -6,13 +6,13 @@ const COLS = 16;
 const ROWS = 12;
 
 /** Stroke / fill: rest is readable; peak follows tension, not a neon bloom. */
-const REST_STROKE = 0.07;
-const DEFORM_STROKE = 0.30;
-const REST_FILL = 0.016;
-const DEFORM_FILL = 0.078;
+const REST_STROKE = 0.055;
+const DEFORM_STROKE = 0.2;
+const REST_FILL = 0.012;
+const DEFORM_FILL = 0.05;
 const REST_WIDTH = 0.7;
 const DEFORM_WIDTH = 0.85;
-const STATIC_STROKE = 0.07;
+const STATIC_STROKE = 0.055;
 const LIGHT_SIGMA_NEAR = 0.13;
 const LIGHT_SIGMA_FAR = 0.24;
 
@@ -371,7 +371,7 @@ export function HeroMesh() {
         ctx.lineTo(b.x, b.y);
         ctx.lineTo(c.x, c.y);
         ctx.closePath();
-        ctx.fillStyle = `oklch(0.84 0.11 142 / ${REST_FILL + L * DEFORM_FILL})`;
+        ctx.fillStyle = `oklch(0.76 0.045 150 / ${REST_FILL + L * DEFORM_FILL})`;
         ctx.fill();
       }
 
@@ -383,7 +383,7 @@ export function HeroMesh() {
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
-        ctx.strokeStyle = `oklch(${0.82 + L * 0.06} ${0.09 + L * 0.06} 142 / ${REST_STROKE + L * DEFORM_STROKE})`;
+        ctx.strokeStyle = `oklch(${0.74 + L * 0.05} ${0.04 + L * 0.03} 150 / ${REST_STROKE + L * DEFORM_STROKE})`;
         ctx.lineWidth = REST_WIDTH + L * DEFORM_WIDTH;
         ctx.stroke();
       }
@@ -413,8 +413,8 @@ export function HeroMesh() {
           ctx.moveTo(na.x, na.y);
           ctx.lineTo(nb.x, nb.y);
           ctx.strokeStyle = front
-            ? `oklch(0.86 0.15 142 / ${0.16 + hpow * 0.42})`
-            : `oklch(0.78 0.09 142 / ${0.08 + hpow * 0.18})`;
+            ? `oklch(0.78 0.07 150 / ${0.1 + hpow * 0.26})`
+            : `oklch(0.7 0.035 150 / ${0.05 + hpow * 0.1})`;
           ctx.lineWidth = front ? 1.1 + hpow * 0.6 : 0.7;
           if (!front) ctx.setLineDash([3, 5]);
           ctx.stroke();
@@ -435,7 +435,7 @@ export function HeroMesh() {
         ctx.beginPath();
         ctx.moveTo(a.rx, a.ry);
         ctx.lineTo(b.rx, b.ry);
-        ctx.strokeStyle = `oklch(0.84 0.09 142 / ${STATIC_STROKE})`;
+        ctx.strokeStyle = `oklch(0.76 0.04 150 / ${STATIC_STROKE})`;
         ctx.lineWidth = REST_WIDTH;
         ctx.stroke();
       }
