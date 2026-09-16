@@ -220,3 +220,90 @@ export function UmbralForm({ className = "" }: { className?: string }) {
     </div>
   );
 }
+
+/**
+ * Isotipo como 3D suave: flota + giro lento de eje Y (squash 2D) + rim verde
+ * suave vía sombra. Canvas 2D; sin interacción.
+ */
+export function MarkSpin({ className = "" }: { className?: string }) {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const wrap = wrapRef.current;
+    if (!canvas || !wrap) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const img = new Image();
+    img.src = "/favicon.svg?v=2";
+    let ready = false;
+    let raf = 0;
+    let t = 0;
+
+    const fit = () => {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const w = wrap.clientWidth;
+      const h = wrap.clientHeight;
+      canvas.width = Math.max(1, Math.floor(w * dpr));
+      canvas.height = Math.max(1, Math.floor(h * dpr));
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const paint = () => {
+      const w = wrap.clientWidth;
+      const h = wrap.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      if (!ready) return;
+      const iw = Math.min(w, h) * 0.74;
+      const ih = iw * ((img.naturalHeight || 414) / (img.naturalWidth || 455));
+      const yaw = reduced ? 0.42 : t * 0.3;
+      const floatY = reduced ? 0 : Math.sin(t * 0.7) * h * 0.028;
+      ctx.save();
+      ctx.translate(w / 2, h / 2 + floatY);
+      ctx.scale(Math.cos(yaw), 1);
+      ctx.shadowColor = "oklch(0.72 0.1 150 / 0.5)";
+      ctx.shadowBlur = 26;
+      ctx.drawImage(img, -iw / 2, -ih / 2, iw, ih);
+      ctx.restore();
+    };
+
+    const tick = () => {
+      t += 0.016;
+      paint();
+      raf = requestAnimationFrame(tick);
+    };
+
+    img.onload = () => {
+      ready = true;
+      paint();
+    };
+
+    fit();
+    const ro = new ResizeObserver(() => {
+      fit();
+      paint();
+    });
+    ro.observe(wrap);
+
+    if (reduced) {
+      paint();
+      return () => ro.disconnect();
+    }
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, []);
+
+  return (
+    <div ref={wrapRef} className={`pointer-events-none relative ${className}`} aria-hidden>
+      <canvas ref={canvasRef} className="h-full w-full" />
+    </div>
+  );
+}

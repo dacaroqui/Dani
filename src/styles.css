@@ -36,35 +36,11 @@
   --color-neon: var(--neon);
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --animate-mark-float: mark-float 4s ease-in-out infinite;
-  --animate-mark-glow: mark-glow 4s ease-in-out infinite;
-}
-
-@keyframes mark-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes mark-glow {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: translateX(-50%) scale(1);
-  }
-  50% {
-    opacity: 0.18;
-    transform: translateX(-50%) scale(0.82);
-  }
 }
 
 :root {
   --radius: 0.125rem;
-  --background: oklch(0.13 0.004 285);
+  --background: oklch(0.16 0.005 285);
   --foreground: oklch(0.95 0.002 285);
   --card: oklch(0.17 0.004 285);
   --card-foreground: oklch(0.95 0.002 285);
@@ -93,7 +69,7 @@
 }
 
 .dark {
-  --background: oklch(0.13 0.004 285);
+  --background: oklch(0.16 0.005 285);
   --foreground: oklch(0.95 0.002 285);
 }
 
@@ -108,6 +84,12 @@
 
   body {
     background-color: var(--color-background);
+    /* Manchas oscuras suaves sobre grafito; nunca negro puro. */
+    background-image:
+      radial-gradient(58rem 40rem at 10% -8%, oklch(0.2 0.006 285 / 0.85), transparent 62%),
+      radial-gradient(50rem 36rem at 92% 18%, oklch(0.1 0.004 285 / 0.8), transparent 64%),
+      radial-gradient(66rem 48rem at 45% 112%, oklch(0.09 0.004 285 / 0.85), transparent 66%);
+    background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;

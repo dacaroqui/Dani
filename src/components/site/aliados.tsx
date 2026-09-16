@@ -11,11 +11,12 @@ export function Aliados() {
         data-visible={visible}
       >
         <h2 className="font-display whitespace-nowrap text-[clamp(1.05rem,4.2vw,4.5rem)] leading-none tracking-tight">
-          Cómo se trabaja la deformación.
+          Soltar el sesgo. Liderar lo que importa.
         </h2>
         <p className="mt-6 max-w-2xl text-base text-muted-foreground md:text-lg">
-          Soluciones que Dani ha desarrollado para la deformación que aparece en las interacciones.
-          Inglés e Interacciones son las dos líneas de producto.
+          Los productos de Points of Interactions nacen de esa idea: la interacción y el
+          relacionamiento primero; la metodología, después. Dos líneas de trabajo — Inglés e
+          Interacciones.
         </p>
         <DualProductAccordion />
       </div>
