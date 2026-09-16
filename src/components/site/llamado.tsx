@@ -8,8 +8,7 @@ export function Llamado() {
     <section id="llamado" ref={ref} className="border-t border-border">
       <div className="mx-auto grid min-h-[88svh] max-w-[1400px] items-center gap-10 px-5 py-20 md:grid-cols-[1.05fr_0.95fr] md:px-10">
         <div className="reveal" data-visible={visible}>
-          <p className="eyebrow">02 — Llamado</p>
-          <h2 className="font-display mt-6 max-w-[16ch] text-4xl leading-[1.05] md:text-6xl">
+          <h2 className="font-display max-w-[16ch] text-4xl leading-[1.05] md:text-6xl">
             Todo lo importante ocurre en una interacción.
           </h2>
           <p className="mt-8 max-w-md text-base text-muted-foreground md:text-lg">

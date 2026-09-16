@@ -48,9 +48,7 @@ export function Revelacion() {
       <section id="revelacion" ref={ref} className="relative h-[400svh] border-t border-border">
         <div className="sticky top-0 flex h-svh items-center overflow-x-hidden">
           <div className="mx-auto w-full max-w-[1400px] px-5 md:px-10">
-            <p className="eyebrow text-center">07 — Revelación</p>
-
-            <div className="relative mt-5 flex h-[5rem] items-center justify-center md:mt-8 md:h-[8rem]">
+            <div className="relative flex h-[5rem] items-center justify-center md:h-[8rem]">
               <h2
                 className="font-display absolute text-6xl tracking-[0.04em] md:text-8xl"
                 style={{
@@ -112,13 +110,16 @@ export function Revelacion() {
                   Cómo usamos el criterio en las dinámicas que siguen, para tu equipo.
                 </p>
                 <div className="mx-auto mt-6 grid max-w-3xl gap-2 border-y border-border py-6 text-center text-base md:mt-8 md:py-8 md:grid-cols-2 md:text-xl">
-                  {["Saber qué hacer.", "Cuándo hacerlo.", "Por qué hacerlo.", "Y cuándo no intervenir."].map(
-                    (l, i) => (
-                      <p key={l} className={i === 3 ? "text-foreground" : "text-muted-foreground"}>
-                        {l}
-                      </p>
-                    ),
-                  )}
+                  {[
+                    "Saber qué hacer.",
+                    "Cuándo hacerlo.",
+                    "Por qué hacerlo.",
+                    "Y cuándo no intervenir.",
+                  ].map((l, i) => (
+                    <p key={l} className={i === 3 ? "text-foreground" : "text-muted-foreground"}>
+                      {l}
+                    </p>
+                  ))}
                 </div>
               </div>
             </div>

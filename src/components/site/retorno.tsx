@@ -45,9 +45,11 @@ export function Retorno() {
 
   return (
     <section id="retorno" ref={ref} className="border-t border-border">
-      <div className="reveal mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32" data-visible={visible}>
-        <p className="eyebrow">09 — Retorno</p>
-        <h2 className="font-display mt-6 max-w-[16ch] text-4xl leading-[1.05] md:text-6xl">
+      <div
+        className="reveal mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32"
+        data-visible={visible}
+      >
+        <h2 className="font-display max-w-[16ch] text-4xl leading-[1.05] md:text-6xl">
           Tres formas de entrar.
         </h2>
         <div className="mt-14 grid gap-5 md:grid-cols-3">
@@ -62,7 +64,9 @@ export function Retorno() {
           >
             <p className="eyebrow">Test</p>
             <p className="font-display mt-4 text-2xl md:text-3xl">Empezar ahora</p>
-            <p className="mt-3 text-sm text-muted-foreground">5 preguntas · resultado inmediato · sin registro</p>
+            <p className="mt-3 text-sm text-muted-foreground">
+              5 preguntas · resultado inmediato · sin registro
+            </p>
             <span className="mt-8 inline-flex text-sm tracking-[0.16em] text-primary uppercase">
               Hacer el test
               <span className="ml-3 transition-transform group-hover:translate-x-2">→</span>
