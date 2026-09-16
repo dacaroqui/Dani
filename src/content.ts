@@ -117,7 +117,8 @@ export const tools: Tool[] = [
     id: "lsp",
     name: "LEGO SERIOUS PLAY",
     what: "Construir con las manos lo que cuesta decir con palabras.",
-    forWhat: "Hacer visible un sistema, un conflicto o una visión que el grupo no logra verbalizar.",
+    forWhat:
+      "Hacer visible un sistema, un conflicto o una visión que el grupo no logra verbalizar.",
     when: "Cuando la conversación gira en abstracto y hace falta una forma compartida.",
   },
   {
@@ -145,7 +146,8 @@ export const tools: Tool[] = [
     id: "flow",
     name: "Flow Learning",
     what: "Una secuencia que entra por el juego, pasa por la experiencia y cierra en sentido.",
-    forWhat: "Diseñar el pulso de un taller para que el grupo no se quede en la anécdota ni en la teoría.",
+    forWhat:
+      "Diseñar el pulso de un taller para que el grupo no se quede en la anécdota ni en la teoría.",
     when: "Cuando tienes contenido sólido y lo que falla es el arco de la experiencia.",
   },
   {
@@ -215,19 +217,68 @@ export const scenarios: Scenario[] = [
   },
 ];
 
+// Para cada escenario, qué de lo que hace Dani te sirve — no una dinámica más,
+// sino el criterio (o el recurso) que sostiene ese momento. `href` apunta a la
+// línea correspondiente para seguir leyendo.
+export type ScenarioService = {
+  service: string;
+  fit: string;
+  href: "/herramientas" | "/interacciones";
+};
+
+export const scenarioServices: Record<string, ScenarioService> = {
+  silencio: {
+    service: "Coaching",
+    fit: "Leer si el silencio trabaja a favor o solo tapa algo, sin llenarlo por reflejo.",
+    href: "/herramientas",
+  },
+  monopolio: {
+    service: "Insights Discovery",
+    fit: "Nombrar el estilo que copa la sala sin convertirlo en juicio de carácter.",
+    href: "/herramientas",
+  },
+  conflicto: {
+    service: "LEGO SERIOUS PLAY",
+    fit: "Hacer visible el conflicto que el grupo no logra verbalizar.",
+    href: "/herramientas",
+  },
+  energia: {
+    service: "Pausa Activa",
+    fit: "Cambiar el ritmo del cuerpo antes de empujar más contenido.",
+    href: "/herramientas",
+  },
+  guion: {
+    service: "Flow Learning",
+    fit: "Rediseñar el pulso del grupo cuando lo que trajiste ya no sirve.",
+    href: "/interacciones",
+  },
+  pedido: {
+    service: "Maletín de Actividades Portátiles",
+    fit: "Recursos con criterio de uso: qué sostienen, qué rompen, cuándo no sacarlos.",
+    href: "/interacciones",
+  },
+  tiempo: {
+    service: "Flow Learning",
+    fit: "Diseñar el cierre como intervención, no completar el guion.",
+    href: "/interacciones",
+  },
+  pregunta: {
+    service: "Coaching",
+    fit: "Ver que esa puerta no abre y encontrar otra con criterio, no por ensayo y error.",
+    href: "/herramientas",
+  },
+};
+
 export const pathSteps = [
   {
-    n: "01",
     name: "Diagnóstico",
     text: "Ver desde dónde estás facilitando, liderando o hablando. Sin receta. Sin venderte un programa.",
   },
   {
-    n: "02",
     name: "Práctica",
     text: "Intervenir en tu sala real — o en tu inglés real — con alguien que lee lo que tú no puedes ver.",
   },
   {
-    n: "03",
     name: "Desarrollo",
     text: "Sostener el criterio en el tiempo. No cinco cursos sueltos: un recorrido que se profundiza.",
   },
