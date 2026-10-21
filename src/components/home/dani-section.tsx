@@ -31,7 +31,7 @@ export function DaniSection() {
           <p className="text-xs font-bold tracking-[0.3em] text-brand-green uppercase">
             Dani Jiménez
           </p>
-          <blockquote className="font-titulo relative z-10 mt-8 max-w-[24ch] text-[7.2vw] leading-[1.08] md:text-[2.9vw]">
+          <blockquote className="font-titulo relative z-10 mt-8 max-w-[24ch] text-[clamp(1.7rem,7.2vw,2.6rem)] leading-[1.08]">
             Soy Dani. Te muestro diferentes mapas para que tú armes el tuyo, ayudo a calibrar la
             brújula y genero la incomodidad necesaria para que te muevas en el territorio.
           </blockquote>

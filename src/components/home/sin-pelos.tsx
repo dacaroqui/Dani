@@ -81,7 +81,7 @@ export function SinPelos() {
           Sin pelos en la lengua
         </p>
 
-        <h2 className="font-titulo mt-10 text-[9.5vw] leading-[1.02] md:text-[5.6vw]">
+        <h2 className="font-titulo mt-10 text-[clamp(2.2rem,9.5vw,5rem)] leading-[1.02]">
           <span data-linea="1" className="block will-change-transform">
             Haces la reunión,
           </span>
@@ -102,7 +102,7 @@ export function SinPelos() {
           />
           <p
             data-remate
-            className="font-titulo max-w-[18ch] text-[7.5vw] leading-[1.05] md:text-[3.6vw]"
+            className="font-titulo max-w-[18ch] text-[clamp(1.8rem,7.5vw,3.25rem)] leading-[1.05]"
           >
             No es falta de ganas. <span className="text-brand-mint">Es cómo interactúas.</span>
           </p>

@@ -38,7 +38,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
             >
               {camino.nombre}
             </p>
-            <h2 className="font-titulo mt-6 text-[9vw] leading-[1.02] md:text-[3.9vw]">
+            <h2 className="font-titulo mt-6 max-w-[22ch] text-[clamp(2rem,9vw,3.5rem)] leading-[1.02] text-balance">
               {camino.claim}
             </h2>
             <p
@@ -78,15 +78,24 @@ export function Camino({ camino }: { camino: CaminoData }) {
           </div>
         </div>
 
-        <ul className="mt-16 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {/* Teselado compositivo: las tarjetas comparten bordes (rejilla de
+            una línea) y solo el módulo de la tarjeta tocada responde:
+            en inglés se expande, en Máximo Valor se pliega. */}
+        <ul
+          className={cn(
+            "mt-16 grid gap-px overflow-hidden rounded-2xl sm:grid-cols-2 xl:grid-cols-4",
+            en ? "bg-brand-green/30" : "bg-brand-lavender/40",
+          )}
+        >
           {camino.productos.map((p) => (
             <li
               key={p.nombre}
+              tabIndex={0}
               className={cn(
-                "group rounded-2xl border p-6 transition-transform duration-200 ease-out md:even:translate-y-8",
+                "group p-6 outline-none focus-visible:ring-2 focus-visible:ring-inset",
                 en
-                  ? "border-brand-green/35 bg-brand-paper hover:-translate-y-1.5 hover:-rotate-1"
-                  : "border-brand-lavender/45 bg-brand-ink/35 hover:-translate-y-1.5 hover:rotate-1",
+                  ? "bg-brand-paper focus-visible:ring-brand-green"
+                  : "bg-brand-ink/35 focus-visible:ring-brand-mint",
               )}
             >
               <div style={{ perspective: "600px" }}>
@@ -95,7 +104,9 @@ export function Camino({ camino }: { camino: CaminoData }) {
                   tones={en ? tonosVerde : tonosLavanda}
                   className={cn(
                     "h-12 w-12 transition-transform duration-200 ease-out",
-                    en ? "group-hover:scale-110" : "group-hover:[transform:rotate3d(1,1,0,26deg)]",
+                    en
+                      ? "group-hover:scale-125 group-focus-visible:scale-125 group-active:scale-125"
+                      : "group-hover:[transform:rotate3d(1,1,0,26deg)] group-focus-visible:[transform:rotate3d(1,1,0,26deg)] group-active:[transform:rotate3d(1,1,0,26deg)]",
                   )}
                 />
               </div>
