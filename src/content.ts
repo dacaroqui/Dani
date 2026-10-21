@@ -381,6 +381,66 @@ export const figures = [
   { n: "+400", l: "procesos acompañados" },
 ] as const;
 
+// Home nueva: los dos caminos. Los nombres y etiquetas identifican cada
+// línea sin depender del color.
+export type CaminoProducto = { nombre: string; lede: string };
+
+export type Camino = {
+  id: "en" | "ix";
+  nombre: string;
+  claim: string;
+  sub: string;
+  ctaTest: string;
+  lineTo: "/ingles" | "/interacciones";
+  lineLabel: string;
+  productos: CaminoProducto[];
+};
+
+export const caminos: Camino[] = [
+  {
+    id: "en",
+    nombre: "Interactions in English",
+    claim: "Sabes inglés. Lo que te frena es lo que te dices a ti mismo.",
+    sub: "Descubre qué te bloquea.",
+    ctaTest: "Hacer el test",
+    lineTo: "/ingles",
+    lineLabel: "Ver la línea",
+    productos: [
+      { nombre: "English Interview", lede: "Ensaya la conversación que importa, no un guion." },
+      { nombre: "Talk to Me", lede: "Hablar sin traducir primero: práctica real, en voz alta." },
+      {
+        nombre: "Delivering Presentations",
+        lede: "Sostén la sala en inglés cuando el plan se tuerce.",
+      },
+      {
+        nombre: "Business English Interactions in Groups (BEING)",
+        lede: "Inglés de negocio practicado en grupo, en interacción real.",
+      },
+    ],
+  },
+  {
+    id: "ix",
+    nombre: "Interacciones de Máximo Valor",
+    claim: "Liderar no se aprende acumulando técnicas.",
+    sub: "Repetir lo que una vez funcionó también deforma.",
+    ctaTest: "¿Qué tan deformado estás?",
+    lineTo: "/interacciones",
+    lineLabel: "Ver la línea",
+    productos: [
+      { nombre: "Libro Deformación Auténtica", lede: "Cómo deformarse sin perder el eje." },
+      {
+        nombre: "Mapa de Actividades Portátiles",
+        lede: "Recursos con criterio de uso, no un recetario.",
+      },
+      { nombre: "Flow Learning", lede: "Diseña el ritmo del grupo, no el del PowerPoint." },
+      {
+        nombre: "Secretos de la Educación Experiencial en Interacciones Grupales (SEEING)",
+        lede: "La experiencia como maestra, aplicada a grupos.",
+      },
+    ],
+  },
+];
+
 export const orgs = [
   "Universidades",
   "ONG internacionales",
