@@ -69,7 +69,7 @@ export function ComoTrabajo() {
           <p className="text-xs font-semibold tracking-[0.3em] text-brand-mint uppercase">
             Cómo trabajo
           </p>
-          <h2 className="font-titulo mt-10 text-[10.5vw] leading-[1.02] md:text-[5.2vw]">
+          <h2 className="font-titulo mt-10 text-[clamp(2.3rem,10.5vw,4.7rem)] leading-[1.02]">
             <span data-frase="1" className="block">
               Aquí no se toma nota,
             </span>

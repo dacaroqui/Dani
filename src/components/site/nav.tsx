@@ -27,7 +27,7 @@ export function Nav() {
         solid || open ? "border-b border-border bg-background/90 backdrop-blur-md" : ""
       }`}
     >
-      <nav className="mx-auto flex h-20 max-w-[1400px] items-center justify-between px-5 md:px-10">
+      <nav className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-5 md:h-20 md:px-10">
         <Link to="/" aria-label="Dani Jiménez — inicio">
           <Logo nameClassName="text-xs tracking-[0.22em] uppercase" />
         </Link>
@@ -60,7 +60,7 @@ export function Nav() {
       {open ? (
         <div
           id="menu-movil"
-          className="min-h-[calc(100svh-5rem)] bg-background px-5 pb-10 lg:hidden"
+          className="min-h-[calc(100svh-3.5rem)] bg-background px-5 pb-10 lg:hidden"
         >
           {navLinks.map((l) => (
             <Link

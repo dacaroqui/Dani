@@ -5,16 +5,16 @@ import { Modulo } from "@/components/home/modulo";
 import { tonosMenta, tonosVerde, tonosVioleta } from "@/components/home/tonos";
 
 /**
- * Coreografía del hero (pin + scrub). Cada cambio tiene causa:
- * 1. El círculo entra rodando desde la izquierda.
- * 2. El módulo angular entra desde la derecha y lo empuja: el círculo se
- *    deforma a semicírculo por el choque.
- * 3. La pareja al acoplarse abre espacio y aparece el titular.
- * 4. Todo se desplaza lateralmente, empujado por el módulo.
- * 5. El semicírculo sigue deformándose a triángulo con pliegues; el módulo
- *    angular se pliega sobre sí mismo.
- * 6. Las figuras se comprimen en una tira de teselado.
- * 7. Un bloque violeta sube desde abajo y lo cubre todo: engancha con la
+ * Coreografía del hero (intro al cargar + pin con scrub). Cada cambio tiene causa:
+ * 0. Al cargar, una intro breve (<2s) deja la composición completa a la vista:
+ *    las figuras entran y el titular sube línea a línea.
+ * 1. Con el scroll, el círculo avanza hacia el poliedro; este responde
+ *    plegándose y cambiando de dirección, y el contacto deforma al círculo
+ *    (círculo a semicírculo).
+ * 2. Todo se desplaza lateralmente, cediendo espacio al poliedro.
+ * 3. El semicírculo sigue a triángulo con pliegues; el poliedro se pliega más.
+ * 4. Las figuras se comprimen en una tira de teselado.
+ * 5. Un bloque violeta sube desde abajo y lo cubre todo: engancha con la
  *    siguiente sección, que arranca en el mismo violeta.
  * Sin reduced-motion el marcado por defecto ya es la composición completa.
  */
@@ -63,6 +63,29 @@ export function ScrollStory() {
         circlePathRef.current?.setAttribute("d", ptsToPath(pts));
       };
 
+      const offLeft = () => -Math.round(window.innerWidth * 0.75);
+      const offRight = () => Math.round(window.innerWidth * 0.75);
+
+      // Estado previo a la intro: la composición final llega sola en < 2s.
+      gsap.set(q("[data-circle]"), { x: offLeft, rotation: -50 });
+      gsap.set(q("[data-hepta]"), { x: offRight, rotation: 35 });
+      gsap.set(q("[data-word]"), { yPercent: 115 });
+      gsap.set(q("[data-sub]"), { opacity: 0, y: 24 });
+
+      // Intro al cargar: titular y frase visibles en el primer viewport.
+      const intro = gsap.timeline({ defaults: { ease: "power1.out" } });
+      intro.to(q("[data-circle]"), { x: 0, rotation: 0, duration: 0.7 }, 0);
+      intro.to(q("[data-hepta]"), { x: 0, rotation: 0, duration: 0.7 }, 0.3);
+      intro.to(
+        q("[data-word]"),
+        { yPercent: 0, duration: 0.55, stagger: 0.12, ease: "power2.out" },
+        0.5,
+      );
+      intro.to(q("[data-sub]"), { opacity: 1, y: 0, duration: 0.45 }, 1.0);
+
+      // Scrub: el progreso 0 es la composición completa. Los tweens declaran
+      // su inicio y no renderizan hasta que el usuario baja, para no pelear
+      // con la intro.
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
@@ -75,74 +98,66 @@ export function ScrollStory() {
         },
       });
 
-      const offLeft = () => -Math.round(window.innerWidth * 0.75);
-      const offRight = () => Math.round(window.innerWidth * 0.75);
+      // La invitación desaparece porque el usuario empieza a bajar.
+      tl.fromTo(
+        q("[data-hint]"),
+        { opacity: 1 },
+        { opacity: 0, duration: 0.25, immediateRender: false },
+        0,
+      );
 
-      // 1 + 2: entradas empujadas por el scroll.
+      // Causa: el círculo avanza hacia el poliedro; este responde plegándose
+      // y cambiando de dirección, y el contacto deforma al círculo.
       tl.fromTo(
         q("[data-circle]"),
-        { x: offLeft, rotation: -50 },
-        { x: 0, rotation: 0, duration: 1, ease: "power1.out", immediateRender: true },
-        0,
+        { x: 0 },
+        { x: 55, duration: 0.7, ease: "power1.inOut", immediateRender: false },
+        0.3,
+      );
+      tl.fromTo(
+        q("[data-hepta-inner]"),
+        { rotationY: 0 },
+        { rotationY: 48, duration: 0.8, ease: "power1.inOut", immediateRender: false },
+        0.35,
       );
       tl.fromTo(
         q("[data-hepta]"),
-        { x: offRight, rotation: 35 },
-        { x: 0, rotation: 0, duration: 1, ease: "power1.out", immediateRender: true },
-        0.55,
+        { rotation: 0, x: 0 },
+        { rotation: 22, x: 40, duration: 0.8, ease: "power1.inOut", immediateRender: false },
+        0.35,
       );
-      tl.to(q("[data-hint]"), { opacity: 0, duration: 0.3 }, 0.2);
+      tl.to(morph, { t: 1, duration: 0.8, onUpdate: applyMorph }, 0.45);
 
-      // Choque: el módulo empuja y el círculo se deforma.
-      tl.to(q("[data-hepta]"), { x: -70, duration: 0.6, ease: "power1.inOut" }, 1.7);
-      tl.to(q("[data-circle]"), { x: 45, duration: 0.6, ease: "power1.inOut" }, 1.75);
-      tl.to(morph, { t: 1, duration: 0.8, onUpdate: applyMorph }, 1.75);
-
-      // Aparece el texto.
-      tl.fromTo(
-        q("[data-word]"),
-        { yPercent: 115 },
-        { yPercent: 0, duration: 0.55, stagger: 0.14, ease: "power2.out", immediateRender: true },
-        2.3,
-      );
-      tl.fromTo(
-        q("[data-sub]"),
-        { opacity: 0, y: 24 },
-        { opacity: 1, y: 0, duration: 0.5, immediateRender: true },
-        2.95,
-      );
-
-      // Desplazamiento lateral: el conjunto cede espacio al módulo.
-      tl.to(q("[data-headline]"), { xPercent: -6, duration: 0.7, ease: "power1.inOut" }, 3.4);
+      // Desplazamiento lateral: el conjunto cede espacio al poliedro.
+      tl.to(q("[data-headline]"), { xPercent: -6, duration: 0.7, ease: "power1.inOut" }, 1.6);
       tl.to(
         q("[data-circle], [data-hepta]"),
         { x: "+=60", duration: 0.7, ease: "power1.inOut" },
-        3.4,
+        1.6,
       );
 
-      // Transformación: semicírculo a triángulo con pliegues; el módulo se pliega.
-      tl.to(morph, { t: 2, duration: 0.9, onUpdate: applyMorph }, 3.9);
-      tl.to(q("[data-facets]"), { opacity: 1, duration: 0.4 }, 4.5);
-      tl.to(q("[data-hepta-inner]"), { rotationY: 62, duration: 0.9, ease: "power1.inOut" }, 3.9);
+      // El semicírculo sigue a triángulo con pliegues; el poliedro se pliega más.
+      tl.to(morph, { t: 2, duration: 0.9, onUpdate: applyMorph }, 2.5);
+      tl.fromTo(
+        q("[data-facets]"),
+        { opacity: 0 },
+        { opacity: 1, duration: 0.4, immediateRender: false },
+        3.0,
+      );
+      tl.to(q("[data-hepta-inner]"), { rotationY: 70, duration: 0.9, ease: "power1.inOut" }, 2.5);
 
       // Las figuras se comprimen y reaparecen como teselado.
       tl.to(
         q("[data-circle], [data-hepta]"),
-        {
-          scale: 0.16,
-          y: 130,
-          opacity: 0,
-          duration: 0.8,
-          ease: "power1.in",
-        },
-        4.9,
+        { scale: 0.16, y: 130, opacity: 0, duration: 0.8, ease: "power1.in" },
+        3.6,
       );
-      tl.to(q("[data-headline]"), { yPercent: -28, opacity: 0, duration: 0.6 }, 5.15);
+      tl.to(q("[data-headline]"), { yPercent: -28, opacity: 0, duration: 0.6 }, 3.75);
       tl.fromTo(
         q("[data-tira]"),
         { scale: 0.6, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.4)", immediateRender: true },
-        5.35,
+        { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.4)", immediateRender: false },
+        4.5,
       );
 
       // Pum: el bloque de color llena la pantalla.
@@ -153,13 +168,16 @@ export function ScrollStory() {
           clipPath: "inset(0% 0% 0% 0%)",
           duration: 0.9,
           ease: "power2.inOut",
-          immediateRender: true,
+          immediateRender: false,
         },
-        5.7,
+        5.2,
       );
-      tl.to({}, { duration: 0.25 }, 6.6);
+      tl.to({}, { duration: 0.25 }, 6.15);
 
-      return () => tl.kill();
+      return () => {
+        intro.kill();
+        tl.kill();
+      };
     });
 
     return () => mm.revert();
@@ -208,7 +226,7 @@ export function ScrollStory() {
           data-headline
           className="absolute inset-x-5 bottom-[8%] z-10 md:left-[6%] md:max-w-[62%]"
         >
-          <h1 className="font-titulo text-brand-ink text-[13.5vw] leading-[0.94] md:text-[6.4vw]">
+          <h1 className="font-titulo text-brand-ink text-[clamp(2.9rem,13.5vw,6rem)] leading-[0.94]">
             <span className="block overflow-hidden">
               <span data-word className="block">
                 Moldear

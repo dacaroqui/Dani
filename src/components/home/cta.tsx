@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { usePointerTilt } from "@/hooks/use-pointer-tilt";
 import { useReveal } from "@/hooks/use-reveal";
@@ -7,11 +7,14 @@ import { tonosMenta, tonosVerde } from "@/components/home/tonos";
 
 /**
  * Cierre: degradado de transición entre estados, la invitación grande y
- * módulos que solo se deforman cuando el cursor los empuja.
+ * módulos que solo se deforman cuando el cursor los empuja. El módulo
+ * cercano al botón se pliega cuando el botón recibe hover/focus; el
+ * opuesto cambia de orientación, sutil.
  */
 export function Cta() {
   const sectionRef = useRef<HTMLElement>(null);
   const { ref: revealRef, visible } = useReveal<HTMLElement>(0.25);
+  const [botonActivo, setBotonActivo] = useState(false);
   usePointerTilt(sectionRef);
 
   return (
@@ -25,16 +28,28 @@ export function Cta() {
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
         <span data-tilt className="absolute top-[14%] right-[10%] block">
-          <Modulo behavior="curva" tones={tonosMenta} className="h-20 w-20 rotate-6" />
+          <Modulo
+            behavior="curva"
+            tones={tonosMenta}
+            className="h-20 w-20 transition-transform duration-300"
+            style={{ transform: botonActivo ? "rotate(-8deg)" : "rotate(6deg)" }}
+          />
         </span>
         <span data-tilt className="absolute bottom-[12%] left-[7%] block">
-          <Modulo behavior="pliegue" tones={tonosVerde} className="h-16 w-16 -rotate-3" />
+          <Modulo
+            behavior="pliegue"
+            tones={tonosVerde}
+            className="h-16 w-16 transition-transform duration-300"
+            style={{
+              transform: botonActivo ? "rotate(-3deg) rotate3d(1, 1, 0, 28deg)" : "rotate(-3deg)",
+            }}
+          />
         </span>
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-28 md:px-10 md:py-44">
         <div className="reveal" data-visible={visible}>
-          <h2 className="font-titulo max-w-[16ch] text-[10.5vw] leading-[1.02] md:text-[5.4vw]">
+          <h2 className="font-titulo max-w-[16ch] text-[clamp(2.4rem,10.5vw,4.9rem)] leading-[1.02] text-balance">
             Cuéntame qué interacción quieres cambiar.
           </h2>
           <p className="mt-8 max-w-lg text-lg font-medium text-brand-paper/85 md:text-2xl">
@@ -42,6 +57,10 @@ export function Cta() {
           </p>
           <Link
             to="/contacto"
+            onMouseEnter={() => setBotonActivo(true)}
+            onMouseLeave={() => setBotonActivo(false)}
+            onFocus={() => setBotonActivo(true)}
+            onBlur={() => setBotonActivo(false)}
             className="group mt-12 inline-flex items-center gap-4 rounded-xl bg-brand-mint px-10 py-5 text-base font-bold tracking-[0.12em] text-brand-ink uppercase transition-transform duration-200 hover:-translate-y-1 hover:rotate-1"
           >
             Hablemos
