@@ -5,17 +5,17 @@ import { Modulo } from "@/components/home/modulo";
 import { tonosMenta, tonosVerde, tonosVioleta } from "@/components/home/tonos";
 
 /**
- * Coreografía del hero (intro al cargar + pin con scrub). Cada cambio tiene causa:
- * 0. Al cargar, una intro breve (<2s) deja la composición completa a la vista:
- *    las figuras entran y el titular sube línea a línea.
- * 1. Con el scroll, el círculo avanza hacia el poliedro; este responde
- *    plegándose y cambiando de dirección, y el contacto deforma al círculo
- *    (círculo a semicírculo).
- * 2. Todo se desplaza lateralmente, cediendo espacio al poliedro.
- * 3. El semicírculo sigue a triángulo con pliegues; el poliedro se pliega más.
- * 4. Las figuras se comprimen en una tira de teselado.
- * 5. Un bloque violeta sube desde abajo y lo cubre todo: engancha con la
- *    siguiente sección, que arranca en el mismo violeta.
+ * Coreografía del hero (intro al cargar + pin con scrub). Fases encadenadas:
+ * cada una empieza cuando termina la anterior, en una sola línea de tiempo.
+ * 0. Al cargar, una intro breve (<2s) deja la composición completa a la vista.
+ * 1. El círculo se acerca al poliedro.
+ * 2. El poliedro responde: se pliega y cambia de dirección.
+ * 3. El círculo, ya en contacto, se deforma (círculo a semicírculo).
+ * 4. Todo se desplaza lateralmente, cediendo espacio al poliedro.
+ * 5. El poliedro se pliega del todo y el semicírculo se pliega con él:
+ *    triángulo facetado.
+ * 6. Las figuras se comprimen en una tira de teselado.
+ * 7. Un bloque violeta lo cubre todo y engancha con la siguiente sección.
  * Sin reduced-motion el marcado por defecto ya es la composición completa.
  */
 
@@ -78,10 +78,10 @@ export function ScrollStory() {
       intro.to(q("[data-hepta]"), { x: 0, rotation: 0, duration: 0.7 }, 0.3);
       intro.to(
         q("[data-word]"),
-        { yPercent: 0, duration: 0.55, stagger: 0.12, ease: "power2.out" },
-        0.5,
+        { yPercent: 0, duration: 0.5, stagger: 0.11, ease: "power2.out" },
+        0.35,
       );
-      intro.to(q("[data-sub]"), { opacity: 1, y: 0, duration: 0.45 }, 1.0);
+      intro.to(q("[data-sub]"), { opacity: 1, y: 0, duration: 0.45 }, 0.85);
 
       // Scrub: el progreso 0 es la composición completa. Los tweens declaran
       // su inicio y no renderizan hasta que el usuario baja, para no pelear
@@ -106,61 +106,64 @@ export function ScrollStory() {
         0,
       );
 
-      // Causa: el círculo avanza hacia el poliedro; este responde plegándose
-      // y cambiando de dirección, y el contacto deforma al círculo.
+      // Fases encadenadas: cada una empieza cuando termina la anterior.
+      // 1. El círculo se acerca al poliedro.
       tl.fromTo(
         q("[data-circle]"),
         { x: 0 },
-        { x: 55, duration: 0.7, ease: "power1.inOut", immediateRender: false },
+        { x: 55, duration: 0.6, ease: "power1.inOut", immediateRender: false },
         0.3,
       );
+      // 2. El poliedro responde: se pliega y cambia de dirección.
       tl.fromTo(
         q("[data-hepta-inner]"),
         { rotationY: 0 },
-        { rotationY: 48, duration: 0.8, ease: "power1.inOut", immediateRender: false },
-        0.35,
+        { rotationY: 48, duration: 0.7, ease: "power1.inOut", immediateRender: false },
+        0.9,
       );
       tl.fromTo(
         q("[data-hepta]"),
         { rotation: 0, x: 0 },
-        { rotation: 22, x: 40, duration: 0.8, ease: "power1.inOut", immediateRender: false },
-        0.35,
+        { rotation: 22, x: 40, duration: 0.7, ease: "power1.inOut", immediateRender: false },
+        0.9,
       );
-      tl.to(morph, { t: 1, duration: 0.8, onUpdate: applyMorph }, 0.45);
+      // 3. El círculo, ya en contacto, se deforma a semicírculo.
+      tl.to(morph, { t: 1, duration: 0.8, onUpdate: applyMorph }, 1.6);
 
-      // Desplazamiento lateral: el conjunto cede espacio al poliedro.
-      tl.to(q("[data-headline]"), { xPercent: -6, duration: 0.7, ease: "power1.inOut" }, 1.6);
+      // 4. Desplazamiento lateral: el conjunto cede espacio al poliedro.
+      tl.to(q("[data-headline]"), { xPercent: -6, duration: 0.7, ease: "power1.inOut" }, 2.4);
       tl.to(
         q("[data-circle], [data-hepta]"),
         { x: "+=60", duration: 0.7, ease: "power1.inOut" },
-        1.6,
+        2.4,
       );
 
-      // El semicírculo sigue a triángulo con pliegues; el poliedro se pliega más.
-      tl.to(morph, { t: 2, duration: 0.9, onUpdate: applyMorph }, 2.5);
+      // 5. El poliedro se pliega del todo y el semicírculo se pliega con él:
+      // triángulo facetado.
+      tl.to(q("[data-hepta-inner]"), { rotationY: 70, duration: 0.6, ease: "power1.inOut" }, 3.1);
+      tl.to(morph, { t: 2, duration: 0.9, onUpdate: applyMorph }, 3.7);
       tl.fromTo(
         q("[data-facets]"),
         { opacity: 0 },
         { opacity: 1, duration: 0.4, immediateRender: false },
-        3.0,
+        4.3,
       );
-      tl.to(q("[data-hepta-inner]"), { rotationY: 70, duration: 0.9, ease: "power1.inOut" }, 2.5);
 
-      // Las figuras se comprimen y reaparecen como teselado.
+      // 6. Las figuras se comprimen y reaparecen como teselado.
       tl.to(
         q("[data-circle], [data-hepta]"),
         { scale: 0.16, y: 130, opacity: 0, duration: 0.8, ease: "power1.in" },
-        3.6,
+        4.9,
       );
-      tl.to(q("[data-headline]"), { yPercent: -28, opacity: 0, duration: 0.6 }, 3.75);
+      tl.to(q("[data-headline]"), { yPercent: -28, opacity: 0, duration: 0.6 }, 5.0);
       tl.fromTo(
         q("[data-tira]"),
         { scale: 0.6, opacity: 0 },
         { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.4)", immediateRender: false },
-        4.5,
+        5.8,
       );
 
-      // Pum: el bloque de color llena la pantalla.
+      // 7. Pum: el bloque de color llena la pantalla.
       tl.fromTo(
         q("[data-bloque]"),
         { clipPath: "inset(100% 0% 0% 0%)" },
@@ -170,9 +173,9 @@ export function ScrollStory() {
           ease: "power2.inOut",
           immediateRender: false,
         },
-        5.2,
+        6.4,
       );
-      tl.to({}, { duration: 0.25 }, 6.15);
+      tl.to({}, { duration: 0.25 }, 7.35);
 
       return () => {
         intro.kill();
@@ -189,7 +192,7 @@ export function ScrollStory() {
         {/* Círculo que se deforma: círculo, semicírculo, triángulo pliegue. */}
         <div
           data-circle
-          className="absolute top-[9%] left-[3%] aspect-square w-[58vw] max-w-[430px] md:top-[11%] md:left-[7%] md:w-[33vw]"
+          className="absolute top-[8%] left-[5%] aspect-square w-[40vw] max-w-[430px] md:top-[12%] md:left-[9%] md:w-[31vw]"
         >
           <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden>
             <path ref={circlePathRef} d={ptsToPath(circle)} fill="#347355" />
@@ -204,7 +207,7 @@ export function ScrollStory() {
         {/* Módulo angular violeta: entra, empuja y se pliega. */}
         <div
           data-hepta
-          className="absolute top-[26%] left-[48%] aspect-square w-[52vw] max-w-[400px] md:top-[17%] md:left-[55%] md:w-[29vw]"
+          className="absolute top-[13%] left-[46%] aspect-square w-[36vw] max-w-[400px] md:top-[18%] md:left-[44%] md:w-[27vw]"
           style={{ perspective: "900px" }}
         >
           <div data-hepta-inner className="h-full w-full" style={{ transformStyle: "preserve-3d" }}>
