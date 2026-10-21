@@ -197,7 +197,7 @@ export function ScrollStory() {
         {/* Invitación visible solo antes del primer empujón. */}
         <div
           data-hint
-          className="absolute inset-x-0 top-[46%] z-10 flex flex-col items-center gap-3 text-brand-violet"
+          className="absolute inset-x-0 top-[46%] z-10 flex flex-col items-center gap-3 text-brand-violet motion-reduce:hidden"
         >
           <Modulo behavior="curva" tones={tonosVerde} className="h-10 w-10" />
           <p className="text-xs font-semibold tracking-[0.28em] uppercase">Desliza</p>

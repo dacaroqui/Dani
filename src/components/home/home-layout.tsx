@@ -8,7 +8,7 @@ import { Footer } from "@/components/site/footer";
  */
 export function HomeLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="brand relative min-h-svh">
+    <div className="brand relative min-h-svh overflow-x-clip">
       <Nav />
       {children}
       <div className="pattern-quiet border-t border-brand-violet/15 bg-brand-paper">
