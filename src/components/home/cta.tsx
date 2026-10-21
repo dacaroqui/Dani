@@ -1,5 +1,6 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { gsapClient } from "@/lib/gsap";
 import { usePointerTilt } from "@/hooks/use-pointer-tilt";
 import { useReveal } from "@/hooks/use-reveal";
 import { Modulo } from "@/components/home/modulo";
@@ -7,15 +8,31 @@ import { tonosMenta, tonosVerde } from "@/components/home/tonos";
 
 /**
  * Cierre: degradado de transición entre estados, la invitación grande y
- * módulos que solo se deforman cuando el cursor los empuja. El módulo
- * cercano al botón se pliega cuando el botón recibe hover/focus; el
- * opuesto cambia de orientación, sutil.
+ * módulos que solo se deforman cuando el cursor los empuja. Al hover/focus
+ * del botón las dos formas se encuentran: el anillo de arriba se abre y el
+ * poliedro de abajo rota sus caras (200-300ms, sin animación permanente).
  */
 export function Cta() {
   const sectionRef = useRef<HTMLElement>(null);
   const { ref: revealRef, visible } = useReveal<HTMLElement>(0.25);
   const [botonActivo, setBotonActivo] = useState(false);
+  const params = useRef({ open: 0.5, giro: 0.5 });
+  const [, setTick] = useState(0);
   usePointerTilt(sectionRef);
+
+  useEffect(() => {
+    const { gsap } = gsapClient();
+    const tween = gsap.to(params.current, {
+      open: botonActivo ? 0.9 : 0.5,
+      giro: botonActivo ? 0.12 : 0.5,
+      duration: 0.25,
+      ease: "power2.out",
+      onUpdate: () => setTick((n) => n + 1),
+    });
+    return () => {
+      tween.kill();
+    };
+  }, [botonActivo]);
 
   return (
     <section
@@ -31,18 +48,16 @@ export function Cta() {
           <Modulo
             behavior="curva"
             tones={tonosMenta}
-            className="h-20 w-20 transition-transform duration-300"
-            style={{ transform: botonActivo ? "rotate(-8deg)" : "rotate(6deg)" }}
+            className="h-20 w-20 rotate-6"
+            open={params.current.open}
           />
         </span>
         <span data-tilt className="absolute bottom-[12%] left-[7%] block">
           <Modulo
             behavior="pliegue"
             tones={tonosVerde}
-            className="h-16 w-16 transition-transform duration-300"
-            style={{
-              transform: botonActivo ? "rotate(-3deg) rotate3d(1, 1, 0, 28deg)" : "rotate(-3deg)",
-            }}
+            className="h-16 w-16 -rotate-3"
+            giro={params.current.giro}
           />
         </span>
       </div>
