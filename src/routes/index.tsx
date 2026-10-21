@@ -1,18 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SiteLayout } from "@/components/site/layout";
-import { Ordinario } from "@/components/site/ordinario";
-import { Llamado } from "@/components/site/llamado";
-import { Confianza } from "@/components/site/confianza";
-import { Umbral } from "@/components/site/umbral";
-import { Aliados } from "@/components/site/aliados";
-import { Crisis } from "@/components/site/crisis";
-import { Revelacion } from "@/components/site/revelacion";
-import { Transformacion } from "@/components/site/transformacion";
-import { Retorno } from "@/components/site/retorno";
+import { HomeLayout } from "@/components/home/home-layout";
+import { ScrollStory } from "@/components/home/scroll-story";
+import { SinPelos } from "@/components/home/sin-pelos";
+import { Camino } from "@/components/home/camino";
+import { ComoTrabajo } from "@/components/home/como-trabajo";
+import { DaniSection } from "@/components/home/dani-section";
+import { Cta } from "@/components/home/cta";
+import { caminos } from "@/content";
 
-const title = "Dani Jiménez — interacción, criterio, intervenir";
+const title = "Dani Jiménez — Moldear Interacciones Conscientes";
 const description =
-  "De la dinámica que no funciona al criterio que sí interviene. Inglés e interacciones, con octaedro y Deformación como hilo.";
+  "La cultura de interacción no se hereda. Se construye, y construirla duele. Interactions in English e Interacciones de Máximo Valor.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,24 +22,29 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Space+Grotesk:wght@700&display=swap",
+      },
+    ],
   }),
   component: Index,
 });
 
 function Index() {
   return (
-    <SiteLayout>
+    <HomeLayout>
       <main>
-        <Ordinario />
-        <Llamado />
-        <Confianza />
-        <Umbral />
-        <Aliados />
-        <Crisis />
-        <Revelacion />
-        <Transformacion />
-        <Retorno />
+        <ScrollStory />
+        <SinPelos />
+        {caminos.map((c) => (
+          <Camino key={c.id} camino={c} />
+        ))}
+        <ComoTrabajo />
+        <DaniSection />
+        <Cta />
       </main>
-    </SiteLayout>
+    </HomeLayout>
   );
 }

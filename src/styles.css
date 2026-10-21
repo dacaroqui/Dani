@@ -65,7 +65,6 @@
   --teal: oklch(0.74 0.09 205);
   --ochre: oklch(0.74 0.14 72);
   --neon: oklch(0.9 0.24 140);
-
 }
 
 .dark {
@@ -139,5 +138,92 @@
 
   &:hover {
     transform: translateX(6px);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Sistema de marca "One identity, three structures" (home).
+ * Los tokens brand-* son estáticos; el bloque `.brand` remapea las variables
+ * semánticas para que Nav/Footer reutilizados hereden el tema claro.
+ * ------------------------------------------------------------------------ */
+
+@theme {
+  --color-brand-violet: #61568c;
+  --color-brand-lavender: #8f84d9;
+  --color-brand-green: #347355;
+  --color-brand-mint: #d0f2ae;
+  --color-brand-paper: #f2f2f2;
+  --color-brand-ink: #2e294e;
+}
+
+.brand {
+  --background: #f2f2f2;
+  --foreground: #2e294e;
+  --card: #ffffff;
+  --card-foreground: #2e294e;
+  --popover: #ffffff;
+  --popover-foreground: #2e294e;
+  --primary: #347355;
+  --primary-foreground: #f2f2f2;
+  --secondary: #e6e3f1;
+  --secondary-foreground: #2e294e;
+  --muted: #e6e3f1;
+  --muted-foreground: #61568c;
+  --accent: #d0f2ae;
+  --accent-foreground: #2e294e;
+  --destructive: oklch(0.58 0.215 27.5);
+  --destructive-foreground: #f2f2f2;
+  --border: rgb(97 86 140 / 18%);
+  --input: rgb(97 86 140 / 24%);
+  --ring: #347355;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Titulares de la home: Space Grotesk grande. Texto corrido: Manrope. */
+@utility font-titulo {
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Grano de impresión: fricción. Cubre también el texto, a propósito. */
+@utility grain {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+    background-size: 180px 180px;
+  }
+}
+
+/* Patrón repetido quieto: fondo editorial (Dani, footer). */
+@utility pattern-quiet {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'><g fill='none' stroke='%2361556c' stroke-opacity='0.14'><path d='M42 14 57 22 62 38 53 52 31 52 22 38 27 22 Z'/><circle cx='42' cy='66' r='1.6' fill='%2361556c' stroke='none'/></g></svg>");
+  background-size: 84px 84px;
+}
+
+/* Degradado de transición entre estados (CTA). */
+@utility gradient-estado {
+  background-image: linear-gradient(135deg, #2e294e 0%, #61568c 46%, #347355 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand *,
+  .brand *::before,
+  .brand *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
