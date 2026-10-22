@@ -1,31 +1,14 @@
 import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { ONDA_PALETTE, OndaCardTile } from "@/components/home/brand/ondas";
 import {
-  BookOpen,
-  Briefcase,
-  ClipboardCheck,
-  Compass,
-  MessagesSquare,
-  Mic,
-  ScanSearch,
-  Users,
-  Waves,
-  type LucideIcon,
-} from "lucide-react";
+  ModularCardTile,
+  modularCardCrest,
+  modularCardFamily,
+} from "@/components/home/brand/modular";
 import { englishProducts, interaccionProducts, type Product, type ProductLine } from "@/content";
 import { useKeepInView } from "@/hooks/use-keep-in-view";
-
-const productIcon: Record<string, LucideIcon> = {
-  "en-test": ClipboardCheck,
-  "en-entrevistas": MessagesSquare,
-  "en-coaching": Compass,
-  "en-orales": Mic,
-  "ix-test": ScanSearch,
-  "ix-libro": BookOpen,
-  "ix-maletin": Briefcase,
-  "ix-flow": Waves,
-  "ix-lideres": Users,
-};
+import { cn } from "@/lib/utils";
 
 const lineMeta: Record<
   ProductLine,
@@ -35,70 +18,82 @@ const lineMeta: Record<
   ix: { kicker: "Interacciones", title: "Interacciones", to: "/interacciones" },
 };
 
-const cardShell = "card-marca grain rounded-2xl p-8 md:p-9";
+// Tinta legible por tesela (AA), la misma regla que en la home: papel
+// sobre los tonos profundos; tinta sobre menta.
+const TEXT_EN = ["text-brand-ink", "text-brand-paper", "text-brand-paper", "text-brand-paper"];
+const TEXT_IX = ["text-brand-paper", "text-brand-ink", "text-brand-paper", "text-brand-paper"];
 
 function lineAccent(line: ProductLine) {
   return line === "en" ? "text-brand-green" : "text-primary";
 }
 
-function lineBorder(line: ProductLine) {
-  return line === "en" ? "border-brand-green" : "border-primary";
-}
-
-function lineHover(line: ProductLine) {
-  return line === "en" ? "hover:border-brand-green" : "hover:border-primary";
-}
-
-function Card({
+/**
+ * Tarjeta de producto: la misma pieza de marca que en la home — tesela de
+ * onda con borde en S (English) o columna modular coronada por la cresta
+ * de la vecina (Interacciones) — con degradado de la paleta, grano y el
+ * hover que mueve la pieza y expande levemente la tarjeta. Al abrirla, el
+ * detalle aparece debajo de la tesela.
+ */
+function ProductTile({
   product,
+  index,
   open,
   onToggle,
 }: {
   product: Product;
+  index: number;
   open: boolean;
   onToggle: () => void;
 }) {
   const ref = useRef<HTMLButtonElement>(null);
-  const Icon = productIcon[product.id];
   useKeepInView(ref, open);
+  const en = product.line === "en";
 
   return (
-    <button
-      ref={ref}
-      type="button"
-      aria-expanded={open}
-      onClick={onToggle}
-      className={`group w-full text-left ${cardShell} ${lineHover(product.line)} ${open ? lineBorder(product.line) : ""}`}
-      style={{ overflowAnchor: open ? "auto" : "none" }}
-    >
-      <div className="flex items-start justify-between gap-4">
-        <p className={`eyebrow ${lineAccent(product.line)}`}>
-          {product.line === "en" ? "English" : "Interacciones"}
-        </p>
-        {Icon ? (
-          <Icon
-            aria-hidden
-            strokeWidth={1.25}
-            className={`h-5 w-5 shrink-0 ${lineAccent(product.line)}`}
-          />
-        ) : null}
-      </div>
-      <h3 className="mt-4 text-xl leading-tight md:text-2xl">{product.title}</h3>
-      {open ? (
-        <div className="mt-4 space-y-3">
-          <p className="text-sm leading-relaxed text-muted-foreground">{product.lede}</p>
-          <p className="text-sm leading-relaxed text-muted-foreground">{product.body}</p>
-        </div>
-      ) : (
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{product.lede}</p>
-      )}
-      <span
-        className={`mt-6 inline-flex text-[13px] font-semibold tracking-[0.2em] uppercase ${lineAccent(product.line)}`}
+    <div>
+      <button
+        ref={ref}
+        type="button"
+        aria-expanded={open}
+        onClick={onToggle}
+        className={cn(
+          "grain group relative flex h-44 w-full flex-col justify-end overflow-hidden rounded-2xl p-6 text-left transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] sm:h-60 md:p-7 xl:h-72",
+          (en ? TEXT_EN : TEXT_IX)[index % 4],
+        )}
+        style={{ overflowAnchor: open ? "auto" : "none" }}
       >
-        {open ? "Cerrar" : "Ver"}
-        <span className="ml-3 transition-transform duration-500 group-hover:translate-x-2">→</span>
-      </span>
-    </button>
+        {en ? (
+          <OndaCardTile
+            family={ONDA_PALETTE[index % 4] ?? "mint"}
+            className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:translate-x-[7%]"
+          />
+        ) : (
+          <ModularCardTile
+            family={modularCardFamily(index)}
+            crest={modularCardCrest(index)}
+            className="absolute inset-0 h-full w-full"
+          />
+        )}
+        {/* El degradado se intensifica en hover. */}
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-brand-ink/0 transition-colors duration-500 group-hover:bg-brand-ink/15"
+        />
+        <span
+          aria-hidden
+          className="absolute top-5 right-5 translate-y-1 rounded-full bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
+        >
+          {open ? "Cerrar" : "Ver más"} →
+        </span>
+        <h3 className="font-titulo relative text-xl leading-snug">{product.title}</h3>
+        <p className="relative mt-2 text-sm leading-relaxed opacity-90">{product.lede}</p>
+      </button>
+      {open ? (
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+          {product.body}
+        </p>
+      ) : null}
+    </div>
   );
 }
 
@@ -129,11 +124,18 @@ function Column({
   return (
     <div>
       <p className={`eyebrow ${lineAccent(line)}`}>{meta.kicker}</p>
-      <div className="mt-6 grid gap-4">
-        {products.map((p) => (
-          <Card key={p.id} product={p} open={openId === p.id} onToggle={() => onToggle(p.id)} />
+      <ul className="mt-6 grid gap-4">
+        {products.map((p, i) => (
+          <li key={p.id}>
+            <ProductTile
+              product={p}
+              index={i}
+              open={openId === p.id}
+              onToggle={() => onToggle(p.id)}
+            />
+          </li>
         ))}
-      </div>
+      </ul>
       <Link
         to={meta.to}
         className={`hover-shift mt-8 inline-flex text-sm tracking-[0.2em] uppercase text-muted-foreground ${
@@ -152,16 +154,18 @@ export function ProductList({ line }: { line: ProductLine }) {
 
   return (
     <div className="mx-auto max-w-[1400px] px-5 pb-24 md:px-10">
-      <div className="grid gap-4 md:grid-cols-2">
-        {products.map((p) => (
-          <Card
-            key={p.id}
-            product={p}
-            open={openId === p.id}
-            onToggle={() => setOpenId((cur) => (cur === p.id ? null : p.id))}
-          />
+      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {products.map((p, i) => (
+          <li key={p.id}>
+            <ProductTile
+              product={p}
+              index={i}
+              open={openId === p.id}
+              onToggle={() => setOpenId((cur) => (cur === p.id ? null : p.id))}
+            />
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
