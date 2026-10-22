@@ -1,105 +1,111 @@
-import { useEffect, useId, useRef } from "react";
-import { gsapClient } from "@/lib/gsap";
-import { DANI_STAR_GRAD_D, DANI_STAR_SOLID_D } from "@/components/home/brand/dani-star";
+import { useId } from "react";
+import { DANI_STAR_UNIT_D } from "@/components/home/brand/dani-star";
 
 /**
- * Banda-teselado de la estrella Dani partida: reemplaza las ondas en la
- * cabecera de Interactions in English. Estrellas cóncavas de 4 puntas en
- * retícula cuadrada regular — las puntas rozan las cinturas vecinas —,
- * cada una partida en diagonal como el símbolo. Pocos tonos, todos de la
- * paleta exacta: violeta #60568B + lavanda, y verde #347356 + verde claro,
- * sobre papel #F2F2F2; una de cada ~11 lleva el degradado completo del
- * logo (verde → lavanda). Los tonos claros de cada mitad fluyen suave a lo
- * largo de la banda (degradado en espacio de banda, no por estrella) y el
- * grano lo aporta `.grain` en el contenedor. Planas, sin contornos.
- *
- * Movimiento sobrio: cada estrella rota ±3° (sentidos alternos) porque el
- * usuario baja la página. Sin reduced-motion la retícula ya está completa.
+ * Banda de Interactions in English: patrón SVG reutilizable. Grilla
+ * regular de estrellas partidas idénticas (misma orientación, mismo
+ * paso), sobre papel #F2F2F2. Tres combinaciones de paleta que
+ * alternan: sólido + degradado más saturado que el mockup. Sin
+ * contornos, grano sutil encima.
  */
 
-const CELL = 92; // lado de celda = diámetro de la estrella: las puntas se tocan
-const ROWS = 3;
-const COLS = 40;
+const STEP = 200;
+const RADIUS = 92;
+const TILE_W = STEP * 3;
+const TILE_H = STEP * 2;
+
+const COMBOS = [
+  { solid: "#60568B", grad: "g1" },
+  { solid: "#347356", grad: "g2" },
+  { solid: "#9084DA", grad: "g3" },
+] as const;
 
 export function EstrellasPanel({ className }: { className?: string | undefined }) {
-  const ref = useRef<SVGSVGElement>(null);
   const raw = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const lavId = `est-lav-${raw}`;
-  const mintId = `est-mint-${raw}`;
-  const logoId = `est-logo-${raw}`;
-  const W = COLS * CELL;
-  const H = ROWS * CELL;
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const { gsap } = gsapClient();
-    const mm = gsap.matchMedia(el);
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const tween = gsap.fromTo(
-        el.querySelectorAll("[data-spin]"),
-        { rotation: (i: number) => (i % 2 ? 3 : -3) },
-        {
-          rotation: (i: number) => (i % 2 ? -3 : 3),
-          ease: "none",
-          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6 },
-        },
-      );
-      return () => {
-        tween.scrollTrigger?.kill();
-        tween.kill();
-      };
-    });
-    return () => mm.revert();
-  }, []);
+  const p = `est-${raw}`;
 
   return (
     <svg
-      ref={ref}
-      viewBox={`0 0 ${W} ${H}`}
+      viewBox="0 0 1600 400"
       className={className}
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
     >
       <defs>
-        {/* Los tonos claros fluyen suave de izquierda a derecha: una sola
-            luz recorre la banda en vez de rayar cada estrella. */}
-        <linearGradient id={lavId} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={W} y2="0">
-          <stop offset="0" stopColor="#ADA5E2" />
-          <stop offset="1" stopColor="#9084DA" />
+        <path id={`${p}-st`} d={DANI_STAR_UNIT_D} />
+        <clipPath id={`${p}-ul`} clipPathUnits="objectBoundingBox">
+          <polygon points="0,0 1,0 0,1" transform="translate(-0.03,-0.03)" />
+        </clipPath>
+        <clipPath id={`${p}-lr`} clipPathUnits="objectBoundingBox">
+          <polygon points="1,0 1,1 0,1" transform="translate(0.03,0.03)" />
+        </clipPath>
+        {/* Degradados objeto: mint y lavanda dominan más tiempo (más croma). */}
+        <linearGradient
+          id={`${p}-g1`}
+          gradientUnits="objectBoundingBox"
+          x1="0.15"
+          y1="0.85"
+          x2="0.85"
+          y2="0.3"
+        >
+          <stop offset="0" stopColor="#9084DA" />
+          <stop offset="0.4" stopColor="#9084DA" />
+          <stop offset="1" stopColor="#D1F1AE" />
         </linearGradient>
-        <linearGradient id={mintId} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={W} y2="0">
+        <linearGradient
+          id={`${p}-g2`}
+          gradientUnits="objectBoundingBox"
+          x1="0.15"
+          y1="0.85"
+          x2="0.85"
+          y2="0.3"
+        >
           <stop offset="0" stopColor="#D1F1AE" />
-          <stop offset="1" stopColor="#BDE89B" />
-        </linearGradient>
-        <linearGradient id={logoId} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={W} y2={H}>
-          <stop offset="0" stopColor="#347356" />
-          <stop offset="0.45" stopColor="#A9D49C" />
-          <stop offset="0.68" stopColor="#D1F1AE" />
+          <stop offset="0.45" stopColor="#9084DA" />
           <stop offset="1" stopColor="#9084DA" />
         </linearGradient>
+        <linearGradient
+          id={`${p}-g3`}
+          gradientUnits="objectBoundingBox"
+          x1="0.15"
+          y1="0.85"
+          x2="0.85"
+          y2="0.3"
+        >
+          <stop offset="0" stopColor="#60568B" />
+          <stop offset="0.35" stopColor="#347356" />
+          <stop offset="1" stopColor="#347356" />
+        </linearGradient>
+        <filter id={`${p}-grain`} x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="4" />
+          <feColorMatrix type="saturate" values="0" />
+          <feComponentTransfer>
+            <feFuncA type="table" tableValues="0 0.09" />
+          </feComponentTransfer>
+        </filter>
+        <pattern id={`${p}-pat`} width={TILE_W} height={TILE_H} patternUnits="userSpaceOnUse">
+          <rect width={TILE_W} height={TILE_H} fill="#F2F2F2" />
+          {Array.from({ length: 2 }, (_, j) =>
+            Array.from({ length: 3 }, (_, i) => {
+              const combo = COMBOS[(i + j) % 3] as (typeof COMBOS)[number];
+              const x = STEP / 2 + i * STEP;
+              const y = STEP / 2 + j * STEP;
+              return (
+                <g key={`${j}-${i}`} transform={`translate(${x} ${y}) scale(${RADIUS})`}>
+                  <use href={`#${p}-st`} clipPath={`url(#${p}-ul)`} fill={combo.solid} />
+                  <use
+                    href={`#${p}-st`}
+                    clipPath={`url(#${p}-lr)`}
+                    fill={`url(#${p}-${combo.grad})`}
+                  />
+                </g>
+              );
+            }),
+          )}
+        </pattern>
       </defs>
-      <rect width={W} height={H} fill="#F2F2F2" />
-      {Array.from({ length: ROWS }, (_, r) =>
-        Array.from({ length: COLS }, (_, c) => {
-          const i = r * COLS + c;
-          const accent = i % 11 === 5;
-          const violet = (r + c) % 2 === 0;
-          const solid = accent || violet ? "#60568B" : "#347356";
-          const grad = accent ? `url(#${logoId})` : violet ? `url(#${lavId})` : `url(#${mintId})`;
-          return (
-            <g
-              key={i}
-              transform={`translate(${c * CELL + CELL / 2} ${r * CELL + CELL / 2}) rotate(${violet ? 0 : 90})`}
-            >
-              <g data-spin style={{ transformBox: "fill-box", transformOrigin: "center" }}>
-                <path d={DANI_STAR_SOLID_D} fill={solid} />
-                <path d={DANI_STAR_GRAD_D} fill={grad} />
-              </g>
-            </g>
-          );
-        }),
-      )}
+      <rect width="1600" height="400" fill={`url(#${p}-pat)`} />
+      <rect width="1600" height="400" filter={`url(#${p}-grain)`} />
     </svg>
   );
 }
