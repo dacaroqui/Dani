@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { Camino as CaminoData } from "@/content";
-import { ONDA_PALETTE, OndaCardTile, OndasPanel } from "@/components/home/brand/ondas";
+import { ONDA_PALETTE, OndaCardTile } from "@/components/home/brand/ondas";
+import { EstrellasPanel } from "@/components/home/brand/estrellas";
 import {
   ModularCardTile,
   modularCardCrest,
@@ -10,18 +11,20 @@ import { ShiftBand } from "@/components/home/brand/shift-band";
 import { cn } from "@/lib/utils";
 
 /**
- * Cada línea queda enmarcada por su pieza de marca: Interactions in
- * English abre con la teselación de ondas (tres filas que se desplazan) y
- * sus tarjetas son teselas en S; Interacciones de Máximo Valor abre con la
- * banda de transición — la composición modular cruza de la familia verde a
- * la violeta y la bola persistente se transforma en la estrella Dani — y
- * sus tarjetas son columnas modulares coronadas por el semicírculo del
- * color vecino.
+ * IMV va primero (decisión de Dani). Cada línea queda enmarcada por su
+ * pieza de marca: Interacciones de Máximo Valor abre con la banda de la
+ * metamorfosis — la bola persistente se transforma en la estrella Dani;
+ * como llega desde Sin Pelos (violeta), la banda queda en familia violeta
+ * y el momento lo da la bola, no un cruce de color — y sus tarjetas son
+ * columnas modulares coronadas por el semicírculo del color vecino.
+ * Interactions in English abre con el cruce de vuelta a verde (las
+ * mitades de la estrella se juntan) y su cabecera tesela la estrella
+ * partida en retícula; sus tarjetas son teselas en S.
  *
- * Hover: en inglés la tesela se desplaza (como las filas de la banda) y la
- * tarjeta se expande sutil; en IMV la cresta cae dentro de la tarjeta. En
- * ambas el degradado se intensifica y aparece el cue "Ver más". En táctil
- * el cue queda visible (media hover:none).
+ * Hover: en inglés la tesela se desplaza (gesto heredado de su antigua
+ * banda) y la tarjeta se expande sutil; en IMV la cresta cae dentro de la
+ * tarjeta. En ambas el degradado se intensifica y aparece el cue "Ver
+ * más". En táctil el cue queda visible (media hover:none).
  */
 
 // Tinta legible por tesela (AA): papel sobre los tonos profundos de
@@ -39,11 +42,21 @@ export function Camino({ camino }: { camino: CaminoData }) {
       className={en ? "surface-mint text-brand-ink" : "surface-violet text-brand-paper"}
     >
       {en ? (
-        <div className="grain relative h-[108px] overflow-hidden md:h-[192px]">
-          <OndasPanel rows={3} className="absolute inset-0 h-full w-full" />
-        </div>
+        <>
+          {/* El cruce violeta → verde al salir de IMV: las mitades de la
+              estrella se juntan (el actor aprobado, ahora en esta costura). */}
+          <ShiftBand to="greens" actor="join" className="h-[160px] md:h-[220px]" />
+          <div className="grain relative h-[108px] overflow-hidden md:h-[192px]">
+            <EstrellasPanel className="absolute inset-0 h-full w-full" />
+          </div>
+        </>
       ) : (
-        <ShiftBand to="violets" actor="ball-star" className="h-[300px] md:h-[420px]" />
+        <ShiftBand
+          to="violets"
+          from="violets"
+          actor="ball-star"
+          className="h-[300px] md:h-[420px]"
+        />
       )}
 
       <div className="grain relative">

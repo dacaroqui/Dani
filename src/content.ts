@@ -9,10 +9,11 @@ export const site = {
 // enlazan desde el contenido, no desde la barra.
 export const navLinks = [
   { to: "/", label: "Inicio", exact: true },
-  { to: "/", hash: "linea-ingles", label: "Inglés" },
   { to: "/", hash: "linea-imv", label: "Interacciones" },
+  { to: "/", hash: "linea-ingles", label: "Inglés" },
   { to: "/", hash: "como-trabajo", label: "Cómo trabajo" },
   { to: "/", hash: "dani", label: "Dani" },
+  { to: "/herramientas", label: "Herramientas" },
   { to: "/", hash: "hablemos", label: "Hablemos" },
 ] as const;
 
@@ -469,29 +470,9 @@ export type Camino = {
   productos: CaminoProducto[];
 };
 
+// IMV va primero en todo el sitio (decisión de Dani): el orden de este
+// array ordena las secciones de la home.
 export const caminos: Camino[] = [
-  {
-    id: "en",
-    nombre: "Interactions in English",
-    claim: "Sabes inglés. Lo que te frena es lo que te dices a ti mismo.",
-    sub: "Descubre qué te bloquea.",
-    ctaTest: "Hacer el test",
-    testTo: "/test-ingles",
-    lineTo: "/ingles",
-    lineLabel: "Ver la línea",
-    productos: [
-      { nombre: "English Interview", lede: "Ensaya la conversación que importa, no un guion." },
-      { nombre: "Talk to Me", lede: "Hablar sin traducir primero: práctica real, en voz alta." },
-      {
-        nombre: "Delivering Presentations",
-        lede: "Sostén la sala en inglés cuando el plan se tuerce.",
-      },
-      {
-        nombre: "Business English Interactions in Groups (BEING)",
-        lede: "Inglés de negocio practicado en grupo, en interacción real.",
-      },
-    ],
-  },
   {
     id: "ix",
     nombre: "Interacciones de Máximo Valor",
@@ -511,6 +492,28 @@ export const caminos: Camino[] = [
       {
         nombre: "Secretos de la Educación Experiencial en Interacciones Grupales (SEEING)",
         lede: "La experiencia como maestra, aplicada a grupos.",
+      },
+    ],
+  },
+  {
+    id: "en",
+    nombre: "Interactions in English",
+    claim: "Sabes inglés. Lo que te frena es lo que te dices a ti mismo.",
+    sub: "Descubre qué te bloquea.",
+    ctaTest: "Hacer el test",
+    testTo: "/test-ingles",
+    lineTo: "/ingles",
+    lineLabel: "Ver la línea",
+    productos: [
+      { nombre: "English Interview", lede: "Ensaya la conversación que importa, no un guion." },
+      { nombre: "Talk to Me", lede: "Hablar sin traducir primero: práctica real, en voz alta." },
+      {
+        nombre: "Delivering Presentations",
+        lede: "Sostén la sala en inglés cuando el plan se tuerce.",
+      },
+      {
+        nombre: "Business English Interactions in Groups (BEING)",
+        lede: "Inglés de negocio practicado en grupo, en interacción real.",
       },
     ],
   },

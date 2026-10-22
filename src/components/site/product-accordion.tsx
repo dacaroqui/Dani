@@ -103,8 +103,8 @@ export function DualProductAccordion() {
 
   return (
     <div className="mt-14 grid gap-8 md:grid-cols-2">
-      <Column line="en" products={englishProducts} openId={openId} onToggle={toggle} />
       <Column line="ix" products={interaccionProducts} openId={openId} onToggle={toggle} />
+      <Column line="en" products={englishProducts} openId={openId} onToggle={toggle} />
     </div>
   );
 }

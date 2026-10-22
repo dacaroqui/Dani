@@ -3,23 +3,28 @@ import { useId } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Símbolo original de la marca: estrella cóncava de 4 puntas partida en
- * diagonal. Mitad superior derecha en violeta plano; mitad inferior izquierda
- * con el degradado verde de la bola y grano sutil. La diagonal de corte pasa
- * por los dos vértices cóncavos (cinturas) de la estrella.
+ * Símbolo de la marca: estrella cóncava de 4 puntas con lados muy curvos y
+ * puntas afiladas (cintura estrecha, control ±6), partida en diagonal por un
+ * corte limpio. Mitad superior derecha en violeta plano; mitad inferior
+ * izquierda con degradado de paleta (verde oscuro → verde claro → lavanda)
+ * y grano sutil. La punta sur de la mitad degradada no baja recta: se
+ * convierte en una hoja que cruza el corte y apunta al sureste — el gesto
+ * propio del símbolo. La diagonal de corte pasa por las dos cinturas.
  */
 
 /** Estrella completa (100×100 centrada) — para teselados y favicon. */
-export const DANI_STAR_D =
-  "M 0 -46 Q 13.2 -13.2 46 0 Q 13.2 13.2 0 46 Q -13.2 13.2 -46 0 Q -13.2 -13.2 0 -46 Z";
+export const DANI_STAR_D = "M 0 -46 Q 6 -6 46 0 Q 6 6 0 46 Q -6 6 -46 0 Q -6 -6 0 -46 Z";
 
-/** Mitad sólida (superior derecha), con el corte retranqueado 2px para la brecha. */
+/** Mitad sólida (superior derecha), con el corte retranqueado 1.6px para la brecha. */
 export const DANI_STAR_SOLID_D =
-  "M -11 -15 Q -13.2 -13.2 0 -46 Q 13.2 -13.2 46 0 Q 13.2 13.2 15 11 Z";
+  "M -13.4 -15.6 L 15.6 13.4 Q 26 3 46 0 Q 26 -3 14.5 -14.5 Q 3 -26 0 -46 Q -3 -26 -14.5 -14.5 Z";
 
-/** Mitad con degradado (inferior izquierda). */
+/**
+ * Mitad con degradado (inferior izquierda): la punta oeste intacta y la punta
+ * sur prolongada en hoja (43.5, 35.2), que sobrepasa la línea del corte.
+ */
 export const DANI_STAR_GRAD_D =
-  "M 15 11 Q 13.2 13.2 0 46 Q -13.2 13.2 -46 0 Q -13.2 -13.2 -11 -15 Z";
+  "M -15.6 -13.4 L 13.4 15.6 Q 28.5 26.8 43.5 35.2 Q 14 26 -14.5 14.5 Q -26 3 -46 0 Q -26 -3 -14.5 -14.5 Z";
 
 function StarGrain({ id }: { id: string }) {
   return (
@@ -81,10 +86,10 @@ export function DaniStarHalves({
       />
       {withGrain ? (
         <rect
-          x="-46"
-          y="-11"
-          width="57"
-          height="57"
+          x="-47"
+          y="-17"
+          width="94"
+          height="56"
           filter={`url(#${grainId})`}
           clipPath={`url(#${grainClip})`}
           opacity="0.35"
@@ -94,13 +99,14 @@ export function DaniStarHalves({
   );
 }
 
+/** Degradado de la mitad viva: fluye de la punta oeste a la hoja sureste. */
 export function GreenGradientDefs({ id }: { id: string }) {
   return (
-    <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="30" y1="-10" x2="-35" y2="42">
+    <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="-44" y1="1" x2="43" y2="35">
       <stop offset="0" stopColor="#347356" />
-      <stop offset="0.45" stopColor="#6B9A78" />
-      <stop offset="0.75" stopColor="#A9D49C" />
-      <stop offset="1" stopColor="#D1F1AE" />
+      <stop offset="0.42" stopColor="#A9D49C" />
+      <stop offset="0.66" stopColor="#D1F1AE" />
+      <stop offset="1" stopColor="#9084DA" />
     </linearGradient>
   );
 }

@@ -1,10 +1,12 @@
 import { useEffect, useRef } from "react";
 import { gsapClient } from "@/lib/gsap";
-import { ShiftBand } from "@/components/home/brand/shift-band";
+import { ModularScene } from "@/components/home/brand/modular";
 
 /**
- * La banda modular abre la sección y trae el color de vuelta: cruza de la
- * familia violeta (IMV) a la verde (Cómo Trabajo) porque el usuario baja.
+ * La banda modular abre la sección como cabecera-divisoria plana (el
+ * modelo de Sin Pelos): ya no hay cruce de color que contar porque llega
+ * desde Interactions in English — misma familia verde. El cruce violeta →
+ * verde con las mitades que se juntan vive ahora en la costura IMV→Inglés.
  * Debajo, la frase manda; el texto se desplaza lateralmente con el scroll.
  */
 export function ComoTrabajo() {
@@ -58,9 +60,11 @@ export function ComoTrabajo() {
       aria-label="Cómo trabajo"
       className="surface-green relative overflow-hidden text-brand-paper"
     >
-      {/* Cabecera-divisoria: la composición modular plana, a sangre, con el
-          cruce de color violeta → verde. */}
-      <ShiftBand to="greens" actor="join" className="h-[160px] md:h-[220px]" />
+      {/* Cabecera-divisoria: la composición modular plana, a sangre, en la
+          familia verde que continúa desde Inglés. */}
+      <div className="grain relative h-[160px] md:h-[220px]" aria-hidden>
+        <ModularScene palette="greens" className="absolute inset-0 h-full w-full" />
+      </div>
 
       <div className="grain relative">
         <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-28 md:px-10 md:py-44">
