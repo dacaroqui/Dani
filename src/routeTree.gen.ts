@@ -19,6 +19,8 @@ import { Route as InteraccionesRouteImport } from './routes/interacciones'
 import { Route as SobreDaniRouteImport } from './routes/sobre-dani'
 import { Route as TestRouteImport } from './routes/test'
 import { Route as TestInglesRouteImport } from './routes/test-ingles'
+import { Route as HerramientasIndexRouteImport } from './routes/herramientas.index'
+import { Route as HerramientasBatallaNavalRouteImport } from './routes/herramientas.batalla-naval'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,30 +72,44 @@ const TestInglesRoute = TestInglesRouteImport.update({
   path: '/test-ingles',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HerramientasIndexRoute = HerramientasIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => HerramientasRoute,
+} as any)
+const HerramientasBatallaNavalRoute =
+  HerramientasBatallaNavalRouteImport.update({
+    id: '/batalla-naval',
+    path: '/batalla-naval',
+    getParentRoute: () => HerramientasRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/como-entrar': typeof ComoEntrarRoute
   '/contacto': typeof ContactoRoute
   '/deformacion': typeof DeformacionRoute
-  '/herramientas': typeof HerramientasRoute
+  '/herramientas': typeof HerramientasRouteWithChildren
   '/ingles': typeof InglesRoute
   '/interacciones': typeof InteraccionesRoute
   '/sobre-dani': typeof SobreDaniRoute
   '/test': typeof TestRoute
   '/test-ingles': typeof TestInglesRoute
+  '/herramientas/batalla-naval': typeof HerramientasBatallaNavalRoute
+  '/herramientas/': typeof HerramientasIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/como-entrar': typeof ComoEntrarRoute
   '/contacto': typeof ContactoRoute
   '/deformacion': typeof DeformacionRoute
-  '/herramientas': typeof HerramientasRoute
   '/ingles': typeof InglesRoute
   '/interacciones': typeof InteraccionesRoute
   '/sobre-dani': typeof SobreDaniRoute
   '/test': typeof TestRoute
   '/test-ingles': typeof TestInglesRoute
+  '/herramientas/batalla-naval': typeof HerramientasBatallaNavalRoute
+  '/herramientas': typeof HerramientasIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -101,12 +117,14 @@ export interface FileRoutesById {
   '/como-entrar': typeof ComoEntrarRoute
   '/contacto': typeof ContactoRoute
   '/deformacion': typeof DeformacionRoute
-  '/herramientas': typeof HerramientasRoute
+  '/herramientas': typeof HerramientasRouteWithChildren
   '/ingles': typeof InglesRoute
   '/interacciones': typeof InteraccionesRoute
   '/sobre-dani': typeof SobreDaniRoute
   '/test': typeof TestRoute
   '/test-ingles': typeof TestInglesRoute
+  '/herramientas/batalla-naval': typeof HerramientasBatallaNavalRoute
+  '/herramientas/': typeof HerramientasIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,18 +139,21 @@ export interface FileRouteTypes {
     | '/sobre-dani'
     | '/test'
     | '/test-ingles'
+    | '/herramientas/batalla-naval'
+    | '/herramientas/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/como-entrar'
     | '/contacto'
     | '/deformacion'
-    | '/herramientas'
     | '/ingles'
     | '/interacciones'
     | '/sobre-dani'
     | '/test'
     | '/test-ingles'
+    | '/herramientas/batalla-naval'
+    | '/herramientas'
   id:
     | '__root__'
     | '/'
@@ -145,6 +166,8 @@ export interface FileRouteTypes {
     | '/sobre-dani'
     | '/test'
     | '/test-ingles'
+    | '/herramientas/batalla-naval'
+    | '/herramientas/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -152,7 +175,7 @@ export interface RootRouteChildren {
   ComoEntrarRoute: typeof ComoEntrarRoute
   ContactoRoute: typeof ContactoRoute
   DeformacionRoute: typeof DeformacionRoute
-  HerramientasRoute: typeof HerramientasRoute
+  HerramientasRoute: typeof HerramientasRouteWithChildren
   InglesRoute: typeof InglesRoute
   InteraccionesRoute: typeof InteraccionesRoute
   SobreDaniRoute: typeof SobreDaniRoute
@@ -232,15 +255,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestInglesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/herramientas/': {
+      id: '/herramientas/'
+      path: '/'
+      fullPath: '/herramientas/'
+      preLoaderRoute: typeof HerramientasIndexRouteImport
+      parentRoute: typeof HerramientasRoute
+    }
+    '/herramientas/batalla-naval': {
+      id: '/herramientas/batalla-naval'
+      path: '/batalla-naval'
+      fullPath: '/herramientas/batalla-naval'
+      preLoaderRoute: typeof HerramientasBatallaNavalRouteImport
+      parentRoute: typeof HerramientasRoute
+    }
   }
 }
+
+interface HerramientasRouteChildren {
+  HerramientasBatallaNavalRoute: typeof HerramientasBatallaNavalRoute
+  HerramientasIndexRoute: typeof HerramientasIndexRoute
+}
+
+const HerramientasRouteChildren: HerramientasRouteChildren = {
+  HerramientasBatallaNavalRoute: HerramientasBatallaNavalRoute,
+  HerramientasIndexRoute: HerramientasIndexRoute,
+}
+
+const HerramientasRouteWithChildren = HerramientasRoute._addFileChildren(
+  HerramientasRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ComoEntrarRoute: ComoEntrarRoute,
   ContactoRoute: ContactoRoute,
   DeformacionRoute: DeformacionRoute,
-  HerramientasRoute: HerramientasRoute,
+  HerramientasRoute: HerramientasRouteWithChildren,
   InglesRoute: InglesRoute,
   InteraccionesRoute: InteraccionesRoute,
   SobreDaniRoute: SobreDaniRoute,
