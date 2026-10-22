@@ -82,6 +82,7 @@ export function ScrollStory() {
       // transforma (es la marca del cambio), no como adorno suspendido.
       gsap.set(q("[data-star-solid]"), { x: () => starSplit(), rotation: 12, opacity: 0 });
       gsap.set(q("[data-star-grad]"), { x: () => -starSplit(), rotation: -12, opacity: 0 });
+      gsap.set(q("[data-star-base]"), { opacity: 0 });
       // El mapa de módulos que le limpia el fondo espera con ella.
       gsap.set(q("[data-star-back]"), { scale: 0.72, opacity: 0 });
 
@@ -141,12 +142,14 @@ export function ScrollStory() {
         { x: 0, rotation: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
         1.7,
       );
+      tl.to(q("[data-star-base]"), { opacity: 1, duration: 0.45, ease: "power2.out" }, 1.7);
 
       // 4. Todo sube y cede: la estrella se parte como entró, las columnas
       // suben escalonadas (su movimiento de siempre) y se llevan la
       // cápsula, el semicírculo y la bola. El titular cede.
       tl.to(q("[data-headline]"), { yPercent: -24, opacity: 0, duration: 0.7 }, 2.5);
       tl.to(q("[data-star-back]"), { opacity: 0, scale: 0.9, duration: 0.4 }, 2.5);
+      tl.to(q("[data-star-base]"), { opacity: 0, duration: 0.4 }, 2.5);
       tl.to(q("[data-star-solid]"), { x: () => starSplit(), opacity: 0, duration: 0.5 }, 2.5);
       tl.to(q("[data-star-grad]"), { x: () => -starSplit(), opacity: 0, duration: 0.5 }, 2.55);
       tl.fromTo(
@@ -226,12 +229,12 @@ export function ScrollStory() {
                 <StarCampo className="h-full w-full" />
               </div>
               <svg
-                viewBox="-50 -50 100 100"
-                className="absolute top-1/2 left-1/2 h-[44%] w-[44%] -translate-x-1/2 -translate-y-1/2"
+                viewBox="-62 -62 124 124"
+                className="absolute top-1/2 left-1/2 h-[55%] w-[55%] -translate-x-1/2 -translate-y-1/2 overflow-visible"
                 aria-hidden
               >
                 <StarGradientDefs id={starId} />
-                <DaniStarHalves gradId={starId} solidFill="#F2F2F2" />
+                <DaniStarHalves gradId={starId} solidFill="#F2F2F2" baseFill="#FFFFFF" />
               </svg>
             </div>
           </div>
