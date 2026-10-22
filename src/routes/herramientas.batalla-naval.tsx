@@ -21,7 +21,7 @@ export const Route = createFileRoute("/herramientas/batalla-naval")({
 function BatallaNavalPage() {
   return (
     <SiteLayout closingBand={false}>
-      <main className="mx-auto max-w-[1400px] px-5 pt-24 pb-20 md:px-10 md:pt-32">
+      <main className="mx-auto max-w-[1600px] px-5 pt-24 pb-20 md:px-10 md:pt-32">
         <header className="mb-8">
           <p className="eyebrow">Herramientas · Juego de taller</p>
           <h1 className="font-titulo mt-4 text-4xl leading-[1.02] md:text-6xl">
