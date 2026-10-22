@@ -23,8 +23,8 @@ import { StarCampo } from "@/components/home/brand/star-campo";
  * 1. La bola se acerca al semicírculo.
  * 2. El semicírculo responde cambiando de orientación.
  * 3. La bola se deforma a semicírculo que le hace frente (momento
- *    aprobado: intacto); las mitades de la estrella se juntan sobre un
- *    mapa de módulos planos (criterio, no red): el símbolo del cambio.
+ *    aprobado: intacto); las mitades de la estrella se juntan sobre el
+ *    mapa sí/no (diagonal de la estrella): el símbolo del cambio.
  * 4. Todo sube y cede: la estrella se parte como se juntó, las columnas
  *    suben escalonadas y se llevan la cápsula, el semicírculo y la bola.
  * 5. El bloque violeta sube desde abajo y engancha con Sin Pelos.
@@ -217,24 +217,23 @@ export function ScrollStory() {
             className="surface-green absolute inset-y-0 left-[85%] w-[15%] md:left-[84%] md:w-[16%]"
           />
 
-          {/* La estrella Dani, anclada a la composición (junto al
-              semicírculo violeta y las columnas): aparece cuando la bola
-              se transforma — la marca del cambio. En móvil va mayor y
-              sobre las columnas, para que contraste. */}
-          <div className="absolute top-[13%] left-[56%] z-20 w-[26vw] md:top-[8%] md:left-[36%] md:w-[9vw] md:max-w-[120px]">
-            {/* Mapa de criterio: módulos planos que se tocan, plaza de
-                papel al centro. Cubre círculos y cápsula sin moverlos. */}
-            <div
-              data-star-back
-              aria-hidden
-              className="absolute top-1/2 left-1/2 aspect-square w-[240%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl md:w-[300%]"
-            >
-              <StarCampo className="h-full w-full" />
+          {/* Estrella-brújula sobre el mapa de criterio. Las columnas y
+              la bola→semicírculo no se tocan: el mapa cubre el fondo
+              detrás de la estrella. */}
+          <div className="pointer-events-none absolute top-[10%] left-[50%] z-20 w-[86vw] max-w-[22rem] -translate-x-1/2 md:top-[6%] md:left-[36%] md:w-[min(46vw,38rem)] md:max-w-none">
+            <div className="relative aspect-[16/9] w-full">
+              <div data-star-back aria-hidden className="absolute inset-0 overflow-hidden">
+                <StarCampo className="h-full w-full" />
+              </div>
+              <svg
+                viewBox="-50 -50 100 100"
+                className="absolute top-1/2 left-1/2 h-[44%] w-[44%] -translate-x-1/2 -translate-y-1/2"
+                aria-hidden
+              >
+                <StarGradientDefs id={starId} />
+                <DaniStarHalves gradId={starId} solidFill="#F2F2F2" />
+              </svg>
             </div>
-            <svg viewBox="-50 -50 100 100" className="relative h-full w-full" aria-hidden>
-              <StarGradientDefs id={starId} />
-              <DaniStarHalves gradId={starId} />
-            </svg>
           </div>
 
           {/* La bola: entra, se acerca y se deforma a semicírculo frente al

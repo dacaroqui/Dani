@@ -114,11 +114,10 @@ export function ondaTilePts(
 }
 
 /**
- * Estrella Dani de cuatro puntas cóncavas, muestreada como polígono de n
- * puntos: empieza en la punta superior y sigue en sentido horario (punta
- * derecha, inferior, izquierda), con la cintura marcada. Misma lógica de
- * retícula que los módulos: puntas verticales largas (columnas) y curvas
- * suaves. `rt` semiancho vertical, `rs` horizontal, `w` cintura.
+ * Estrella Dani de gen.py: 4 puntas en las diagonales, lados cúbicos
+ * cóncavos (k=0.22). Se muestrea como polígono de n puntos, empezando
+ * en la punta NE, para morphs punto a punto. `rt` es la distancia de
+ * las puntas al centro; `rs` y `w` se ignoran (la geometría es fija).
  */
 export function starPts(
   cx: number,
@@ -128,29 +127,33 @@ export function starPts(
   w: number,
   n: number,
 ): Pt[] {
-  const top = { x: cx, y: cy - rt };
-  const right = { x: cx + rs, y: cy };
-  const bottom = { x: cx, y: cy + rt };
-  const left = { x: cx - rs, y: cy };
-  const segs: [Pt, Pt, Pt][] = [
-    [top, { x: cx + w, y: cy - w }, right],
-    [right, { x: cx + w, y: cy + w }, bottom],
-    [bottom, { x: cx - w, y: cy + w }, left],
-    [left, { x: cx - w, y: cy - w }, top],
+  void rs;
+  void w;
+  const q = Math.SQRT1_2;
+  const k = 0.22;
+  const scale = rt / q;
+  const P: Pt[] = [
+    { x: q, y: -q },
+    { x: q, y: q },
+    { x: -q, y: q },
+    { x: -q, y: -q },
   ];
   const per = Math.floor(n / 4);
   const pts: Pt[] = [];
-  segs.forEach(([p0, c, p1], s) => {
+  for (let s = 0; s < 4; s++) {
+    const a = P[s] as Pt;
+    const b = P[(s + 1) % 4] as Pt;
+    const c1 = { x: a.x * k, y: a.y * k };
+    const c2 = { x: b.x * k, y: b.y * k };
     const count = s === 3 ? n - 3 * per : per;
     for (let i = 0; i < count; i++) {
       const t = i / count;
       const u = 1 - t;
-      pts.push({
-        x: u * u * p0.x + 2 * u * t * c.x + t * t * p1.x,
-        y: u * u * p0.y + 2 * u * t * c.y + t * t * p1.y,
-      });
+      const x = u * u * u * a.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * b.x;
+      const y = u * u * u * a.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * b.y;
+      pts.push({ x: cx + x * scale, y: cy + y * scale });
     }
-  });
+  }
   return pts;
 }
 

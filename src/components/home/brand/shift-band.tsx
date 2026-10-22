@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useRef } from "react";
 import { gsapClient } from "@/lib/gsap";
 import { circlePts, morphPts, ptsToPath, starPts } from "@/lib/shape-morph";
 import { GreenGradientDefs, ModularScene } from "@/components/home/brand/modular";
-import { DANI_STAR_GRAD_D, DANI_STAR_SOLID_D } from "@/components/home/brand/dani-star";
+import { DaniStarHalves } from "@/components/home/brand/dani-star";
 import { cn } from "@/lib/utils";
 
 /**
@@ -176,18 +176,7 @@ export function ShiftBand({
               />
             ) : null}
             <g data-actor-halves={actor === "ball-star" ? "" : undefined}>
-              <path
-                data-half-solid
-                d={DANI_STAR_SOLID_D}
-                fill="#60568B"
-                style={{ transformBox: "fill-box", transformOrigin: "center" }}
-              />
-              <path
-                data-half-grad
-                d={DANI_STAR_GRAD_D}
-                fill={`url(#${gradId})`}
-                style={{ transformBox: "fill-box", transformOrigin: "center" }}
-              />
+              <DaniStarHalves gradId={gradId} withGrain={false} />
             </g>
           </svg>
         </div>

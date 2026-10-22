@@ -1,4 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" role="img" aria-label="Dani Jimenez — simbolo blanco">
-  <path d="M -13.4 -15.6 L 15.6 13.4 Q 26 3 46 0 Q 26 -3 14.5 -14.5 Q 3 -26 0 -46 Q -3 -26 -14.5 -14.5 Z" fill="#FFFFFF"/>
-  <path d="M -15.6 -13.4 L 13.4 15.6 Q 28.5 26.8 43.5 35.2 Q 14 26 -14.5 14.5 Q -26 3 -46 0 Q -26 -3 -14.5 -14.5 Z" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" role="img" aria-label="Dani Jimenez white">
+  <defs>
+    <clipPath id="ul" clipPathUnits="objectBoundingBox">
+      <polygon points="0,0 1,0 0,1" transform="translate(-0.03,-0.03)"/>
+    </clipPath>
+    <clipPath id="lr" clipPathUnits="objectBoundingBox">
+      <polygon points="1,0 1,1 0,1" transform="translate(0.03,0.03)"/>
+    </clipPath>
+  </defs>
+  <path d="M45.962,-45.962 C10.112,-10.112 10.112,10.112 45.962,45.962 C10.112,10.112 -10.112,10.112 -45.962,45.962 C-10.112,10.112 -10.112,-10.112 -45.962,-45.962 C-10.112,-10.112 10.112,-10.112 45.962,-45.962Z" fill="#FFFFFF" clip-path="url(#ul)"/>
+  <path d="M45.962,-45.962 C10.112,-10.112 10.112,10.112 45.962,45.962 C10.112,10.112 -10.112,10.112 -45.962,45.962 C-10.112,10.112 -10.112,-10.112 -45.962,-45.962 C-10.112,-10.112 10.112,-10.112 45.962,-45.962Z" fill="#FFFFFF" clip-path="url(#lr)"/>
 </svg>
