@@ -4,10 +4,11 @@ import { cn } from "@/lib/utils";
 
 /**
  * Batalla Naval Ágil: réplica de la mecánica del juego de taller "Agile
- * Battleship", con el sistema visual del sitio (paleta, degradado con
- * grano, módulos, estrella partida). Sin backend: todo vive en el estado
- * del navegador. Todo lo económico y la flota son configurables en
- * BATALLA_CONFIG.
+ * Battleship", construida con los módulos reales del sitio: card-marca
+ * con grano para tarjetas, tablero, leyenda y modales; CTAs menta como
+ * los de la home; banner con el degradado de transición del CTA final.
+ * Sin backend: todo vive en el estado del navegador. Lo económico y la
+ * flota se configuran en BATALLA_CONFIG.
  */
 export const BATALLA_CONFIG = {
   filas: 10,
@@ -87,8 +88,14 @@ function MarcaAgua() {
   );
 }
 
+/* CTAs con el estilo de los del sitio (banda de cierre y CTA final). */
+const CTA_PRINCIPAL =
+  "group inline-flex items-center gap-3 rounded-xl bg-brand-mint px-8 py-4 text-sm font-bold tracking-[0.12em] text-brand-ink uppercase transition-transform duration-200 hover:-translate-y-1 hover:rotate-1 md:text-base";
+const CTA_SECUNDARIO =
+  "inline-flex items-center rounded-xl border border-primary px-7 py-3.5 text-sm font-bold tracking-[0.12em] text-primary uppercase transition-colors hover:bg-primary/10 md:text-base";
+
 const MUESTRA =
-  "flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border md:h-8 md:w-8";
+  "flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] border md:h-8 md:w-8";
 
 /** Leyenda compacta de los cuatro estados posibles de una celda. */
 function LeyendaEstados() {
@@ -97,7 +104,10 @@ function LeyendaEstados() {
       nombre: "Agua",
       muestra: (
         <span
-          className={cn(MUESTRA, "border-brand-violet/15 bg-brand-paper/70 text-brand-violet/55")}
+          className={cn(
+            MUESTRA,
+            "border-brand-violet/10 bg-brand-lavender/20 text-brand-violet/70",
+          )}
         >
           <MarcaAgua />
         </span>
@@ -118,7 +128,7 @@ function LeyendaEstados() {
       nombre: "Hundido",
       muestra: (
         <span
-          className={cn(MUESTRA, "border-2 border-brand-ink")}
+          className={cn(MUESTRA, "grain border-2 border-brand-ink")}
           style={{ backgroundColor: "#347356" }}
         >
           <CeldaMarca tinta="#F2F2F2" rellena />
@@ -130,14 +140,14 @@ function LeyendaEstados() {
       muestra: (
         <span
           aria-hidden
-          className={cn(MUESTRA, "border-brand-violet/15")}
-          style={{ backgroundColor: "#9084DA" }}
+          className={MUESTRA}
+          style={{ backgroundColor: "#9084DA", borderColor: "rgb(46 41 78 / 0.25)" }}
         />
       ),
     },
   ];
   return (
-    <ul aria-label="Leyenda de estados" className="mt-5 flex flex-wrap gap-x-6 gap-y-2.5">
+    <ul aria-label="Leyenda de estados" className="mt-3 flex flex-wrap gap-x-6 gap-y-2.5">
       {items.map((it) => (
         <li
           key={it.nombre}
@@ -279,26 +289,24 @@ export function BatallaNaval() {
                 setPorIteracion(Math.min(BATALLA_CONFIG.disparosPorIteracionMax, Math.max(1, v)));
               }
             }}
-            className="w-24 rounded-lg border border-brand-violet/35 bg-white/70 px-3 py-2.5 text-center font-titulo text-lg tabular-nums"
+            className="w-24 rounded-lg border border-primary/35 bg-brand-paper px-3 py-2.5 text-center font-titulo text-lg tabular-nums"
           />
         </label>
-        <button
-          type="button"
-          onClick={pedirNuevoJuego}
-          className="grain rounded-xl bg-brand-green px-7 py-3.5 text-sm font-bold tracking-[0.12em] text-brand-paper uppercase transition-transform duration-200 hover:-translate-y-0.5 md:text-base"
-        >
+        <button type="button" onClick={pedirNuevoJuego} className={CTA_PRINCIPAL}>
           Empezar un juego nuevo
+          <span
+            aria-hidden
+            className="transition-transform duration-200 group-hover:translate-x-1.5"
+          >
+            →
+          </span>
         </button>
-        <button
-          type="button"
-          onClick={() => setInstrucciones(true)}
-          className="rounded-xl border border-brand-violet/45 px-7 py-3.5 text-sm font-bold tracking-[0.12em] text-brand-violet uppercase transition-colors hover:border-brand-violet hover:bg-brand-violet/10 md:text-base"
-        >
+        <button type="button" onClick={() => setInstrucciones(true)} className={CTA_SECUNDARIO}>
           Instrucciones
         </button>
       </div>
 
-      {/* Banner de fin de juego. */}
+      {/* Banner de fin de juego: el degradado de transición del CTA final. */}
       {finJuego ? (
         <div
           role="status"
@@ -322,24 +330,15 @@ export function BatallaNaval() {
               <div
                 key={s.etiqueta}
                 className={cn(
-                  "card-marca grain rounded-xl p-4 md:p-5",
+                  "card-marca grain rounded-2xl p-5 md:p-6",
                   i === 2 && "col-span-2 md:col-span-1",
                   s.inactivo && "opacity-55",
                 )}
               >
+                <p className="eyebrow">{s.etiqueta}</p>
                 <p
                   className={cn(
-                    "font-semibold text-brand-violet uppercase",
-                    s.principal
-                      ? "text-[13px] tracking-[0.12em] md:text-base"
-                      : "text-[11px] tracking-[0.14em] md:text-xs",
-                  )}
-                >
-                  {s.etiqueta}
-                </p>
-                <p
-                  className={cn(
-                    "font-titulo mt-2 tabular-nums",
+                    "font-titulo mt-3 tabular-nums",
                     s.principal ? "text-3xl md:text-4xl" : "text-xl text-brand-violet md:text-2xl",
                   )}
                 >
@@ -371,7 +370,7 @@ export function BatallaNaval() {
 
         {/* Tablero. */}
         <div className="order-1 min-w-0 lg:order-2">
-          <div className="grain rounded-2xl border border-brand-violet/25 bg-[#e9e5f4] p-3 md:p-4">
+          <div className="card-marca grain rounded-2xl p-3 md:p-5">
             <div className="relative">
               <div className="overflow-x-auto md:overflow-x-visible">
                 <div
@@ -405,10 +404,10 @@ export function BatallaNaval() {
               </div>
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#e9e5f4] to-transparent md:hidden"
+                className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#eae6f6] to-transparent md:hidden"
               />
             </div>
-            <p className="mt-2 text-xs font-semibold text-brand-violet/70 md:hidden">
+            <p className="mt-2 text-xs font-semibold text-muted-foreground md:hidden">
               Desliza el tablero para ver todas las columnas.
             </p>
           </div>
@@ -418,26 +417,31 @@ export function BatallaNaval() {
           >
             {evento ?? "Toca una celda para disparar. Cada disparo cuesta US$ 10.000."}
           </p>
-          <LeyendaEstados />
-          {/* Flota: leyenda de colores. */}
-          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2.5">
-            {BATALLA_CONFIG.barcos.map((b) => (
-              <li
-                key={b.id}
-                className="flex items-center gap-2.5 text-sm font-semibold md:text-base"
-              >
-                <span
-                  aria-hidden
-                  className="inline-block h-4 w-4 rounded-[3px]"
-                  style={{ backgroundColor: b.color }}
-                />
-                {b.nombre} ({b.celdas})
-                {hundidos.has(b.id) ? (
-                  <span className="font-bold text-brand-green"> hundido</span>
-                ) : null}
-              </li>
-            ))}
-          </ul>
+
+          {/* Leyenda: estados y flota, en módulo de marca. */}
+          <div className="card-marca grain mt-5 rounded-2xl p-5 md:p-6">
+            <p className="eyebrow">Estados</p>
+            <LeyendaEstados />
+            <p className="eyebrow mt-6">Flota</p>
+            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2.5">
+              {BATALLA_CONFIG.barcos.map((b) => (
+                <li
+                  key={b.id}
+                  className="flex items-center gap-2.5 text-sm font-semibold md:text-base"
+                >
+                  <span
+                    aria-hidden
+                    className="inline-block h-4 w-4 rounded-[2px]"
+                    style={{ backgroundColor: b.color }}
+                  />
+                  {b.nombre} ({b.celdas})
+                  {hundidos.has(b.id) ? (
+                    <span className="font-bold text-brand-green"> hundido</span>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
 
@@ -477,7 +481,7 @@ export function BatallaNaval() {
             <button
               type="button"
               onClick={() => setInstrucciones(false)}
-              className="mt-7 rounded-xl bg-brand-violet px-7 py-3.5 text-sm font-bold tracking-[0.12em] text-brand-paper uppercase md:text-base"
+              className={cn(CTA_PRINCIPAL, "mt-7")}
             >
               Cerrar
             </button>
@@ -501,17 +505,13 @@ export function BatallaNaval() {
               {dinero(balance)}.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={nuevoJuego}
-                className="grain rounded-xl bg-brand-green px-6 py-3 text-sm font-bold tracking-[0.12em] text-brand-paper uppercase md:text-base"
-              >
+              <button type="button" onClick={nuevoJuego} className={CTA_PRINCIPAL}>
                 Sí, empezar de nuevo
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmarReinicio(false)}
-                className="rounded-xl border border-brand-violet/45 px-6 py-3 text-sm font-bold tracking-[0.12em] text-brand-violet uppercase transition-colors hover:border-brand-violet hover:bg-brand-violet/10 md:text-base"
+                className={CTA_SECUNDARIO}
               >
                 Seguir jugando
               </button>
@@ -559,20 +559,22 @@ function FilaTablero({
           "flex aspect-square items-center justify-center rounded-[2px] border transition-colors duration-200";
 
         if (resultado === "agua") {
-          clase += " border-brand-violet/12 bg-brand-paper/60 text-brand-violet/55";
+          clase += " border-brand-violet/10 bg-brand-lavender/20 text-brand-violet/70";
           contenido = <MarcaAgua />;
         } else if (barco && (resultado === "impacto" || revelado)) {
-          // Impacto: estrella de contorno. Hundido: estrella rellena y borde tinta.
+          // Impacto: estrella de contorno. Hundido: estrella rellena, borde
+          // tinta y grano, como las superficies de marca.
           estilo = hundido
             ? { backgroundColor: barco.color, borderColor: "#2E294E", borderWidth: 2 }
             : { backgroundColor: barco.color, borderColor: "rgb(46 41 78 / 0.25)" };
           if (resultado === "impacto") {
             contenido = <CeldaMarca tinta={barco.tinta} rellena={hundido} />;
           }
+          if (hundido) clase += " grain";
         } else {
           clase += finJuego
-            ? " border-brand-violet/12 bg-brand-paper/60"
-            : " border-brand-violet/15 bg-white/45 hover:border-brand-violet/60 hover:bg-brand-mint/40";
+            ? " border-brand-violet/10 bg-brand-paper/50"
+            : " border-brand-violet/15 bg-brand-paper/70 hover:border-brand-violet/50 hover:bg-brand-mint";
         }
 
         return (
@@ -639,20 +641,18 @@ function GraficaBalance({
   const ultimoValor = historial[historial.length - 1] ?? 0;
 
   return (
-    <div className="card-marca grain mt-6 rounded-xl p-4 md:p-6">
-      <p className="text-sm font-semibold tracking-[0.14em] text-brand-violet uppercase md:text-base">
-        Tabla de ganancias / pérdidas
-      </p>
+    <div className="card-marca grain mt-6 rounded-2xl p-5 md:p-8">
+      <p className="eyebrow">Tabla de ganancias / pérdidas</p>
       <svg
         viewBox={`0 0 ${W} ${H}`}
-        className="mt-3 w-full"
+        className="mt-4 w-full"
         role="img"
         aria-label="Balance por disparo"
       >
         <defs>
           <linearGradient id="bal-area" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#A9D49C" stopOpacity="0.85" />
-            <stop offset="1" stopColor="#D1F1AE" stopOpacity="0.15" />
+            <stop offset="0" stopColor="#D1F1AE" stopOpacity="0.9" />
+            <stop offset="1" stopColor="#D1F1AE" stopOpacity="0.12" />
           </linearGradient>
         </defs>
         {/* Eje Y: guías horizontales y valores en dinero. */}

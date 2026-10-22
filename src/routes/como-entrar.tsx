@@ -1,6 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout, PageIntro } from "@/components/site/layout";
+import {
+  ModularCardTile,
+  modularCardCrest,
+  modularCardFamily,
+} from "@/components/home/brand/modular";
 import { audiences } from "@/content";
+import { cn } from "@/lib/utils";
 
 const title = "Entrar — Dani Jiménez";
 
@@ -14,15 +20,35 @@ export const Route = createFileRoute("/como-entrar")({
   component: ComoEntrarPage,
 });
 
-function EntrarCard({ a }: { a: (typeof audiences)[number] }) {
-  const cls = "card-marca grain rounded-2xl p-8 md:p-10";
+// Tinta legible por tesela (AA), la misma regla que en las tarjetas IMV
+// de la home: papel sobre los tonos profundos; tinta sobre menta.
+const TEXT_IX = ["text-brand-paper", "text-brand-ink", "text-brand-paper", "text-brand-paper"];
+
+function EntrarCard({ a, i }: { a: (typeof audiences)[number]; i: number }) {
+  const cls = cn(
+    "grain group relative flex h-44 flex-col justify-end overflow-hidden rounded-2xl p-6 transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] sm:h-60 md:p-7",
+    TEXT_IX[i % 4],
+  );
   const inner = (
     <>
-      <h2 className="font-display text-3xl">{a.title}</h2>
-      <p className="mt-4 text-sm text-muted-foreground">{a.text}</p>
-      <span className="mt-6 inline-block text-sm tracking-[0.16em] text-primary uppercase">
+      <ModularCardTile
+        family={modularCardFamily(i)}
+        crest={modularCardCrest(i)}
+        className="absolute inset-0 h-full w-full"
+      />
+      {/* El degradado se intensifica en hover. */}
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-brand-ink/0 transition-colors duration-500 group-hover:bg-brand-ink/15"
+      />
+      <span
+        aria-hidden
+        className="absolute top-5 right-5 translate-y-1 rounded-full bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
+      >
         {a.cta} →
       </span>
+      <h2 className="font-titulo relative text-xl leading-snug">{a.title}</h2>
+      <p className="relative mt-2 text-sm leading-relaxed opacity-90">{a.text}</p>
     </>
   );
   switch (a.href) {
@@ -61,11 +87,13 @@ function ComoEntrarPage() {
           lede="Tres audiencias, las mismas puertas: test, conversación o un escrito. Sin /programas sueltos."
         />
         <div className="mx-auto max-w-[1400px] px-5 pb-28 md:px-10">
-          <div className="grid gap-5 md:grid-cols-3">
-            {audiences.map((a) => (
-              <EntrarCard key={a.id} a={a} />
+          <ul className="grid gap-4 md:grid-cols-3">
+            {audiences.map((a, i) => (
+              <li key={a.id}>
+                <EntrarCard a={a} i={i} />
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </main>
     </SiteLayout>
