@@ -1,9 +1,8 @@
 import { useEffect, useRef } from "react";
 import { gsapClient } from "@/lib/gsap";
-import { Modulo } from "@/components/home/modulo";
-import { tonosMenta } from "@/components/home/tonos";
+import { ModularScene } from "@/components/home/brand/modular";
 
-/** El módulo se pliega porque el scroll lo empuja; la frase manda. */
+/** La composición modular se pliega porque el scroll lo empuja; la frase manda. */
 export function ComoTrabajo() {
   const ref = useRef<HTMLElement>(null);
 
@@ -18,10 +17,10 @@ export function ComoTrabajo() {
       const tweens = [
         gsap.fromTo(
           q("[data-pliegue]"),
-          { rotationY: 0, rotation: -8 },
+          { rotationY: 0, rotation: -6 },
           {
-            rotationY: 68,
-            rotation: 6,
+            rotationY: 52,
+            rotation: 5,
             ease: "none",
             scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 20%", scrub: 0.5 },
           },
@@ -94,7 +93,7 @@ export function ComoTrabajo() {
             className="will-change-transform"
             style={{ transformStyle: "preserve-3d" }}
           >
-            <Modulo behavior="pliegue" tones={tonosMenta} className="h-44 w-44 md:h-72 md:w-72" />
+            <ModularScene variant="square" animate={false} className="h-52 w-52 md:h-80 md:w-80" />
           </div>
         </div>
       </div>

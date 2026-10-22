@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { gsapClient } from "@/lib/gsap";
-import { Modulo } from "@/components/home/modulo";
-import { tonosMenta } from "@/components/home/tonos";
+import { ModularGlyph, ModularScene } from "@/components/home/brand/modular";
 
 /**
  * La frase como protagonista: tres bloques que se desplazan lateralmente
@@ -94,12 +93,7 @@ export function SinPelos() {
         </h2>
 
         <div className="mt-16 flex items-end gap-6 md:mt-24 md:gap-10">
-          <Modulo
-            behavior="curva"
-            tones={tonosMenta}
-            className="h-14 w-14 shrink-0 -rotate-6 md:h-24 md:w-24"
-            aria-hidden
-          />
+          <ModularGlyph className="h-14 w-14 shrink-0 -rotate-6 md:h-24 md:w-24" />
           <p
             data-remate
             className="font-titulo max-w-[18ch] text-[clamp(1.8rem,7.5vw,3.25rem)] leading-[1.05]"
@@ -107,6 +101,10 @@ export function SinPelos() {
             No es falta de ganas. <span className="text-brand-mint">Es cómo interactúas.</span>
           </p>
         </div>
+      </div>
+
+      <div className="relative z-10 h-[120px] overflow-hidden md:h-[180px]" aria-hidden>
+        <ModularScene className="h-full w-full" />
       </div>
     </section>
   );

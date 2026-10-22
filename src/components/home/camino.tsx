@@ -1,31 +1,34 @@
 import { Link } from "@tanstack/react-router";
 import type { Camino as CaminoData } from "@/content";
-import { TiraModulos } from "@/components/home/tira-modulos";
-import { Modulo, type ModuloBehavior } from "@/components/home/modulo";
-import { tonosLavanda, tonosVerde } from "@/components/home/tonos";
+import { OndasPanel, OndaGlyph } from "@/components/home/brand/ondas";
+import { ModularScene, ModularGlyph } from "@/components/home/brand/modular";
 import { cn } from "@/lib/utils";
 
 /**
- * Una geometría, dos comportamientos: la línea se identifica por el nombre
- * y las palabras; el color y el carácter del módulo son código secundario.
- * curva = se adapta, conecta, se expande. pliegue = confronta y cambia de
- * dirección.
+ * Cada línea abre con su pieza de marca aprobada como visual dominante:
+ * Interactions in English con la teselación de ondas (filas de teselas que
+ * se desplazan), Interacciones de Máximo Valor con la composición modular
+ * (columnas, semicírculos, círculos y cápsula). Las tarjetas comparten
+ * bordes (rejilla de una línea) y solo el icono de la tarjeta tocada
+ * responde: en inglés se expande, en Máximo Valor se pliega.
  */
 export function Camino({ camino }: { camino: CaminoData }) {
   const en = camino.id === "en";
-  const behavior: ModuloBehavior = en ? "curva" : "pliegue";
 
   return (
     <section
       aria-label={camino.nombre}
       className={en ? "bg-brand-mint text-brand-ink" : "bg-brand-violet text-brand-paper"}
     >
-      <TiraModulos
-        behavior={behavior}
-        tones={en ? tonosVerde : tonosLavanda}
-        reverse={!en}
-        className="pt-8"
-      />
+      {en ? (
+        <div className="grain relative h-[240px] overflow-hidden md:h-[360px]">
+          <OndasPanel rows={8} className="absolute inset-0 h-full w-full" />
+        </div>
+      ) : (
+        <div className="grain relative h-[240px] overflow-hidden md:h-[360px]">
+          <ModularScene className="absolute inset-0 h-full w-full" />
+        </div>
+      )}
 
       <div className="mx-auto max-w-[1400px] px-5 pt-10 pb-24 md:px-10 md:pt-14 md:pb-32">
         <div className="flex flex-wrap items-end justify-between gap-8">
@@ -59,11 +62,14 @@ export function Camino({ camino }: { camino: CaminoData }) {
                 en ? "bg-brand-green text-brand-paper" : "bg-brand-mint text-brand-ink",
               )}
             >
-              <Modulo
-                behavior={behavior}
-                tones={en ? { base: "#D0F2AE", light: "#F2F2F2", dark: "#347355" } : tonosVerde}
-                className="h-5 w-5 transition-transform duration-200 group-hover:scale-125"
-              />
+              {en ? (
+                <OndaGlyph className="h-5 w-7 transition-transform duration-200 group-hover:scale-125" />
+              ) : (
+                <ModularGlyph
+                  className="h-5 w-5 transition-transform duration-200 group-hover:scale-125"
+                  onDark
+                />
+              )}
               {camino.ctaTest}
             </Link>
             <Link
@@ -79,7 +85,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
         </div>
 
         {/* Teselado compositivo: las tarjetas comparten bordes (rejilla de
-            una línea) y solo el módulo de la tarjeta tocada responde:
+            una línea) y solo el icono de la tarjeta tocada responde:
             en inglés se expande, en Máximo Valor se pliega. */}
         <ul
           className={cn(
@@ -99,16 +105,14 @@ export function Camino({ camino }: { camino: CaminoData }) {
               )}
             >
               <div style={{ perspective: "600px" }}>
-                <Modulo
-                  behavior={behavior}
-                  tones={en ? tonosVerde : tonosLavanda}
-                  className={cn(
-                    "h-12 w-12 transition-transform duration-200 ease-out",
-                    en
-                      ? "group-hover:scale-125 group-focus-visible:scale-125 group-active:scale-125"
-                      : "group-hover:[transform:rotate3d(1,1,0,26deg)] group-focus-visible:[transform:rotate3d(1,1,0,26deg)] group-active:[transform:rotate3d(1,1,0,26deg)]",
-                  )}
-                />
+                {en ? (
+                  <OndaGlyph className="h-12 w-16 transition-transform duration-200 ease-out group-hover:scale-125 group-focus-visible:scale-125 group-active:scale-125" />
+                ) : (
+                  <ModularGlyph
+                    className="h-12 w-12 transition-transform duration-200 ease-out group-hover:[transform:rotate3d(1,1,0,26deg)] group-focus-visible:[transform:rotate3d(1,1,0,26deg)] group-active:[transform:rotate3d(1,1,0,26deg)]"
+                    onDark
+                  />
+                )}
               </div>
               <h3 className="font-titulo mt-5 text-lg leading-snug">{p.nombre}</h3>
               <p
