@@ -25,7 +25,7 @@ function SobreDaniPage() {
       <main>
         <PageIntro
           eyebrow={site.name}
-          title="La foto va pronto. El nombre, antes."
+          title="Dani Jiménez, en persona."
           lede="Dani Jiménez — no Daniel. Quien sostiene grupos y forma a quienes los sostienen."
         />
         <div className="mx-auto grid max-w-[1400px] gap-12 px-5 pb-28 md:grid-cols-2 md:px-10">
@@ -41,7 +41,7 @@ function SobreDaniPage() {
               {figures.map((f) => (
                 <div key={f.l}>
                   <p className="font-display text-4xl">{f.n}</p>
-                  <p className="mt-2 text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
+                  <p className="mt-2 text-xs tracking-[0.16em] text-muted-foreground uppercase">
                     {f.l}
                   </p>
                 </div>

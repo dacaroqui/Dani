@@ -64,7 +64,7 @@ export function ComoTrabajo() {
 
       <div className="grain relative">
         <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-28 md:px-10 md:py-44">
-          <p className="text-xs font-semibold tracking-[0.3em] text-brand-mint uppercase">
+          <p className="text-[13px] font-semibold tracking-[0.28em] text-brand-mint uppercase">
             Cómo trabajo
           </p>
           <h2 className="font-titulo mt-10 text-[clamp(2.3rem,10.5vw,4.7rem)] leading-[1.02]">
