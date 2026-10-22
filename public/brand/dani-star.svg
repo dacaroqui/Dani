@@ -1,10 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" role="img" aria-label="Dani Jiménez — símbolo">
-  <!-- Símbolo: estrella cóncava de 4 puntas (lados muy curvos, puntas
-       afiladas) partida en diagonal por un corte limpio. Mitad superior
-       derecha en violeta plano #60568B; mitad inferior izquierda con
-       degradado de paleta (verde oscuro ? verde claro ? lavanda) y grano.
-       La punta sur de la mitad degradada se prolonga en una hoja que
-       cruza el corte hacia el sureste. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" role="img" aria-label="Dani Jimenez â€” simbolo">
   <defs>
     <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="-44" y1="1" x2="43" y2="35">
       <stop offset="0" stop-color="#347356"/>

@@ -227,7 +227,7 @@ export function ScrollStory() {
             <div
               data-star-back
               aria-hidden
-              className="absolute top-1/2 left-1/2 aspect-square w-[230%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl md:w-[260%]"
+              className="absolute top-1/2 left-1/2 aspect-square w-[240%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl md:w-[300%]"
             >
               <StarCampo className="h-full w-full" />
             </div>
