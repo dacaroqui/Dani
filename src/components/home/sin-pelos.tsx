@@ -1,10 +1,12 @@
 import { useEffect, useRef } from "react";
 import { gsapClient } from "@/lib/gsap";
-import { ModularGlyph, ModularScene } from "@/components/home/brand/modular";
+import { ModularScene } from "@/components/home/brand/modular";
 
 /**
- * La frase como protagonista: tres bloques que se desplazan lateralmente
- * porque el usuario baja, y el remate aparece empujado desde abajo.
+ * La banda modular abre la sección como cabecera-divisoria (el modelo que
+ * le gusta al cliente: plana, a sangre, alineada a la rejilla, con grano).
+ * Debajo, la frase como protagonista: tres bloques que se desplazan
+ * lateralmente porque el usuario baja, y el remate empujado desde abajo.
  * Bloques de palabras completas, nunca letra a letra.
  */
 export function SinPelos() {
@@ -73,38 +75,38 @@ export function SinPelos() {
     <section
       ref={ref}
       aria-label="Sin pelos en la lengua"
-      className="grain relative overflow-hidden bg-brand-violet text-brand-paper"
+      className="surface-violet relative overflow-hidden text-brand-paper"
     >
-      <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-28 md:px-10 md:py-44">
-        <p className="text-xs font-semibold tracking-[0.3em] text-brand-mint uppercase">
-          Sin pelos en la lengua
-        </p>
+      {/* Cabecera-divisoria: la composición modular, plana y a sangre. */}
+      <div className="grain relative h-[140px] md:h-[200px]" aria-hidden>
+        <ModularScene className="absolute inset-0 h-full w-full" />
+      </div>
 
-        <h2 className="font-titulo mt-10 text-[clamp(2.2rem,9.5vw,5rem)] leading-[1.02]">
-          <span data-linea="1" className="block will-change-transform">
-            Haces la reunión,
-          </span>
-          <span data-linea="2" className="block will-change-transform md:pl-[14%]">
-            das el feedback,
-          </span>
-          <span data-linea="3" className="block will-change-transform">
-            presentas en inglés... y algo no pasa.
-          </span>
-        </h2>
+      <div className="grain relative">
+        <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-28 md:px-10 md:py-44">
+          <p className="text-xs font-semibold tracking-[0.3em] text-brand-mint uppercase">
+            Sin pelos en la lengua
+          </p>
 
-        <div className="mt-16 flex items-end gap-6 md:mt-24 md:gap-10">
-          <ModularGlyph className="h-14 w-14 shrink-0 -rotate-6 md:h-24 md:w-24" />
+          <h2 className="font-titulo mt-10 text-[clamp(2.2rem,9.5vw,5rem)] leading-[1.02]">
+            <span data-linea="1" className="block will-change-transform">
+              Haces la reunión,
+            </span>
+            <span data-linea="2" className="block will-change-transform md:pl-[14%]">
+              das el feedback,
+            </span>
+            <span data-linea="3" className="block will-change-transform">
+              presentas en inglés... y algo no pasa.
+            </span>
+          </h2>
+
           <p
             data-remate
-            className="font-titulo max-w-[18ch] text-[clamp(1.8rem,7.5vw,3.25rem)] leading-[1.05]"
+            className="font-titulo mt-16 max-w-[18ch] text-[clamp(1.8rem,7.5vw,3.25rem)] leading-[1.05] md:mt-24"
           >
             No es falta de ganas. <span className="text-brand-mint">Es cómo interactúas.</span>
           </p>
         </div>
-      </div>
-
-      <div className="relative z-10 h-[120px] overflow-hidden md:h-[180px]" aria-hidden>
-        <ModularScene className="h-full w-full" />
       </div>
     </section>
   );

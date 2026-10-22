@@ -23,3 +23,20 @@ export const GREEN_GRADIENT: readonly { offset: number; color: string }[] = [
   { offset: 0.78, color: "#A9D49C" },
   { offset: 1, color: "#D1F1AE" },
 ];
+
+/**
+ * Regla de textura del sistema: toda superficie de color lleva un
+ * degradado suave de su misma familia (claro arriba, profundo abajo) más
+ * la capa de grano. Estos pares alimentan los degradados de teselas,
+ * columnas, formas y fondos de sección. Los tonos profundos mantienen el
+ * contraste AA del texto que va encima (papel ≥4.5:1, tinta ≥4.5:1).
+ */
+export const FAMILY = {
+  violet: { light: "#6B62A0", base: BRAND.violet, deep: "#544A7B", deepest: "#453C66" },
+  lavender: { light: "#9D93E6", base: BRAND.lavender, deep: "#6859AE", deepest: "#584A9C" },
+  green: { light: "#3B8060", base: BRAND.green, deep: "#2C624A", deepest: "#24503B" },
+  mint: { light: "#DCF7BE", base: BRAND.mint, deep: "#C2E89B", deepest: "#AEDC85" },
+  paper: { light: "#F7F7F7", base: BRAND.paper, deep: "#E9E9E9", deepest: "#DBDBDB" },
+} as const;
+
+export type FamilyName = keyof typeof FAMILY;

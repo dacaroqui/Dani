@@ -30,7 +30,14 @@ export function assignCluster(
     return rr * cols + cc;
   };
   // Compact local set: poles, equator, front/back — a 2-cell neighborhood.
-  const full = [at(ci + 1, ri), at(ci - 1, ri), at(ci, ri - 1), at(ci, ri + 1), at(ci, ri), at(ci + 1, ri + 1)];
+  const full = [
+    at(ci + 1, ri),
+    at(ci - 1, ri),
+    at(ci, ri - 1),
+    at(ci, ri + 1),
+    at(ci, ri),
+    at(ci + 1, ri + 1),
+  ];
   if (incomplete) return [full[0]!, full[1]!, full[2]!, full[3]!];
   const uniq: number[] = [];
   for (const i of full) {

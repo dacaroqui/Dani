@@ -40,36 +40,37 @@
 
 :root {
   --radius: 0.125rem;
-  --background: oklch(0.16 0.005 285);
-  --foreground: oklch(0.95 0.002 285);
-  --card: oklch(0.17 0.004 285);
-  --card-foreground: oklch(0.95 0.002 285);
-  --popover: oklch(0.17 0.004 285);
-  --popover-foreground: oklch(0.95 0.002 285);
-  --primary: oklch(0.84 0.21 142);
-  --primary-foreground: oklch(0.14 0.03 142);
-  --secondary: oklch(0.22 0.004 285);
-  --secondary-foreground: oklch(0.95 0.002 285);
-  --muted: oklch(0.22 0.004 285);
-  --muted-foreground: oklch(0.66 0.004 285);
-  --accent: oklch(0.84 0.21 142);
-  --accent-foreground: oklch(0.14 0.03 142);
+  /* Tema claro de marca en todo el sitio (la malla oscura quedó atrás). */
+  --background: #f2f2f2;
+  --foreground: #2e294e;
+  --card: #ffffff;
+  --card-foreground: #2e294e;
+  --popover: #ffffff;
+  --popover-foreground: #2e294e;
+  --primary: #347356;
+  --primary-foreground: #f2f2f2;
+  --secondary: #e6e3f1;
+  --secondary-foreground: #2e294e;
+  --muted: #e6e3f1;
+  --muted-foreground: #60568b;
+  --accent: #d1f1ae;
+  --accent-foreground: #2e294e;
   --destructive: oklch(0.58 0.215 27.5);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.84 0.21 142);
-  --graphite: oklch(0.2 0.004 285);
-  --graphite-soft: oklch(0.26 0.004 285);
-  --line: oklch(1 0 0 / 4.5%);
-  --teal: oklch(0.74 0.09 205);
-  --ochre: oklch(0.74 0.14 72);
-  --neon: oklch(0.9 0.24 140);
+  --destructive-foreground: #f2f2f2;
+  --border: rgb(96 86 139 / 18%);
+  --input: rgb(96 86 139 / 24%);
+  --ring: #347356;
+  --graphite: #e6e3f1;
+  --graphite-soft: #dcd8ec;
+  --line: rgb(96 86 139 / 10%);
+  --teal: #347356;
+  --ochre: #60568b;
+  --neon: #d1f1ae;
 }
 
 .dark {
-  --background: oklch(0.16 0.005 285);
-  --foreground: oklch(0.95 0.002 285);
+  --background: #f2f2f2;
+  --foreground: #2e294e;
 }
 
 @layer base {
@@ -83,12 +84,6 @@
 
   body {
     background-color: var(--color-background);
-    /* Manchas oscuras suaves sobre grafito; nunca negro puro. */
-    background-image:
-      radial-gradient(58rem 40rem at 10% -8%, oklch(0.2 0.006 285 / 0.85), transparent 62%),
-      radial-gradient(50rem 36rem at 92% 18%, oklch(0.1 0.004 285 / 0.8), transparent 64%),
-      radial-gradient(66rem 48rem at 45% 112%, oklch(0.09 0.004 285 / 0.85), transparent 66%);
-    background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -165,7 +160,7 @@
   --card-foreground: #2e294e;
   --popover: #ffffff;
   --popover-foreground: #2e294e;
-  --primary: #347355;
+  --primary: #347356;
   --primary-foreground: #f2f2f2;
   --secondary: #e6e3f1;
   --secondary-foreground: #2e294e;
@@ -177,7 +172,7 @@
   --destructive-foreground: #f2f2f2;
   --border: rgb(96 86 139 / 18%);
   --input: rgb(96 86 139 / 24%);
-  --ring: #347355;
+  --ring: #347356;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 
   background-color: var(--background);
@@ -210,10 +205,32 @@
 }
 
 /* Patrón repetido quieto: fondo editorial (Dani, footer). Motivo de la
-   pieza modular: círculo y semicírculo. */
+   pieza modular: círculo y semicírculo. Muy sutil: solo textura de papel. */
 @utility pattern-quiet {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'><g fill='none' stroke='%2360568b' stroke-opacity='0.14'><circle cx='42' cy='34' r='18'/><path d='M14 70a14 14 0 0 1 28 0z'/><circle cx='64' cy='66' r='1.6' fill='%2360568b' stroke='none'/></g></svg>");
-  background-size: 84px 84px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'><g fill='none' stroke='%2360568b' stroke-opacity='0.05'><circle cx='56' cy='44' r='24'/><path d='M18 92a19 19 0 0 1 38 0z'/></g></svg>");
+  background-size: 112px 112px;
+}
+
+/* Fondos de sección: degradado suave de la misma familia (regla de
+   textura del sistema). El grano lo aporta la clase `.grain`. */
+@utility surface-violet {
+  background-color: #60568b;
+  background-image: linear-gradient(180deg, #6b62a0 0%, #60568b 45%, #544a7b 100%);
+}
+
+@utility surface-green {
+  background-color: #347356;
+  background-image: linear-gradient(180deg, #3b8060 0%, #347356 45%, #2c624a 100%);
+}
+
+@utility surface-mint {
+  background-color: #d1f1ae;
+  background-image: linear-gradient(180deg, #dcf7be 0%, #d1f1ae 45%, #c2e89b 100%);
+}
+
+@utility surface-lavender {
+  background-color: #9084da;
+  background-image: linear-gradient(180deg, #9d93e6 0%, #9084da 45%, #8175cb 100%);
 }
 
 /* Degradado de transición entre estados (CTA). */

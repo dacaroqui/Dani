@@ -60,6 +60,59 @@ export function polyPts(cx: number, cy: number, r: number, sides: number, n: num
   return pts;
 }
 
+/**
+ * Tesela de onda muestreada como polígono de n puntos: empieza en el punto
+ * medio del borde superior y sigue en sentido horario (borde superior,
+ * costura en S derecha, borde inferior, costura en S izquierda), para que
+ * los morphs punto a punto no giren ni crucen. La tesela queda centrada en
+ * (cx,cy): borde superior de x=cx-w/2 a cx+w/2; las costuras derivan
+ * `drift` hacia la derecha al bajar, con bulge `amp`.
+ */
+export function ondaTilePts(
+  cx: number,
+  cy: number,
+  w: number,
+  h: number,
+  drift: number,
+  amp: number,
+  n: number,
+): Pt[] {
+  const top = -h / 2;
+  const bez = (p0: Pt, c1: Pt, c2: Pt, p1: Pt, t: number): Pt => {
+    const u = 1 - t;
+    return {
+      x: u * u * u * p0.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * p1.x,
+      y: u * u * u * p0.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * p1.y,
+    };
+  };
+  const seam = (x0: number, y0: number): ((t: number) => Pt) => {
+    const p0 = { x: x0, y: y0 };
+    const c1 = { x: x0 - amp, y: y0 + h * 0.34 };
+    const c2 = { x: x0 + drift + amp, y: y0 + h * 0.66 };
+    const p1 = { x: x0 + drift, y: y0 + h };
+    return (t) => bez(p0, c1, c2, p1, t);
+  };
+  const per = Math.floor(n / 4);
+  const pts: Pt[] = [];
+  // Borde superior: de (cx, top) a la esquina derecha.
+  for (let i = 0; i < per; i++) {
+    const t = i / per;
+    pts.push({ x: cx + (w / 2) * t, y: cy + top });
+  }
+  // Costura derecha: esquina superior derecha hacia abajo.
+  const right = seam(cx + w / 2, cy + top);
+  for (let i = 0; i < per; i++) pts.push(right(i / per));
+  // Borde inferior: de derecha a izquierda (sigue el sentido horario).
+  for (let i = 0; i < per; i++) {
+    const t = i / per;
+    pts.push({ x: cx + w / 2 + drift - w * t, y: cy + top + h });
+  }
+  // Costura izquierda: de abajo hacia arriba.
+  const left = seam(cx - w / 2, cy + top);
+  for (let i = 0; i < n - 3 * per; i++) pts.push(left(1 - i / (n - 3 * per)));
+  return pts;
+}
+
 export function morphPts(a: Pt[], b: Pt[], t: number): Pt[] {
   const n = Math.min(a.length, b.length);
   const pts: Pt[] = [];

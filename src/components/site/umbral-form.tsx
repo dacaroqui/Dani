@@ -29,11 +29,7 @@ function at(ri: number, si: number, morph: number): Vec3 {
   const len = Math.hypot(p[0], p[1], p[2]) || 1;
   const dir: Vec3 = [p[0] / len, p[1] / len, p[2] / len];
   const o = octaPoint(dir, OCTA_SCALE);
-  return [
-    p[0] + (o[0] - p[0]) * morph,
-    p[1] + (o[1] - p[1]) * morph,
-    p[2] + (o[2] - p[2]) * morph,
-  ];
+  return [p[0] + (o[0] - p[0]) * morph, p[1] + (o[1] - p[1]) * morph, p[2] + (o[2] - p[2]) * morph];
 }
 
 function drawCore(
@@ -140,8 +136,7 @@ function drawCage(
   for (const p of pts) {
     ctx.beginPath();
     ctx.arc(p.x, p.y, p.z > 0 ? 3.2 : 2, 0, Math.PI * 2);
-    ctx.fillStyle =
-      p.z > 0 ? `oklch(0.9 0.24 140 / ${a})` : `oklch(0.7 0.08 142 / ${0.45 * a})`;
+    ctx.fillStyle = p.z > 0 ? `oklch(0.9 0.24 140 / ${a})` : `oklch(0.7 0.08 142 / ${0.45 * a})`;
     ctx.fill();
   }
 }

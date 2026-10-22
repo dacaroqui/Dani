@@ -4,13 +4,16 @@ export const site = {
   axis: ["interacción", "criterio", "intervenir"] as const,
 };
 
+// La navegación principal recorre la home nueva: cada enlace baja a la
+// sección que nombra. Las páginas internas (líneas, test, contacto) se
+// enlazan desde el contenido, no desde la barra.
 export const navLinks = [
   { to: "/", label: "Inicio", exact: true },
-  { to: "/deformacion", label: "Deformación" },
-  { to: "/ingles", label: "Inglés" },
-  { to: "/interacciones", label: "Interacciones" },
-  { to: "/herramientas", label: "Herramientas" },
-  { to: "/como-entrar", label: "Entrar" },
+  { to: "/", hash: "linea-ingles", label: "Inglés" },
+  { to: "/", hash: "linea-imv", label: "Interacciones" },
+  { to: "/", hash: "como-trabajo", label: "Cómo trabajo" },
+  { to: "/", hash: "dani", label: "Dani" },
+  { to: "/", hash: "hablemos", label: "Hablemos" },
 ] as const;
 
 export type ProductLine = "en" | "ix";

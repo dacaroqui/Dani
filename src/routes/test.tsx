@@ -35,7 +35,8 @@ function TestPage() {
           {!done && q ? (
             <div>
               <p className="eyebrow">
-                {String(step + 1).padStart(2, "0")} / {String(testQuestions.length).padStart(2, "0")}
+                {String(step + 1).padStart(2, "0")} /{" "}
+                {String(testQuestions.length).padStart(2, "0")}
               </p>
               <h2 className="font-display mt-4 text-3xl md:text-4xl">{q.prompt}</h2>
               <div className="mt-8 flex flex-col gap-3">

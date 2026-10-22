@@ -39,16 +39,16 @@ const cardShell =
   "rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors duration-500 md:p-9";
 
 function lineAccent(line: ProductLine) {
-  return line === "en" ? "text-teal" : "text-primary";
+  return line === "en" ? "text-brand-green" : "text-primary";
 }
 
 function lineBorder(line: ProductLine) {
-  return line === "en" ? "border-teal" : "border-primary";
+  return line === "en" ? "border-brand-green" : "border-primary";
 }
 
 function lineHover(line: ProductLine) {
   return line === "en"
-    ? "hover:border-teal hover:bg-teal/10"
+    ? "hover:border-brand-green hover:bg-brand-green/10"
     : "hover:border-primary hover:bg-primary/10";
 }
 
@@ -95,7 +95,9 @@ function Card({
       ) : (
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{product.lede}</p>
       )}
-      <span className={`mt-6 inline-flex text-xs tracking-[0.22em] uppercase ${lineAccent(product.line)}`}>
+      <span
+        className={`mt-6 inline-flex text-xs tracking-[0.22em] uppercase ${lineAccent(product.line)}`}
+      >
         {open ? "Cerrar" : "Ver"}
         <span className="ml-3 transition-transform duration-500 group-hover:translate-x-2">→</span>
       </span>
@@ -138,7 +140,7 @@ function Column({
       <Link
         to={meta.to}
         className={`hover-shift mt-8 inline-flex text-sm tracking-[0.2em] uppercase text-muted-foreground ${
-          line === "en" ? "hover:text-teal" : "hover:text-primary"
+          line === "en" ? "hover:text-brand-green" : "hover:text-primary"
         }`}
       >
         Ver {meta.title} →
