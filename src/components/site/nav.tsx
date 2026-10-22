@@ -23,7 +23,7 @@ export function Nav() {
           />
         </Link>
 
-        <div className="hidden items-center gap-9 lg:flex">
+        <div className="hidden items-center gap-6 lg:flex xl:gap-9">
           {navLinks.map((l) => (
             <Link
               key={l.label}

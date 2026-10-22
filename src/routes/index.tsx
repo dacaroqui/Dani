@@ -10,7 +10,7 @@ import { caminos } from "@/content";
 
 const title = "Dani Jiménez — Moldear Interacciones Conscientes";
 const description =
-  "La cultura de interacción no se hereda. Se construye, y construirla duele. Interactions in English e Interacciones de Máximo Valor.";
+  "La cultura de interacción no se hereda. Se construye, y construirla duele. Interacciones de Máximo Valor e Interactions in English.";
 
 export const Route = createFileRoute("/")({
   head: () => ({

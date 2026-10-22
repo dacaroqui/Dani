@@ -7,6 +7,7 @@ import {
   DaniStarHalves,
   GreenGradientDefs as StarGradientDefs,
 } from "@/components/home/brand/dani-star";
+import { StarCampo } from "@/components/home/brand/star-campo";
 
 /**
  * Coreografía del hero sobre la composición modular aprobada. Una sola
@@ -22,8 +23,8 @@ import {
  * 1. La bola se acerca al semicírculo.
  * 2. El semicírculo responde cambiando de orientación.
  * 3. La bola se deforma a semicírculo que le hace frente (momento
- *    aprobado: intacto); las mitades de la estrella se juntan sobre la
- *    composición: el símbolo del cambio.
+ *    aprobado: intacto); las mitades de la estrella se juntan sobre un
+ *    mapa de módulos planos (criterio, no red): el símbolo del cambio.
  * 4. Todo sube y cede: la estrella se parte como se juntó, las columnas
  *    suben escalonadas y se llevan la cápsula, el semicírculo y la bola.
  * 5. El bloque violeta sube desde abajo y engancha con Sin Pelos.
@@ -81,6 +82,8 @@ export function ScrollStory() {
       // transforma (es la marca del cambio), no como adorno suspendido.
       gsap.set(q("[data-star-solid]"), { x: () => starSplit(), rotation: 12, opacity: 0 });
       gsap.set(q("[data-star-grad]"), { x: () => -starSplit(), rotation: -12, opacity: 0 });
+      // El mapa de módulos que le limpia el fondo espera con ella.
+      gsap.set(q("[data-star-back]"), { scale: 0.72, opacity: 0 });
 
       // Intro: las columnas suben escalonadas, los círculos entran, el
       // titular y la frase.
@@ -126,6 +129,13 @@ export function ScrollStory() {
       // 3. La bola se deforma a semicírculo que le hace frente — y ahí
       // aparece la estrella: sus mitades se juntan como marca del cambio.
       tl.to(morph, { t: 1, duration: 0.8, onUpdate: applyMorph }, 1.6);
+      // La estrella es protagonista: el mapa de módulos llega justo
+      // antes que las mitades y la aísla de columnas, círculos y cápsula.
+      tl.to(
+        q("[data-star-back]"),
+        { scale: 1, opacity: 1, duration: 0.4, ease: "power2.out" },
+        1.62,
+      );
       tl.to(
         q("[data-star-solid], [data-star-grad]"),
         { x: 0, rotation: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
@@ -136,6 +146,7 @@ export function ScrollStory() {
       // suben escalonadas (su movimiento de siempre) y se llevan la
       // cápsula, el semicírculo y la bola. El titular cede.
       tl.to(q("[data-headline]"), { yPercent: -24, opacity: 0, duration: 0.7 }, 2.5);
+      tl.to(q("[data-star-back]"), { opacity: 0, scale: 0.9, duration: 0.4 }, 2.5);
       tl.to(q("[data-star-solid]"), { x: () => starSplit(), opacity: 0, duration: 0.5 }, 2.5);
       tl.to(q("[data-star-grad]"), { x: () => -starSplit(), opacity: 0, duration: 0.5 }, 2.55);
       tl.fromTo(
@@ -210,8 +221,17 @@ export function ScrollStory() {
               semicírculo violeta y las columnas): aparece cuando la bola
               se transforma — la marca del cambio. En móvil va mayor y
               sobre las columnas, para que contraste. */}
-          <div className="absolute top-[13%] left-[56%] w-[26vw] md:top-[8%] md:left-[36%] md:w-[9vw] md:max-w-[120px]">
-            <svg viewBox="-50 -50 100 100" className="h-full w-full" aria-hidden>
+          <div className="absolute top-[13%] left-[56%] z-20 w-[26vw] md:top-[8%] md:left-[36%] md:w-[9vw] md:max-w-[120px]">
+            {/* Mapa de criterio: módulos planos que se tocan, plaza de
+                papel al centro. Cubre círculos y cápsula sin moverlos. */}
+            <div
+              data-star-back
+              aria-hidden
+              className="absolute top-1/2 left-1/2 aspect-square w-[240%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl md:w-[300%]"
+            >
+              <StarCampo className="h-full w-full" />
+            </div>
+            <svg viewBox="-50 -50 100 100" className="relative h-full w-full" aria-hidden>
               <StarGradientDefs id={starId} />
               <DaniStarHalves gradId={starId} />
             </svg>

@@ -27,23 +27,30 @@ const R = 44;
 
 export function ShiftBand({
   to,
+  from,
   actor = "none",
   className,
 }: {
-  /** Familia de color de destino: hacia violetas (EN→IMV) o hacia verdes (IMV→Cómo Trabajo). */
+  /** Familia de color de destino: hacia violetas (→IMV) o hacia verdes (IMV→Inglés). */
   to: "violets" | "greens";
+  /** Familia de origen. Por defecto la opuesta a `to`; IMV la fija en
+   * "violets" porque ahora sigue a Sin Pelos (violeta): el momento lo da
+   * la metamorfosis bola→estrella, no un cruce de color. */
+  from?: "violets" | "greens" | undefined;
   /** "ball-star": la bola se transforma en la estrella y sigue a la banda;
    * "join": las mitades de la estrella se juntan al cruzar de línea. */
   actor?: "ball-star" | "join" | "none";
   className?: string | undefined;
 }) {
-  const from = to === "violets" ? "greens" : "violets";
+  const fromFam = from ?? (to === "violets" ? "greens" : "violets");
   const ref = useRef<HTMLDivElement>(null);
   const actorPathRef = useRef<SVGPathElement>(null);
   const gradId = useId().replace(/[:]/g, "");
 
   const circle = useMemo(() => circlePts(0, 0, R, N), []);
-  const star = useMemo(() => starPts(0, 0, 46, 36, 13, N), []);
+  // La cintura del objetivo (w=6) iguala la concavidad profunda de la
+  // estrella nueva para que el morph aterrice sin salto en las mitades.
+  const star = useMemo(() => starPts(0, 0, 46, 36, 6, N), []);
 
   useEffect(() => {
     const el = ref.current;
@@ -150,7 +157,7 @@ export function ShiftBand({
   return (
     <div ref={ref} className={cn("grain relative overflow-hidden", className)} aria-hidden>
       {/* Familia de origen: conecta con la sección anterior. */}
-      <ModularScene palette={from} animate={false} className="absolute inset-0 h-full w-full" />
+      <ModularScene palette={fromFam} animate={false} className="absolute inset-0 h-full w-full" />
       {/* Familia destino: se funde con el scroll (visible por defecto). */}
       <div data-shift-to className="absolute inset-0">
         <ModularScene palette={to} animate={false} className="h-full w-full" />

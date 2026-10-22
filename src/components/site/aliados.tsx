@@ -15,8 +15,8 @@ export function Aliados() {
         </h2>
         <p className="mt-6 max-w-2xl text-base text-muted-foreground md:text-lg">
           Los productos de Points of Interactions nacen de esa idea: la interacción y el
-          relacionamiento primero; la metodología, después. Dos líneas de trabajo — Inglés e
-          Interacciones.
+          relacionamiento primero; la metodología, después. Dos líneas de trabajo — Interacciones e
+          Inglés.
         </p>
         <DualProductAccordion />
       </div>

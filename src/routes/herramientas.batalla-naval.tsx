@@ -23,7 +23,7 @@ function BatallaNavalPage() {
     <SiteLayout>
       <main>
         <PageIntro
-          eyebrow="Herramientas · Juego de taller"
+          eyebrow="Interacciones · Herramienta de taller"
           title="Batalla Naval Ágil"
           lede="40 disparos, US$ 400.000 y cinco barcos escondidos. Cada decisión cuesta; hundir paga."
         />

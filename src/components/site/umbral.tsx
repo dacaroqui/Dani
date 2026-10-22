@@ -35,6 +35,20 @@ export function Umbral() {
             <ul className="mt-6 max-w-xl space-y-5">
               <li>
                 <Link
+                  to="/interacciones"
+                  className="group flex items-start gap-3.5 text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  <span className="mt-1.5 h-2.5 w-2.5 shrink-0 border border-primary" aria-hidden />
+                  <span>
+                    <span className="eyebrow text-primary">Interacciones</span>
+                    <span className="mt-1 block text-base leading-snug">
+                      Cuando la dinámica ya no alcanza.
+                    </span>
+                  </span>
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/ingles"
                   className="group flex items-start gap-3.5 text-muted-foreground transition-colors hover:text-foreground"
                 >
@@ -46,20 +60,6 @@ export function Umbral() {
                     <span className="eyebrow text-teal">English</span>
                     <span className="mt-1 block text-base leading-snug">
                       Cuando el idioma tensó la sala.
-                    </span>
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/interacciones"
-                  className="group flex items-start gap-3.5 text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  <span className="mt-1.5 h-2.5 w-2.5 shrink-0 border border-primary" aria-hidden />
-                  <span>
-                    <span className="eyebrow text-primary">Interacciones</span>
-                    <span className="mt-1 block text-base leading-snug">
-                      Cuando la dinámica ya no alcanza.
                     </span>
                   </span>
                 </Link>
