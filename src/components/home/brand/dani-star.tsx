@@ -56,18 +56,26 @@ function StarGrain({ id }: { id: string }) {
   );
 }
 
+/** Silueta de apoyo detrás de las mitades: misma geometría, un poco mayor. */
+const STAR_BASE_SCALE = 1.24;
+
 /**
  * Las dos mitades como paths independientes (bbox ajustada → transform-origin
  * correcto). Pensado para animar: GSAP puede desplazar/rotar cada mitad.
+ * `baseFill` pinta una silueta rellena (sin trazo) detrás, para que el
+ * símbolo no se pierda sobre círculos, columnas o el mapa del hero.
  */
 export function DaniStarHalves({
   gradId,
   solidFill = "#60568B",
   withGrain = true,
+  baseFill,
 }: {
   gradId: string;
   solidFill?: string;
   withGrain?: boolean;
+  /** Relleno de la silueta de apoyo. Si se omite, no se pinta. */
+  baseFill?: string;
 }) {
   const grainId = `${gradId}-grain`;
   const clipId = `${gradId}-clip`;
@@ -75,6 +83,11 @@ export function DaniStarHalves({
     <>
       <StarSplitClips id={clipId} />
       {withGrain ? <StarGrain id={grainId} /> : null}
+      {baseFill ? (
+        <g data-star-base transform={`scale(${STAR_BASE_SCALE})`}>
+          <path d={DANI_STAR_D} fill={baseFill} />
+        </g>
+      ) : null}
       <path
         d={DANI_STAR_D}
         fill={solidFill}

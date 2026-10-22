@@ -127,6 +127,7 @@ export function ShiftBand({
         });
         gsap.set(q("[data-half-solid]"), { x: -34 });
         gsap.set(q("[data-half-grad]"), { x: 34 });
+        gsap.set(q("[data-star-base]"), { opacity: 0 });
 
         // Las mitades se juntan mientras el color cruza a verde.
         tl.to(
@@ -134,6 +135,7 @@ export function ShiftBand({
           { x: 0, duration: 0.3, ease: "power1.inOut" },
           0.25,
         );
+        tl.to(q("[data-star-base]"), { opacity: 1, duration: 0.18 }, 0.38);
         tl.to(
           q("[data-actor]"),
           { rotation: 10, scale: 1, duration: 0.3, ease: "power1.inOut" },
@@ -165,7 +167,7 @@ export function ShiftBand({
 
       {actor !== "none" ? (
         <div data-actor className="absolute top-1/2 left-1/2 aspect-square w-36 opacity-0 md:w-52">
-          <svg viewBox="-60 -60 120 120" className="h-full w-full">
+          <svg viewBox="-60 -60 120 120" className="h-full w-full overflow-visible">
             <GreenGradientDefs id={gradId} />
             {actor === "ball-star" ? (
               <path
@@ -176,7 +178,7 @@ export function ShiftBand({
               />
             ) : null}
             <g data-actor-halves={actor === "ball-star" ? "" : undefined}>
-              <DaniStarHalves gradId={gradId} withGrain={false} />
+              <DaniStarHalves gradId={gradId} withGrain={false} baseFill="#FFFFFF" />
             </g>
           </svg>
         </div>
