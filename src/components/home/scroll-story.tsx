@@ -7,7 +7,6 @@ import {
   DaniStarHalves,
   GreenGradientDefs as StarGradientDefs,
 } from "@/components/home/brand/dani-star";
-import { StarCampo } from "@/components/home/brand/star-campo";
 
 /**
  * Coreografía del hero sobre la composición modular aprobada. Una sola
@@ -24,7 +23,7 @@ import { StarCampo } from "@/components/home/brand/star-campo";
  * 2. El semicírculo responde cambiando de orientación.
  * 3. La bola se deforma a semicírculo que le hace frente (momento
  *    aprobado: intacto); las mitades de la estrella se juntan sobre el
- *    mapa sí/no (diagonal de la estrella): el símbolo del cambio.
+ *    fondo liso: el símbolo del cambio.
  * 4. Todo sube y cede: la estrella se parte como se juntó, las columnas
  *    suben escalonadas y se llevan la cápsula, el semicírculo y la bola.
  * 5. El bloque violeta sube desde abajo y engancha con Sin Pelos.
@@ -83,8 +82,6 @@ export function ScrollStory() {
       gsap.set(q("[data-star-solid]"), { x: () => starSplit(), rotation: 12, opacity: 0 });
       gsap.set(q("[data-star-grad]"), { x: () => -starSplit(), rotation: -12, opacity: 0 });
       gsap.set(q("[data-star-base]"), { opacity: 0 });
-      // El mapa de módulos que le limpia el fondo espera con ella.
-      gsap.set(q("[data-star-back]"), { scale: 0.72, opacity: 0 });
 
       // Intro: las columnas suben escalonadas, los círculos entran, el
       // titular y la frase.
@@ -130,13 +127,6 @@ export function ScrollStory() {
       // 3. La bola se deforma a semicírculo que le hace frente — y ahí
       // aparece la estrella: sus mitades se juntan como marca del cambio.
       tl.to(morph, { t: 1, duration: 0.8, onUpdate: applyMorph }, 1.6);
-      // La estrella es protagonista: el mapa de módulos llega justo
-      // antes que las mitades y la aísla de columnas, círculos y cápsula.
-      tl.to(
-        q("[data-star-back]"),
-        { scale: 1, opacity: 1, duration: 0.4, ease: "power2.out" },
-        1.62,
-      );
       tl.to(
         q("[data-star-solid], [data-star-grad]"),
         { x: 0, rotation: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
@@ -148,7 +138,6 @@ export function ScrollStory() {
       // suben escalonadas (su movimiento de siempre) y se llevan la
       // cápsula, el semicírculo y la bola. El titular cede.
       tl.to(q("[data-headline]"), { yPercent: -24, opacity: 0, duration: 0.7 }, 2.5);
-      tl.to(q("[data-star-back]"), { opacity: 0, scale: 0.9, duration: 0.4 }, 2.5);
       tl.to(q("[data-star-base]"), { opacity: 0, duration: 0.4 }, 2.5);
       tl.to(q("[data-star-solid]"), { x: () => starSplit(), opacity: 0, duration: 0.5 }, 2.5);
       tl.to(q("[data-star-grad]"), { x: () => -starSplit(), opacity: 0, duration: 0.5 }, 2.55);
@@ -220,23 +209,13 @@ export function ScrollStory() {
             className="surface-green absolute inset-y-0 left-[85%] w-[15%] md:left-[84%] md:w-[16%]"
           />
 
-          {/* Estrella-brújula sobre el mapa de criterio. Las columnas y
-              la bola→semicírculo no se tocan: el mapa cubre el fondo
-              detrás de la estrella. */}
-          <div className="pointer-events-none absolute top-[10%] left-[50%] z-20 w-[86vw] max-w-[22rem] -translate-x-1/2 md:top-[6%] md:left-[36%] md:w-[min(46vw,38rem)] md:max-w-none">
-            <div className="relative aspect-[16/9] w-full">
-              <div data-star-back aria-hidden className="absolute inset-0 overflow-hidden">
-                <StarCampo className="h-full w-full" />
-              </div>
-              <svg
-                viewBox="-62 -62 124 124"
-                className="absolute top-1/2 left-1/2 h-[55%] w-[55%] -translate-x-1/2 -translate-y-1/2 overflow-visible"
-                aria-hidden
-              >
-                <StarGradientDefs id={starId} />
-                <DaniStarHalves gradId={starId} solidFill="#F2F2F2" baseFill="#FFFFFF" />
-              </svg>
-            </div>
+          {/* Estrella partida con silueta blanca, sobre el fondo liso.
+              En móvil va mayor y sobre las columnas, para que contraste. */}
+          <div className="pointer-events-none absolute top-[13%] left-[56%] z-20 w-[26vw] md:top-[8%] md:left-[36%] md:w-[9vw] md:max-w-[120px]">
+            <svg viewBox="-50 -50 100 100" className="h-full w-full overflow-visible" aria-hidden>
+              <StarGradientDefs id={starId} />
+              <DaniStarHalves gradId={starId} solidFill="#F2F2F2" baseFill="#FFFFFF" />
+            </svg>
           </div>
 
           {/* La bola: entra, se acerca y se deforma a semicírculo frente al
