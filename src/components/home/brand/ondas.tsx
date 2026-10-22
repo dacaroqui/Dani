@@ -208,54 +208,28 @@ export function OndasPanel({
 }
 
 /**
- * Bloque de teselas-tarjeta para las tarjetas de producto de la línea de
- * inglés: las tarjetas SON la teselación — teselas en S entrelazadas borde
- * con borde en los cuatro colores, degradado + grano (lo aporta el
- * contenedor). Las filas van sin desplazamiento entre sí para que cada
- * celda de texto coincida con su tesela. `preserveAspectRatio="none"`
- * estira la geometría sin desalinear tesela y celda.
+ * Tesela S individual: fondo de una tarjeta de la línea de inglés. La
+ * tarjeta la recorta con `overflow-hidden`; en hover la tesela se desplaza
+ * (como las filas de la banda) y el degradado se intensifica con una capa
+ * de tinta. `preserveAspectRatio="none"` estira la geometría a la celda.
  */
-export function OndaCardBlock({
-  cols,
-  rows,
+export function OndaCardTile({
+  family,
   className,
 }: {
-  cols: number;
-  rows: number;
+  family: FamilyName;
   className?: string | undefined;
 }) {
   const idPrefix = useId().replace(/[:]/g, "");
-  const w = cols * CARD_TW;
-  const h = rows * CARD_TH;
-  const filas = useMemo(
-    () =>
-      Array.from({ length: rows }, (_, j) => ({
-        j,
-        y: j * CARD_TH,
-        tiles: Array.from({ length: cols }, (_, i) => ({
-          x: i * CARD_TW,
-          family: ONDA_PALETTE[(j * cols + i) % 4] as FamilyName,
-        })),
-      })),
-    [cols, rows],
-  );
   return (
     <svg
-      viewBox={`0 0 ${w} ${h}`}
+      viewBox={`0 0 ${CARD_TW} ${CARD_TH}`}
       preserveAspectRatio="none"
       className={cn("block", className)}
       aria-hidden
     >
       <FamilyGradientDefs idPrefix={idPrefix} />
-      {filas.map((fila) =>
-        fila.tiles.map((t) => (
-          <path
-            key={`${fila.j}-${t.x}`}
-            d={ondaCardTilePath(t.x, fila.y)}
-            fill={familyFill(idPrefix, t.family, true)}
-          />
-        )),
-      )}
+      <path d={ondaCardTilePath(0, 0)} fill={familyFill(idPrefix, family, true)} />
     </svg>
   );
 }

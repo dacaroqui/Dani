@@ -1,18 +1,27 @@
 import { Link } from "@tanstack/react-router";
 import type { Camino as CaminoData } from "@/content";
-import { OndasPanel, OndaCardBlock } from "@/components/home/brand/ondas";
-import { ModularCardBlock } from "@/components/home/brand/modular";
+import { ONDA_PALETTE, OndaCardTile, OndasPanel } from "@/components/home/brand/ondas";
+import {
+  ModularCardTile,
+  modularCardCrest,
+  modularCardFamily,
+} from "@/components/home/brand/modular";
 import { ShiftBand } from "@/components/home/brand/shift-band";
 import { cn } from "@/lib/utils";
 
 /**
  * Cada línea queda enmarcada por su pieza de marca: Interactions in
- * English abre con la teselación de ondas (filas que se desplazan) y sus
- * tarjetas SON teselas en S entrelazadas; Interacciones de Máximo Valor
- * abre con la banda de transición — la composición modular cruza de la
- * familia verde a la violeta y la bola persistente se pliega en poliedro
- * antes de desplegarse en la banda — y sus tarjetas son columnas
- * modulares. Tipografía limpia sobre la tinta de cada tesela, sin iconos.
+ * English abre con la teselación de ondas (tres filas que se desplazan) y
+ * sus tarjetas son teselas en S; Interacciones de Máximo Valor abre con la
+ * banda de transición — la composición modular cruza de la familia verde a
+ * la violeta y la bola persistente se transforma en la estrella Dani — y
+ * sus tarjetas son columnas modulares coronadas por el semicírculo del
+ * color vecino.
+ *
+ * Hover: en inglés la tesela se desplaza (como las filas de la banda) y la
+ * tarjeta se expande sutil; en IMV la cresta cae dentro de la tarjeta. En
+ * ambas el degradado se intensifica y aparece el cue "Ver más". En táctil
+ * el cue queda visible (media hover:none).
  */
 
 // Tinta legible por tesela (AA): papel sobre los tonos profundos de
@@ -30,11 +39,11 @@ export function Camino({ camino }: { camino: CaminoData }) {
       className={en ? "surface-mint text-brand-ink" : "surface-violet text-brand-paper"}
     >
       {en ? (
-        <div className="grain relative h-[240px] overflow-hidden md:h-[360px]">
-          <OndasPanel rows={8} className="absolute inset-0 h-full w-full" />
+        <div className="grain relative h-[108px] overflow-hidden md:h-[192px]">
+          <OndasPanel rows={3} className="absolute inset-0 h-full w-full" />
         </div>
       ) : (
-        <ShiftBand to="violets" polyhedron className="h-[300px] md:h-[420px]" />
+        <ShiftBand to="violets" actor="ball-star" className="h-[300px] md:h-[420px]" />
       )}
 
       <div className="grain relative">
@@ -84,62 +93,49 @@ export function Camino({ camino }: { camino: CaminoData }) {
             </div>
           </div>
 
-          {/* Las tarjetas son la pieza: teselas en S entrelazadas (inglés)
-              o columnas modulares (IMV), borde con borde, con degradado y
-              grano. Texto anclado abajo, sobre la zona profunda (AA). */}
-          <div className="relative mt-16 overflow-hidden rounded-2xl">
-            {en ? (
-              <>
-                <OndaCardBlock
-                  cols={1}
-                  rows={4}
-                  className="absolute inset-0 h-full w-full sm:hidden"
-                />
-                <OndaCardBlock
-                  cols={2}
-                  rows={2}
-                  className="absolute inset-0 hidden h-full w-full sm:block xl:hidden"
-                />
-                <OndaCardBlock
-                  cols={4}
-                  rows={1}
-                  className="absolute inset-0 hidden h-full w-full xl:block"
-                />
-              </>
-            ) : (
-              <>
-                <ModularCardBlock
-                  cols={1}
-                  rows={4}
-                  className="absolute inset-0 h-full w-full sm:hidden"
-                />
-                <ModularCardBlock
-                  cols={2}
-                  rows={2}
-                  className="absolute inset-0 hidden h-full w-full sm:block xl:hidden"
-                />
-                <ModularCardBlock
-                  cols={4}
-                  rows={1}
-                  className="absolute inset-0 hidden h-full w-full xl:block"
-                />
-              </>
-            )}
-            <ul className="grain relative grid sm:grid-cols-2 xl:grid-cols-4">
-              {camino.productos.map((p, i) => (
-                <li
-                  key={p.nombre}
+          {/* Las tarjetas son la pieza: tesela en S (inglés) o columna
+              modular coronada (IMV), con degradado + grano. Texto anclado
+              abajo, sobre la zona profunda (AA). */}
+          <ul className="relative mt-16 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {camino.productos.map((p, i) => (
+              <li key={p.nombre}>
+                <Link
+                  to={camino.lineTo}
                   className={cn(
-                    "flex h-44 flex-col justify-end p-6 sm:h-60 md:p-7 xl:h-72",
+                    "grain group relative flex h-44 flex-col justify-end overflow-hidden rounded-2xl p-6 transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] sm:h-60 md:p-7 xl:h-72",
                     (en ? TEXT_EN : TEXT_IX)[i % 4],
                   )}
                 >
-                  <h3 className="font-titulo text-xl leading-snug">{p.nombre}</h3>
-                  <p className="mt-2 text-sm leading-relaxed opacity-90">{p.lede}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
+                  {en ? (
+                    <OndaCardTile
+                      family={ONDA_PALETTE[i % 4] ?? "mint"}
+                      className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:translate-x-[7%]"
+                    />
+                  ) : (
+                    <ModularCardTile
+                      family={modularCardFamily(i)}
+                      crest={modularCardCrest(i)}
+                      className="absolute inset-0 h-full w-full"
+                      crestClassName="transition-transform duration-500 ease-out group-hover:translate-y-[42%]"
+                    />
+                  )}
+                  {/* El degradado se intensifica en hover. */}
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 bg-brand-ink/0 transition-colors duration-500 group-hover:bg-brand-ink/15"
+                  />
+                  <span
+                    aria-hidden
+                    className="absolute top-5 right-5 translate-y-1 rounded-full bg-brand-paper/90 px-3 py-1.5 text-[11px] font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
+                  >
+                    Ver más →
+                  </span>
+                  <h3 className="font-titulo relative text-xl leading-snug">{p.nombre}</h3>
+                  <p className="relative mt-2 text-sm leading-relaxed opacity-90">{p.lede}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

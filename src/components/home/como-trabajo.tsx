@@ -60,7 +60,7 @@ export function ComoTrabajo() {
     >
       {/* Cabecera-divisoria: la composición modular plana, a sangre, con el
           cruce de color violeta → verde. */}
-      <ShiftBand to="greens" className="h-[160px] md:h-[220px]" />
+      <ShiftBand to="greens" actor="join" className="h-[160px] md:h-[220px]" />
 
       <div className="grain relative">
         <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-28 md:px-10 md:py-44">

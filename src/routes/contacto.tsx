@@ -13,9 +13,12 @@ export const Route = createFileRoute("/contacto")({
   component: ContactoPage,
 });
 
+const cardCls =
+  "card-marca grain group rounded-2xl p-8 transition-transform duration-300 hover:-translate-y-1 md:p-12";
+
 function ContactoPage() {
   return (
-    <SiteLayout>
+    <SiteLayout closingBand={false}>
       <main>
         <PageIntro
           eyebrow="Contacto"
@@ -23,19 +26,17 @@ function ContactoPage() {
           lede="Una conversación de 30 minutos, sin guion y sin venta. O un correo."
         />
         <div className="mx-auto grid max-w-[1400px] gap-5 px-5 md:grid-cols-2 md:px-10">
-          <a
-            href="mailto:hola@danijimenez.com"
-            className="rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors hover:border-primary hover:bg-primary/10 md:p-12"
-          >
+          <a href="mailto:hola@danijimenez.com" className={cardCls}>
             <p className="eyebrow">Escribir</p>
-            <p className="mt-4 text-xl">hola@danijimenez.com</p>
+            <p className="mt-4 text-xl transition-colors group-hover:text-brand-violet">
+              hola@danijimenez.com
+            </p>
           </a>
-          <Link
-            to="/test"
-            className="rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors hover:border-primary hover:bg-primary/10 md:p-12"
-          >
+          <Link to="/test" className={cardCls}>
             <p className="eyebrow">Antes, si quieres</p>
-            <p className="mt-4 text-xl">Hacer el test — sin dejar el correo</p>
+            <p className="mt-4 text-xl transition-colors group-hover:text-brand-violet">
+              Hacer el test — sin dejar el correo
+            </p>
           </Link>
         </div>
         <div className="h-24" />

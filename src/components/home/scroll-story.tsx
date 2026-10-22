@@ -1,36 +1,36 @@
 import { useEffect, useId, useMemo, useRef } from "react";
 import { gsapClient } from "@/lib/gsap";
-import { circlePts, morphPts, ondaTilePts, ptsToPath, semiPts, type Pt } from "@/lib/shape-morph";
+import { circlePts, morphPts, ptsToPath, semiPts, type Pt } from "@/lib/shape-morph";
 import { FAMILY } from "@/lib/brand";
 import { GreenGradientDefs } from "@/components/home/brand/modular";
-import { OndasPanel } from "@/components/home/brand/ondas";
+import {
+  DaniStarHalves,
+  GreenGradientDefs as StarGradientDefs,
+} from "@/components/home/brand/dani-star";
 
 /**
  * Coreografía del hero sobre la composición modular aprobada. Una sola
- * línea de tiempo; cada elemento tiene un papel y la bola verde es
- * persistente: nada aparece sin transformarse desde lo anterior.
+ * línea de tiempo; cada elemento tiene un papel: la estrella Dani abre
+ * (sus dos mitades entran de lados opuestos y se juntan, como la bola y
+ * el semicírculo), la bola verde y el semicírculo violeta se buscan, y
+ * las columnas siempre suben — nacen desde abajo al entrar y salen hacia
+ * arriba cediendo al bloque violeta que engancha con Sin Pelos.
  *
- * 0. Intro al cargar (<2s): las columnas bajan escalonadas, la bola verde
- *    y el semicírculo violeta entran por los lados, la cápsula cae sobre
- *    la columna verde y el titular sube línea a línea.
- * 1. La bola se acerca al semicírculo violeta.
+ * 0. Intro (<2s): la estrella se junta, las columnas suben escalonadas
+ *    desde abajo, la bola y el semicírculo entran por los lados, la
+ *    cápsula cae sobre la columna verde y el titular sube línea a línea.
+ * 1. La bola se acerca al semicírculo.
  * 2. El semicírculo responde cambiando de orientación.
- * 3. La bola se deforma a semicírculo que le hace frente (momento que le
- *    gusta al cliente: intacto).
- * 4. Las columnas suben escalonadas y se llevan el semicírculo y la
- *    cápsula; al subir revelan la teselación de ondas a sangre — el
- *    teselado nace de las columnas, no se superpone. La bola-semicírculo
- *    viaja al centro y se deforma otra vez: se convierte en una tesela de
- *    onda y se disuelve en la retícula (pasa a ser un módulo de la banda).
- * 5. La teselación respira: las filas se desplazan.
- * 6. El bloque violeta sube desde abajo y engancha con Sin Pelos.
+ * 3. La bola se deforma a semicírculo que le hace frente (momento
+ *    aprobado: intacto).
+ * 4. Todo sube y cede: la estrella se parte como entra, las columnas
+ *    suben escalonadas y se llevan la cápsula, el semicírculo y la bola.
+ * 5. El bloque violeta sube desde abajo y engancha con Sin Pelos.
  *
  * Sin reduced-motion el marcado por defecto ya es la composición completa.
  */
-
 const N = 72;
 const BIG = { cx: 50, cy: 50, r: 44 };
-const TILE = { w: 76, h: 58, drift: 10, amp: 5 };
 
 /** Semicírculo con el diámetro a la derecha y el arco mirando a la
  * izquierda: la mitad superior de semiPts girada 90° en sentido
@@ -43,15 +43,12 @@ export function ScrollStory() {
   const rootRef = useRef<HTMLElement>(null);
   const circlePathRef = useRef<SVGPathElement>(null);
   const gradId = useId().replace(/[:]/g, "");
+  const starId = useId().replace(/[:]/g, "");
   const violetGradId = useId().replace(/[:]/g, "");
   const capsGradId = useId().replace(/[:]/g, "");
 
   const circle = useMemo(() => circlePts(BIG.cx, BIG.cy, BIG.r, N), []);
   const semiLeft = useMemo(() => semiFacingLeftPts(BIG.cx, BIG.cy, BIG.r, N), []);
-  const tile = useMemo(
-    () => ondaTilePts(BIG.cx, BIG.cy + 4, TILE.w, TILE.h, TILE.drift, TILE.amp, N),
-    [],
-  );
 
   useEffect(() => {
     const root = rootRef.current;
@@ -60,35 +57,43 @@ export function ScrollStory() {
     const mm = gsap.matchMedia(root);
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const q = gsap.utils.selector(root);
-      const morph = { t: 0, tile: 0 };
+      const morph = { t: 0 };
       const applyMorph = () => {
-        const semi = morphPts(circle, semiLeft, morph.t);
-        circlePathRef.current?.setAttribute("d", ptsToPath(morphPts(semi, tile, morph.tile)));
+        circlePathRef.current?.setAttribute("d", ptsToPath(morphPts(circle, semiLeft, morph.t)));
       };
 
       const offLeft = () => -Math.round(window.innerWidth * 0.8);
       const offRight = () => Math.round(window.innerWidth * 0.8);
+      const starSplit = () => Math.round(window.innerWidth * 0.06) + 56;
 
       // Estado previo a la intro: la composición final llega sola en < 2s.
-      gsap.set(q("[data-col]"), { yPercent: -101 });
+      gsap.set(q("[data-col]"), { yPercent: 101 });
       gsap.set(q("[data-circle]"), { x: offLeft, rotation: -40 });
       gsap.set(q("[data-semi]"), { x: offRight, rotation: 28 });
       gsap.set(q("[data-capsule]"), { y: -Math.round(window.innerHeight * 0.5), rotation: 24 });
       gsap.set(q("[data-word]"), { yPercent: 115 });
       gsap.set(q("[data-sub]"), { opacity: 0, y: 24 });
+      gsap.set(q("[data-star-solid]"), { x: () => starSplit(), rotation: 12, opacity: 0 });
+      gsap.set(q("[data-star-grad]"), { x: () => -starSplit(), rotation: -12, opacity: 0 });
 
-      // Intro: columnas, círculos que entran, titular y frase a la vista.
+      // Intro: la estrella se junta primero (es la apertura), luego las
+      // columnas suben, los círculos entran, el titular y la frase.
       const intro = gsap.timeline({ defaults: { ease: "power1.out" } });
-      intro.to(q("[data-col]"), { yPercent: 0, duration: 0.65, stagger: 0.09 }, 0);
-      intro.to(q("[data-circle]"), { x: 0, rotation: 0, duration: 0.7 }, 0.15);
-      intro.to(q("[data-semi]"), { x: 0, rotation: 0, duration: 0.7 }, 0.35);
-      intro.to(q("[data-capsule]"), { y: 0, rotation: -7, duration: 0.6 }, 0.5);
+      intro.to(
+        q("[data-star-solid], [data-star-grad]"),
+        { x: 0, rotation: 0, opacity: 1, duration: 0.65, ease: "power2.out" },
+        0.05,
+      );
+      intro.to(q("[data-col]"), { yPercent: 0, duration: 0.65, stagger: 0.09 }, 0.3);
+      intro.to(q("[data-circle]"), { x: 0, rotation: 0, duration: 0.7 }, 0.45);
+      intro.to(q("[data-semi]"), { x: 0, rotation: 0, duration: 0.7 }, 0.6);
+      intro.to(q("[data-capsule]"), { y: 0, rotation: -7, duration: 0.6 }, 0.75);
       intro.to(
         q("[data-word]"),
         { yPercent: 0, duration: 0.5, stagger: 0.11, ease: "power2.out" },
-        0.35,
+        0.6,
       );
-      intro.to(q("[data-sub]"), { opacity: 1, y: 0, duration: 0.45 }, 0.85);
+      intro.to(q("[data-sub]"), { opacity: 1, y: 0, duration: 0.45 }, 1.05);
 
       // Scrub: el progreso 0 es la composición completa. Fases encadenadas.
       const tl = gsap.timeline({
@@ -96,7 +101,7 @@ export function ScrollStory() {
         scrollTrigger: {
           trigger: root,
           start: "top top",
-          end: () => `+=${Math.round(window.innerHeight * (window.innerWidth < 768 ? 2.9 : 3.7))}`,
+          end: () => `+=${Math.round(window.innerHeight * (window.innerWidth < 768 ? 2.4 : 3))}`,
           scrub: 0.6,
           pin: true,
           anticipatePin: 1,
@@ -120,11 +125,12 @@ export function ScrollStory() {
       // 3. La bola se deforma a semicírculo que le hace frente.
       tl.to(morph, { t: 1, duration: 0.8, onUpdate: applyMorph }, 1.6);
 
-      // 4. Las columnas suben escalonadas (su movimiento de siempre) y al
-      // subir revelan la teselación a sangre que estaba debajo. La bola
-      // viaja al centro y se convierte en tesela: es un módulo más de la
-      // banda. El titular cede.
+      // 4. Todo sube y cede: la estrella se parte como entró, las columnas
+      // suben escalonadas (su movimiento de siempre) y se llevan la
+      // cápsula, el semicírculo y la bola. El titular cede.
       tl.to(q("[data-headline]"), { yPercent: -24, opacity: 0, duration: 0.7 }, 2.5);
+      tl.to(q("[data-star-solid]"), { x: () => starSplit(), opacity: 0, duration: 0.5 }, 2.5);
+      tl.to(q("[data-star-grad]"), { x: () => -starSplit(), opacity: 0, duration: 0.5 }, 2.55);
       tl.fromTo(
         q("[data-col='0']"),
         { yPercent: 0 },
@@ -147,34 +153,11 @@ export function ScrollStory() {
       tl.to(q("[data-semi]"), { y: () => -window.innerHeight * 0.8, duration: 0.9 }, 2.7);
       tl.to(
         q("[data-circle]"),
-        {
-          x: () => window.innerWidth * 0.2,
-          y: () => window.innerHeight * 0.4,
-          duration: 0.8,
-          ease: "power1.inOut",
-        },
-        2.6,
-      );
-      tl.to(morph, { tile: 1, duration: 0.8, onUpdate: applyMorph }, 2.75);
-      // La teselación se revela bajo las columnas que suben (nunca encima).
-      tl.to(q("[data-ondas]"), { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 2.6);
-      // Se disuelve en la retícula: no desaparece, pasa a ser de la banda.
-      tl.to(q("[data-circle]"), { opacity: 0, duration: 0.3 }, 3.55);
-
-      // 5. La teselación respira: las filas se desplazan en alterno.
-      tl.fromTo(
-        q("[data-ondas] [data-onda-idle]"),
-        { x: 0 },
-        {
-          x: (i) => (i % 2 === 0 ? 26 : -26),
-          duration: 0.7,
-          ease: "power1.inOut",
-          immediateRender: false,
-        },
-        3.5,
+        { y: () => -window.innerHeight * 0.8, duration: 0.9, ease: "power1.in" },
+        2.75,
       );
 
-      // 6. El bloque violeta sube desde abajo y lo cubre todo.
+      // 5. El bloque violeta sube desde abajo y lo cubre todo.
       tl.fromTo(
         q("[data-bloque]"),
         { clipPath: "inset(100% 0% 0% 0%)" },
@@ -184,9 +167,9 @@ export function ScrollStory() {
           ease: "power2.inOut",
           immediateRender: false,
         },
-        4.3,
+        3.6,
       );
-      tl.to({}, { duration: 0.25 }, 5.35);
+      tl.to({}, { duration: 0.2 }, 4.5);
 
       return () => {
         intro.kill();
@@ -195,17 +178,11 @@ export function ScrollStory() {
     });
 
     return () => mm.revert();
-  }, [circle, semiLeft, tile]);
+  }, [circle, semiLeft]);
 
   return (
     <section ref={rootRef} aria-label="Moldear Interacciones Conscientes">
       <div className="grain relative h-svh overflow-hidden bg-brand-paper">
-        {/* Teselación de ondas a sangre: nace revelada cuando las columnas
-            suben; nunca se superpone a ellas. Oculta hasta la fase 4. */}
-        <div data-ondas aria-hidden className="absolute inset-0 opacity-0">
-          <OndasPanel rows={16} animate={false} className="h-full w-full" />
-        </div>
-
         {/* Retícula modular: tres columnas verticales de color, con su
             degradado suave y el grano del sistema. */}
         <div aria-hidden className="absolute inset-0 z-10">
@@ -222,8 +199,18 @@ export function ScrollStory() {
             className="surface-green absolute inset-y-0 left-[85%] w-[15%] md:left-[84%] md:w-[16%]"
           />
 
-          {/* La bola: entra, se acerca, se deforma a semicírculo y luego a
-              tesela de la banda. Un solo elemento persistente. */}
+          {/* La estrella Dani: abre la composición. Sus mitades entran de
+              lados opuestos y se juntan; la mitad en degradado lleva el
+              verde de la bola. */}
+          <div className="absolute top-[26%] left-[6%] w-[20vw] max-w-[110px] md:top-[9%] md:left-[27%] md:w-[9vw] md:max-w-[140px]">
+            <svg viewBox="-50 -50 100 100" className="h-full w-full" aria-hidden>
+              <StarGradientDefs id={starId} />
+              <DaniStarHalves gradId={starId} />
+            </svg>
+          </div>
+
+          {/* La bola: entra, se acerca y se deforma a semicírculo frente al
+              violeta (momento aprobado). */}
           <div
             data-circle
             className="absolute top-[6%] left-[-6%] aspect-square w-[40vw] max-w-[220px] md:top-[7%] md:left-[-2%] md:w-[30vw] md:max-w-[400px]"
