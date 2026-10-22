@@ -116,7 +116,6 @@ export function Camino({ camino }: { camino: CaminoData }) {
                       family={modularCardFamily(i)}
                       crest={modularCardCrest(i)}
                       className="absolute inset-0 h-full w-full"
-                      crestClassName="transition-transform duration-500 ease-out group-hover:translate-y-[42%]"
                     />
                   )}
                   {/* El degradado se intensifica en hover. */}

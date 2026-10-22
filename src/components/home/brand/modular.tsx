@@ -227,19 +227,19 @@ export const modularCardCrest = (i: number): FamilyName =>
 
 /**
  * Columna-tarjeta individual: fondo de una tarjeta IMV. Columna plana con
- * su degradado coronada por el semicírculo del color vecino; en hover la
- * cresta cae dentro de la tarjeta (transición CSS sobre transform-box).
+ * su degradado coronada por la cresta del color vecino. En hover la cresta
+ * cae dejando su rastro: el rectángulo del ancho del diámetro crece desde
+ * el borde superior al mismo ritmo que baja el semicírculo — una gota
+ * alargada continua, sin hueco (transición CSS sobre transform-box).
  */
 export function ModularCardTile({
   family,
   crest,
   className,
-  crestClassName,
 }: {
   family: FamilyName;
   crest: FamilyName;
   className?: string | undefined;
-  crestClassName?: string | undefined;
 }) {
   const idPrefix = useId().replace(/[:]/g, "");
   return (
@@ -251,10 +251,21 @@ export function ModularCardTile({
     >
       <FamilyGradientDefs idPrefix={idPrefix} />
       <rect x="0" y="0" width="100" height="120" fill={familyFill(idPrefix, family, true)} />
+      {/* El rastro: 11 unidades = el 42% de caída del semicírculo (26 de
+          alto); solapa una fracción para que la unión nunca se abra. */}
+      <rect
+        x="24"
+        y="0"
+        width="52"
+        height="11"
+        fill={familyFill(idPrefix, crest)}
+        className="origin-top scale-y-0 transition-transform duration-500 ease-out group-hover:scale-y-100"
+        style={{ transformBox: "fill-box" }}
+      />
       <path
         d="M 24 0 A 26 26 0 0 0 76 0 Z"
         fill={familyFill(idPrefix, crest)}
-        className={crestClassName}
+        className="transition-transform duration-500 ease-out group-hover:translate-y-[42%]"
         style={{ transformBox: "fill-box" }}
       />
     </svg>
