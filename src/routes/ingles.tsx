@@ -8,7 +8,10 @@ export const Route = createFileRoute("/ingles")({
   head: () => ({
     meta: [
       { title },
-      { name: "description", content: "Línea en inglés: diagnóstico, entrevistas, coaching y presentaciones." },
+      {
+        name: "description",
+        content: "Línea en inglés: diagnóstico, entrevistas, coaching y presentaciones.",
+      },
     ],
   }),
   component: InglesPage,
@@ -20,7 +23,7 @@ function InglesPage() {
       <main>
         <PageIntro
           eyebrow="English"
-          eyebrowClass="text-teal"
+          eyebrowClass="text-brand-green"
           title="Inglés con criterio, no con recetas."
           lede="Cuatro puertas. La misma pregunta: qué necesita esta conversación, no cuántas palabras te faltan."
         />

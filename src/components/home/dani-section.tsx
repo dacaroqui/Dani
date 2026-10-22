@@ -1,12 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { useReveal } from "@/hooks/use-reveal";
-import { ModularScene } from "@/components/home/brand/modular";
 import dani from "@/assets/dani-retrato.png.asset.json";
 import { assetUrl, onAssetError } from "@/lib/asset";
 
 /**
- * Editorial sobre patrón quieto: la frase de Dani protagonista, el retrato
- * desplazado y un módulo asomando detrás (superposición con regla).
+ * Editorial limpio sobre blanco: la frase de Dani protagonista, el retrato
+ * desplazado y el patrón de círculos apenas insinuado de fondo.
  */
 export function DaniSection() {
   const { ref, visible } = useReveal<HTMLElement>(0.2);
@@ -14,6 +13,7 @@ export function DaniSection() {
   return (
     <section
       ref={ref}
+      id="dani"
       aria-label="Sobre Dani"
       className="pattern-quiet relative overflow-hidden bg-brand-paper text-brand-ink"
     >
@@ -22,11 +22,6 @@ export function DaniSection() {
         data-visible={visible}
       >
         <div className="relative">
-          <ModularScene
-            variant="square"
-            animate={false}
-            className="absolute -top-16 -left-10 h-28 w-28 rotate-12 md:h-36 md:w-36"
-          />
           <p className="text-xs font-bold tracking-[0.3em] text-brand-green uppercase">
             Dani Jiménez
           </p>

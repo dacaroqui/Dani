@@ -8,7 +8,10 @@ export const Route = createFileRoute("/interacciones")({
   head: () => ({
     meta: [
       { title },
-      { name: "description", content: "Línea de interacciones: test, libro, maletín, Flow Learning y programa líderes." },
+      {
+        name: "description",
+        content: "Línea de interacciones: test, libro, maletín, Flow Learning y programa líderes.",
+      },
     ],
   }),
   component: InteraccionesPage,

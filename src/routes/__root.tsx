@@ -79,10 +79,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Dani Jiménez" },
-      { name: "description", content: "De la dinámica que no funciona al criterio que sí interviene." },
+      {
+        name: "description",
+        content: "De la dinámica que no funciona al criterio que sí interviene.",
+      },
       { name: "author", content: "Dani Jiménez" },
       { property: "og:title", content: "Dani Jiménez" },
-      { property: "og:description", content: "De la dinámica que no funciona al criterio que sí interviene." },
+      {
+        property: "og:description",
+        content: "De la dinámica que no funciona al criterio que sí interviene.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },

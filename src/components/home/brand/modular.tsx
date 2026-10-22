@@ -1,19 +1,23 @@
 import { useEffect, useId, useRef } from "react";
 import { gsapClient } from "@/lib/gsap";
-import { BRAND, GREEN_GRADIENT } from "@/lib/brand";
+import { GREEN_GRADIENT, type FamilyName } from "@/lib/brand";
+import { FamilyGradientDefs, familyFill } from "@/components/home/brand/ondas";
 import { cn } from "@/lib/utils";
 
 /**
  * Composición modular: pieza de marca aprobada. Retícula de dos o tres
- * columnas verticales de color (lavanda, verde claro, verde oscuro) y sobre
- * ella grandes semicírculos, círculos y cápsulas en degradado de verde,
- * junto a un círculo blanco roto. Plana, con el grano de impresión del
- * sistema (lo aporta `.grain` en el contenedor).
+ * columnas verticales de color y sobre ella grandes semicírculos, círculos
+ * y cápsulas en degradado de verde, junto a un círculo blanco roto. Plana,
+ * a sangre, alineada a la rejilla, con el grano de impresión del sistema
+ * (lo aporta `.grain` en el contenedor) y degradado suave en cada color.
  *
- * Las formas llevan data-atributos para que las coreografías (hero,
- * secciones) las animen: círculos que entran, formas que morfan, columnas
- * que se desplazan. Con `animate` la escena se anima sola al entrar en
- * viewport; sin movimiento el marcado ya es la pieza completa.
+ * `palette` marca de qué familia parte la composición — "full" es la pieza
+ * aprobada; "greens" y "violets" alimentan las transiciones de color
+ * verde↔violeta entre líneas. Los círculos siempre llevan el degradado de
+ * verde: es el estilo único de círculo del sistema.
+ *
+ * Las formas llevan data-atributos para que las coreografías las animen.
+ * Sin movimiento el marcado ya es la pieza completa.
  */
 
 export function GreenGradientDefs({ id }: { id: string }) {
@@ -30,18 +34,34 @@ export function GreenGradientDefs({ id }: { id: string }) {
 
 const SHAPE_STYLE = { transformBox: "fill-box", transformOrigin: "center" } as const;
 
+export type ModularPalette = "full" | "greens" | "violets";
+
+const COLUMN_FAMILIES: Record<ModularPalette, [FamilyName, FamilyName, FamilyName]> = {
+  full: ["lavender", "mint", "green"],
+  greens: ["mint", "green", "mint"],
+  violets: ["lavender", "violet", "lavender"],
+};
+
+const SEMI_FAMILY: Record<ModularPalette, FamilyName> = {
+  full: "violet",
+  greens: "green",
+  violets: "violet",
+};
+
 export function ModularScene({
   className,
   animate = true,
-  variant = "wide",
+  palette = "full",
 }: {
   className?: string | undefined;
   animate?: boolean;
-  /** wide: banda panorámica 2:1 (paneles de sección). square: cuadrada. */
-  variant?: "wide" | "square";
+  palette?: ModularPalette;
 }) {
   const gradId = useId().replace(/[:]/g, "");
+  const famId = useId().replace(/[:]/g, "");
   const ref = useRef<SVGSVGElement>(null);
+  const cols = COLUMN_FAMILIES[palette];
+  const semi = SEMI_FAMILY[palette];
 
   useEffect(() => {
     const el = ref.current;
@@ -123,128 +143,124 @@ export function ModularScene({
   return (
     <svg
       ref={ref}
-      viewBox={variant === "wide" ? "0 0 120 60" : "0 0 60 60"}
+      viewBox="0 0 120 60"
       preserveAspectRatio="xMidYMid slice"
       className={cn("block", className)}
       aria-hidden
     >
       <GreenGradientDefs id={gradId} />
-      {variant === "wide" ? (
-        <>
-          {/* Retícula de tres columnas. */}
-          <rect data-mod-col x="0" y="0" width="55" height="60" fill={BRAND.lavender} />
-          <rect data-mod-col x="55" y="0" width="21" height="60" fill={BRAND.mint} />
-          <rect data-mod-col x="76" y="0" width="44" height="60" fill={BRAND.green} />
-          {/* Gran semicírculo violeta que sube desde el borde inferior. */}
-          <path
-            data-mod-shape
-            data-mod-breathe
-            d="M 4 60 A 30 30 0 0 1 64 60 Z"
-            fill={BRAND.violet}
-            style={SHAPE_STYLE}
-          />
-          {/* Círculo grande en degradado entrando por la izquierda. */}
-          <circle
-            data-mod-shape
-            data-mod-breathe
-            cx="-4"
-            cy="15"
-            r="24"
-            fill={`url(#${gradId})`}
-            style={SHAPE_STYLE}
-          />
-          {/* Círculo medio en degradado. */}
-          <circle
-            data-mod-shape
-            data-mod-breathe
-            cx="63"
-            cy="22"
-            r="11"
-            fill={`url(#${gradId})`}
-            style={SHAPE_STYLE}
-          />
-          {/* Cápsula en degradado sobre la columna verde. */}
-          <rect
-            data-mod-shape
-            data-mod-capsule
-            x="86"
-            y="6"
-            width="11"
-            height="24"
-            rx="5.5"
-            fill={`url(#${gradId})`}
-            style={{ ...SHAPE_STYLE, transform: "rotate(-7deg)" }}
-          />
-          {/* Círculo blanco roto, abajo a la derecha. */}
-          <circle data-mod-shape cx="102" cy="54" r="15" fill={BRAND.paper} style={SHAPE_STYLE} />
-        </>
-      ) : (
-        <>
-          <rect data-mod-col x="0" y="0" width="28" height="60" fill={BRAND.lavender} />
-          <rect data-mod-col x="28" y="0" width="11" height="60" fill={BRAND.mint} />
-          <rect data-mod-col x="39" y="0" width="21" height="60" fill={BRAND.green} />
-          <path
-            data-mod-shape
-            data-mod-breathe
-            d="M 8 60 A 22 22 0 0 1 52 60 Z"
-            fill={BRAND.violet}
-            style={SHAPE_STYLE}
-          />
-          <circle
-            data-mod-shape
-            data-mod-breathe
-            cx="-2"
-            cy="13"
-            r="17"
-            fill={`url(#${gradId})`}
-            style={SHAPE_STYLE}
-          />
-          <circle
-            data-mod-shape
-            data-mod-breathe
-            cx="33"
-            cy="18"
-            r="8"
-            fill={`url(#${gradId})`}
-            style={SHAPE_STYLE}
-          />
-          <rect
-            data-mod-shape
-            data-mod-capsule
-            x="45"
-            y="4"
-            width="8"
-            height="17"
-            rx="4"
-            fill={`url(#${gradId})`}
-            style={{ ...SHAPE_STYLE, transform: "rotate(-7deg)" }}
-          />
-          <circle data-mod-shape cx="51" cy="52" r="10" fill={BRAND.paper} style={SHAPE_STYLE} />
-        </>
-      )}
+      <FamilyGradientDefs idPrefix={famId} />
+      {/* Retícula de tres columnas. */}
+      <rect data-mod-col x="0" y="0" width="55" height="60" fill={familyFill(famId, cols[0])} />
+      <rect data-mod-col x="55" y="0" width="21" height="60" fill={familyFill(famId, cols[1])} />
+      <rect data-mod-col x="76" y="0" width="44" height="60" fill={familyFill(famId, cols[2])} />
+      {/* Gran semicírculo que sube desde el borde inferior. */}
+      <path
+        data-mod-shape
+        data-mod-breathe
+        d="M 4 60 A 30 30 0 0 1 64 60 Z"
+        fill={familyFill(famId, semi)}
+        style={SHAPE_STYLE}
+      />
+      {/* Círculo grande en degradado de verde entrando por la izquierda:
+          el estilo único de círculo del sistema. */}
+      <circle
+        data-mod-shape
+        data-mod-breathe
+        cx="-4"
+        cy="15"
+        r="24"
+        fill={`url(#${gradId})`}
+        style={SHAPE_STYLE}
+      />
+      {/* Círculo medio en degradado de verde. */}
+      <circle
+        data-mod-shape
+        data-mod-breathe
+        cx="63"
+        cy="22"
+        r="11"
+        fill={`url(#${gradId})`}
+        style={SHAPE_STYLE}
+      />
+      {/* Cápsula en degradado sobre la columna derecha. */}
+      <rect
+        data-mod-shape
+        data-mod-capsule
+        x="86"
+        y="6"
+        width="11"
+        height="24"
+        rx="5.5"
+        fill={`url(#${gradId})`}
+        style={{ ...SHAPE_STYLE, transform: "rotate(-7deg)" }}
+      />
+      {/* Círculo blanco roto, abajo a la derecha. */}
+      <circle
+        data-mod-shape
+        cx="102"
+        cy="54"
+        r="15"
+        fill={familyFill(famId, "paper")}
+        style={SHAPE_STYLE}
+      />
     </svg>
   );
 }
 
 /**
- * Marca pequeña de la composición modular (iconos de tarjeta y acentos
- * institucionales): círculo en degradado, semicírculo violeta y punto
- * blanco roto. La animación de hover la da el contenedor.
+ * Bloque de columnas-tarjeta para las tarjetas de producto de la línea de
+ * Interacciones de Máximo Valor: las tarjetas SON módulos — columnas
+ * planas en los cuatro colores con su degradado, cada una coronada por el
+ * semicírculo plano del color de su vecina (la teselación modular). El
+ * grano lo aporta el contenedor; las celdas de texto coinciden con sus
+ * columnas (preserveAspectRatio="none").
  */
-export function ModularGlyph({
+const CARD_FAMILIES: readonly FamilyName[] = ["lavender", "mint", "green", "violet"];
+
+export function ModularCardBlock({
+  cols,
+  rows,
   className,
-  onDark = false,
 }: {
+  cols: number;
+  rows: number;
   className?: string | undefined;
-  onDark?: boolean;
 }) {
-  const gradId = useId().replace(/[:]/g, "");
+  const idPrefix = useId().replace(/[:]/g, "");
+  const w = 100;
+  const h = 120;
+  const tiles: { x: number; y: number; family: FamilyName; crest: FamilyName }[] = [];
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < cols; i++) {
+      const idx = (i + j * cols) % 4;
+      tiles.push({
+        x: i * w,
+        y: j * h,
+        family: CARD_FAMILIES[idx] as FamilyName,
+        crest: CARD_FAMILIES[(idx + 1) % 4] as FamilyName,
+      });
+    }
+  }
   return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden>
-      <GreenGradientDefs id={gradId} />
-      <circle cx="20" cy="19" r="15" fill={`url(#${gradId})`} />
-      <path d="M 14 48 A 14 14 0 0 1 42 48 Z" fill={BRAND.violet} />
-      <circle cx="39" cy="13" r="6.5" fill={onDark ? BRAND.mint : BRAND.paper} />
+    <svg
+      viewBox={`0 0 ${cols * w} ${rows * h}`}
+      preserveAspectRatio="none"
+      className={cn("block", className)}
+      aria-hidden
+    >
+      <FamilyGradientDefs idPrefix={idPrefix} />
+      {tiles.map((t) => (
+        <g key={`${t.x}-${t.y}`}>
+          <rect x={t.x} y={t.y} width={w} height={h} fill={familyFill(idPrefix, t.family, true)} />
+          {/* Semicírculo plano que corona la columna: el color de la vecina,
+              como en la pieza aprobada. */}
+          <path
+            d={`M ${t.x + w * 0.24} ${t.y} A ${w * 0.26} ${w * 0.26} 0 0 0 ${t.x + w * 0.76} ${t.y} Z`}
+            fill={familyFill(idPrefix, t.crest)}
+          />
+        </g>
+      ))}
     </svg>
   );
 }

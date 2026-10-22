@@ -10,7 +10,10 @@ export const Route = createFileRoute("/sobre-dani")({
   head: () => ({
     meta: [
       { title },
-      { name: "description", content: "Dani Jiménez: facilitación con criterio. 26 años, 6 países." },
+      {
+        name: "description",
+        content: "Dani Jiménez: facilitación con criterio. 26 años, 6 países.",
+      },
     ],
   }),
   component: SobreDaniPage,
@@ -38,7 +41,9 @@ function SobreDaniPage() {
               {figures.map((f) => (
                 <div key={f.l}>
                   <p className="font-display text-4xl">{f.n}</p>
-                  <p className="mt-2 text-[11px] tracking-[0.16em] text-muted-foreground uppercase">{f.l}</p>
+                  <p className="mt-2 text-[11px] tracking-[0.16em] text-muted-foreground uppercase">
+                    {f.l}
+                  </p>
                 </div>
               ))}
             </div>
@@ -47,7 +52,10 @@ function SobreDaniPage() {
               persona la capacidad de decidir con criterio propio cuando la interacción se sale del
               plan: interacción → criterio → intervenir.
             </p>
-            <Link to="/contacto" className="mt-8 inline-flex text-sm tracking-[0.16em] uppercase hover:text-primary">
+            <Link
+              to="/contacto"
+              className="mt-8 inline-flex text-sm tracking-[0.16em] uppercase hover:text-primary"
+            >
               Conversar →
             </Link>
           </div>

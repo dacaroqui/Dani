@@ -1,8 +1,12 @@
 import { useEffect, useRef } from "react";
 import { gsapClient } from "@/lib/gsap";
-import { ModularScene } from "@/components/home/brand/modular";
+import { ShiftBand } from "@/components/home/brand/shift-band";
 
-/** La composición modular se pliega porque el scroll lo empuja; la frase manda. */
+/**
+ * La banda modular abre la sección y trae el color de vuelta: cruza de la
+ * familia violeta (IMV) a la verde (Cómo Trabajo) porque el usuario baja.
+ * Debajo, la frase manda; el texto se desplaza lateralmente con el scroll.
+ */
 export function ComoTrabajo() {
   const ref = useRef<HTMLElement>(null);
 
@@ -15,16 +19,6 @@ export function ComoTrabajo() {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const q = gsap.utils.selector(el);
       const tweens = [
-        gsap.fromTo(
-          q("[data-pliegue]"),
-          { rotationY: 0, rotation: -6 },
-          {
-            rotationY: 52,
-            rotation: 5,
-            ease: "none",
-            scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 20%", scrub: 0.5 },
-          },
-        ),
         gsap.fromTo(
           q("[data-frase='2']"),
           { x: "-5vw" },
@@ -60,11 +54,16 @@ export function ComoTrabajo() {
   return (
     <section
       ref={ref}
+      id="como-trabajo"
       aria-label="Cómo trabajo"
-      className="grain relative overflow-hidden bg-brand-green text-brand-paper"
+      className="surface-green relative overflow-hidden text-brand-paper"
     >
-      <div className="relative z-10 mx-auto grid max-w-[1400px] items-center gap-12 px-5 py-28 md:grid-cols-[1fr_auto] md:px-10 md:py-44">
-        <div>
+      {/* Cabecera-divisoria: la composición modular plana, a sangre, con el
+          cruce de color violeta → verde. */}
+      <ShiftBand to="greens" className="h-[160px] md:h-[220px]" />
+
+      <div className="grain relative">
+        <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-28 md:px-10 md:py-44">
           <p className="text-xs font-semibold tracking-[0.3em] text-brand-mint uppercase">
             Cómo trabajo
           </p>
@@ -85,16 +84,6 @@ export function ComoTrabajo() {
           >
             Ninguna semilla da fruto si se salta la raíz.
           </p>
-        </div>
-
-        <div className="mx-auto" style={{ perspective: "800px" }} aria-hidden>
-          <div
-            data-pliegue
-            className="will-change-transform"
-            style={{ transformStyle: "preserve-3d" }}
-          >
-            <ModularScene variant="square" animate={false} className="h-52 w-52 md:h-80 md:w-80" />
-          </div>
         </div>
       </div>
     </section>

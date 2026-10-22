@@ -35,8 +35,9 @@ export function Nav() {
         <div className="hidden items-center gap-9 lg:flex">
           {navLinks.map((l) => (
             <Link
-              key={l.to}
+              key={l.label}
               to={l.to}
+              {...("hash" in l ? { hash: l.hash } : {})}
               activeOptions={{ exact: "exact" in l && l.exact }}
               className="group relative text-xs tracking-[0.18em] uppercase text-muted-foreground transition-colors hover:text-foreground"
               activeProps={{ className: "text-foreground" }}
@@ -64,8 +65,9 @@ export function Nav() {
         >
           {navLinks.map((l) => (
             <Link
-              key={l.to}
+              key={l.label}
               to={l.to}
+              {...("hash" in l ? { hash: l.hash } : {})}
               onClick={() => setOpen(false)}
               className="block border-b border-border py-5 text-2xl"
             >

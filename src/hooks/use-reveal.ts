@@ -37,7 +37,8 @@ export function useScrollProgress<T extends HTMLElement = HTMLDivElement>() {
       frame = 0;
       const rect = el.getBoundingClientRect();
       const total = rect.height - window.innerHeight;
-      const p = total > 0 ? -rect.top / total : 1 - rect.bottom / (window.innerHeight + rect.height);
+      const p =
+        total > 0 ? -rect.top / total : 1 - rect.bottom / (window.innerHeight + rect.height);
       setProgress(Math.min(1, Math.max(0, p)));
     };
     const onScroll = () => {
