@@ -233,7 +233,7 @@ export function MarkSpin({ className = "" }: { className?: string }) {
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const img = new Image();
-    img.src = "/favicon.svg?v=2";
+    img.src = "/favicon.svg?v=3";
     let ready = false;
     let raf = 0;
     let t = 0;

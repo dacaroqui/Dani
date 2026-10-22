@@ -1,23 +1,65 @@
 import type { ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
 import { Nav } from "@/components/site/nav";
 import { Footer } from "@/components/site/footer";
+import { ModularScene } from "@/components/home/brand/modular";
+import { DaniStar } from "@/components/home/brand/dani-star";
 import { cn } from "@/lib/utils";
 
 /**
- * Marco de las páginas internas, en el sistema visual nuevo: tema claro de
- * marca (papel, violeta, verde), la navegación de la home y el footer
- * sobre patrón quieto. Nada de malla oscura: el grano lo pone cada página
- * donde aplica.
+ * Marco de las páginas internas, dentro del sistema visual de la home: la
+ * composición modular abre cada página (sus columnas suben desde abajo,
+ * el gesto aprobado del hero), las tarjetas usan el degradado de marca con
+ * grano, y una banda de cierre con el degradado de transición + grano y la
+ * estrella Dani invita a la conversación. Nada de cajas blancas planas.
  */
-export function SiteLayout({ children }: { children: ReactNode }) {
+export function SiteLayout({
+  children,
+  closingBand = true,
+}: {
+  children: ReactNode;
+  /** La banda de cierre invita a /contacto; se omite en la propia página de contacto. */
+  closingBand?: boolean;
+}) {
   return (
     <div className="brand relative min-h-svh overflow-x-clip bg-brand-paper text-brand-ink">
       <Nav />
       {children}
+      {closingBand ? <ClosingBand /> : null}
       <div className="pattern-quiet border-t border-brand-violet/15 bg-brand-paper">
         <Footer />
       </div>
     </div>
+  );
+}
+
+function ClosingBand() {
+  return (
+    <section
+      aria-label="Hablemos"
+      className="grain gradient-estado relative overflow-hidden text-brand-paper"
+    >
+      <div className="relative z-10 mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-10 px-5 py-16 md:px-10 md:py-24">
+        <div className="flex items-center gap-6 md:gap-8">
+          <DaniStar mono="#F2F2F2" className="h-12 w-auto shrink-0 md:h-16" />
+          <h2 className="font-titulo max-w-[18ch] text-2xl leading-[1.05] text-balance md:text-4xl">
+            Cuéntame qué interacción quieres cambiar.
+          </h2>
+        </div>
+        <Link
+          to="/contacto"
+          className="group inline-flex items-center gap-3 rounded-xl bg-brand-mint px-8 py-4 text-sm font-bold tracking-[0.12em] text-brand-ink uppercase transition-transform duration-200 hover:-translate-y-1 hover:rotate-1"
+        >
+          Hablemos
+          <span
+            aria-hidden
+            className="transition-transform duration-200 group-hover:translate-x-1.5"
+          >
+            →
+          </span>
+        </Link>
+      </div>
+    </section>
   );
 }
 
@@ -33,10 +75,23 @@ export function PageIntro({
   eyebrowClass?: string;
 }) {
   return (
-    <header className="mx-auto max-w-[1400px] px-5 pt-32 pb-12 md:px-10 md:pt-40 md:pb-16">
-      <p className={cn("eyebrow", eyebrowClass)}>{eyebrow}</p>
-      <h1 className="font-titulo mt-6 max-w-[16ch] text-5xl leading-[1.02] md:text-7xl">{title}</h1>
-      {lede ? <p className="mt-6 max-w-xl text-lg text-muted-foreground">{lede}</p> : null}
+    <header className="relative">
+      {/* Cabecera de página: la composición modular a sangre, con la
+          entrada de columnas ascendentes del hero. La nav flota sobre
+          ella hasta hacer scroll. */}
+      <div className="grain relative h-[150px] overflow-hidden md:h-[220px]">
+        <ModularScene palette="full" className="absolute inset-0 h-full w-full" />
+      </div>
+      <div className="mx-auto max-w-[1400px] px-5 pt-12 pb-12 md:px-10 md:pt-16 md:pb-16">
+        <div className="flex items-center gap-4">
+          <DaniStar withGrain={false} className="h-8 w-auto" />
+          <p className={cn("eyebrow", eyebrowClass)}>{eyebrow}</p>
+        </div>
+        <h1 className="font-titulo mt-6 max-w-[16ch] text-5xl leading-[1.02] md:text-7xl">
+          {title}
+        </h1>
+        {lede ? <p className="mt-6 max-w-xl text-lg text-muted-foreground">{lede}</p> : null}
+      </div>
     </header>
   );
 }

@@ -113,6 +113,47 @@ export function ondaTilePts(
   return pts;
 }
 
+/**
+ * Estrella Dani de cuatro puntas cóncavas, muestreada como polígono de n
+ * puntos: empieza en la punta superior y sigue en sentido horario (punta
+ * derecha, inferior, izquierda), con la cintura marcada. Misma lógica de
+ * retícula que los módulos: puntas verticales largas (columnas) y curvas
+ * suaves. `rt` semiancho vertical, `rs` horizontal, `w` cintura.
+ */
+export function starPts(
+  cx: number,
+  cy: number,
+  rt: number,
+  rs: number,
+  w: number,
+  n: number,
+): Pt[] {
+  const top = { x: cx, y: cy - rt };
+  const right = { x: cx + rs, y: cy };
+  const bottom = { x: cx, y: cy + rt };
+  const left = { x: cx - rs, y: cy };
+  const segs: [Pt, Pt, Pt][] = [
+    [top, { x: cx + w, y: cy - w }, right],
+    [right, { x: cx + w, y: cy + w }, bottom],
+    [bottom, { x: cx - w, y: cy + w }, left],
+    [left, { x: cx - w, y: cy - w }, top],
+  ];
+  const per = Math.floor(n / 4);
+  const pts: Pt[] = [];
+  segs.forEach(([p0, c, p1], s) => {
+    const count = s === 3 ? n - 3 * per : per;
+    for (let i = 0; i < count; i++) {
+      const t = i / count;
+      const u = 1 - t;
+      pts.push({
+        x: u * u * p0.x + 2 * u * t * c.x + t * t * p1.x,
+        y: u * u * p0.y + 2 * u * t * c.y + t * t * p1.y,
+      });
+    }
+  });
+  return pts;
+}
+
 export function morphPts(a: Pt[], b: Pt[], t: number): Pt[] {
   const n = Math.min(a.length, b.length);
   const pts: Pt[] = [];

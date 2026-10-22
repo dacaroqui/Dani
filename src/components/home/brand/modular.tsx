@@ -71,11 +71,12 @@ export function ModularScene({
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const q = gsap.utils.selector(el);
       const tweens: gsap.core.Tween[] = [];
-      // Entrada: las columnas bajan escalonadas y las formas entran.
+      // Entrada: las columnas suben escalonadas desde abajo (el gesto de
+      // marca aprobado) y las formas entran.
       tweens.push(
         gsap.fromTo(
           q("[data-mod-col]"),
-          { yPercent: -14, opacity: 0 },
+          { yPercent: 14, opacity: 0 },
           {
             yPercent: 0,
             opacity: 1,
@@ -218,49 +219,44 @@ export function ModularScene({
  */
 const CARD_FAMILIES: readonly FamilyName[] = ["lavender", "mint", "green", "violet"];
 
-export function ModularCardBlock({
-  cols,
-  rows,
+export const modularCardFamily = (i: number): FamilyName =>
+  CARD_FAMILIES[((i % 4) + 4) % 4] as FamilyName;
+
+export const modularCardCrest = (i: number): FamilyName =>
+  CARD_FAMILIES[(((i + 1) % 4) + 4) % 4] as FamilyName;
+
+/**
+ * Columna-tarjeta individual: fondo de una tarjeta IMV. Columna plana con
+ * su degradado coronada por el semicírculo del color vecino; en hover la
+ * cresta cae dentro de la tarjeta (transición CSS sobre transform-box).
+ */
+export function ModularCardTile({
+  family,
+  crest,
   className,
+  crestClassName,
 }: {
-  cols: number;
-  rows: number;
+  family: FamilyName;
+  crest: FamilyName;
   className?: string | undefined;
+  crestClassName?: string | undefined;
 }) {
   const idPrefix = useId().replace(/[:]/g, "");
-  const w = 100;
-  const h = 120;
-  const tiles: { x: number; y: number; family: FamilyName; crest: FamilyName }[] = [];
-  for (let j = 0; j < rows; j++) {
-    for (let i = 0; i < cols; i++) {
-      const idx = (i + j * cols) % 4;
-      tiles.push({
-        x: i * w,
-        y: j * h,
-        family: CARD_FAMILIES[idx] as FamilyName,
-        crest: CARD_FAMILIES[(idx + 1) % 4] as FamilyName,
-      });
-    }
-  }
   return (
     <svg
-      viewBox={`0 0 ${cols * w} ${rows * h}`}
+      viewBox="0 0 100 120"
       preserveAspectRatio="none"
       className={cn("block", className)}
       aria-hidden
     >
       <FamilyGradientDefs idPrefix={idPrefix} />
-      {tiles.map((t) => (
-        <g key={`${t.x}-${t.y}`}>
-          <rect x={t.x} y={t.y} width={w} height={h} fill={familyFill(idPrefix, t.family, true)} />
-          {/* Semicírculo plano que corona la columna: el color de la vecina,
-              como en la pieza aprobada. */}
-          <path
-            d={`M ${t.x + w * 0.24} ${t.y} A ${w * 0.26} ${w * 0.26} 0 0 0 ${t.x + w * 0.76} ${t.y} Z`}
-            fill={familyFill(idPrefix, t.crest)}
-          />
-        </g>
-      ))}
+      <rect x="0" y="0" width="100" height="120" fill={familyFill(idPrefix, family, true)} />
+      <path
+        d="M 24 0 A 26 26 0 0 0 76 0 Z"
+        fill={familyFill(idPrefix, crest)}
+        className={crestClassName}
+        style={{ transformBox: "fill-box" }}
+      />
     </svg>
   );
 }

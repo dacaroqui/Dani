@@ -1,10 +1,12 @@
 import { useReveal } from "@/hooks/use-reveal";
 import { Link } from "@tanstack/react-router";
+import { DaniStar } from "@/components/home/brand/dani-star";
 
 /**
  * Cierre: el degradado de transición entre estados con grano — la
- * referencia maestra de textura y limpieza del sitio. La invitación
- * grande y el botón, nada más: cada elemento comunica.
+ * referencia maestra de textura y limpieza del sitio. La estrella Dani
+ * como acento único (versión blanca sobre el degradado oscuro), la
+ * invitación grande y el botón: cada elemento comunica.
  */
 export function Cta() {
   const { ref, visible } = useReveal<HTMLElement>(0.25);
@@ -18,6 +20,7 @@ export function Cta() {
     >
       <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-28 md:px-10 md:py-44">
         <div className="reveal" data-visible={visible}>
+          <DaniStar mono="#F2F2F2" className="mb-10 h-14 w-auto md:h-20" />
           <h2 className="font-titulo max-w-[16ch] text-[clamp(2.4rem,10.5vw,4.9rem)] leading-[1.02] text-balance">
             Cuéntame qué interacción quieres cambiar.
           </h2>

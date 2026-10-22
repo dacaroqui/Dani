@@ -48,7 +48,7 @@ function TestPage() {
                       setAnswers((prev) => [...prev, o.score]);
                       setStep((s) => s + 1);
                     }}
-                    className="border border-border px-5 py-4 text-left transition-colors hover:border-primary hover:text-primary"
+                    className="card-marca grain rounded-xl px-5 py-4 text-left transition-transform duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-primary"
                   >
                     {o.label}
                   </button>

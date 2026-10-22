@@ -36,7 +36,7 @@ const lineMeta: Record<
 };
 
 const cardShell =
-  "rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors duration-500 md:p-9";
+  "card-marca grain rounded-2xl p-8 transition-transform duration-300 hover:-translate-y-1 md:p-9";
 
 function lineAccent(line: ProductLine) {
   return line === "en" ? "text-brand-green" : "text-primary";
@@ -47,9 +47,7 @@ function lineBorder(line: ProductLine) {
 }
 
 function lineHover(line: ProductLine) {
-  return line === "en"
-    ? "hover:border-brand-green hover:bg-brand-green/10"
-    : "hover:border-primary hover:bg-primary/10";
+  return line === "en" ? "hover:border-brand-green" : "hover:border-primary";
 }
 
 function Card({

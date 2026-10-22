@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { navLinks } from "@/content";
-import { Logo } from "@/components/brand/logo";
+import { DaniStarLockup } from "@/components/home/brand/dani-star";
 
 export function Nav() {
   const [solid, setSolid] = useState(false);
@@ -29,7 +29,10 @@ export function Nav() {
     >
       <nav className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-5 md:h-20 md:px-10">
         <Link to="/" aria-label="Dani Jiménez — inicio">
-          <Logo nameClassName="text-xs tracking-[0.22em] uppercase" />
+          <DaniStarLockup
+            starClassName="h-7 md:h-8"
+            nameClassName="text-xs font-bold tracking-[0.22em] uppercase"
+          />
         </Link>
 
         <div className="hidden items-center gap-9 lg:flex">
