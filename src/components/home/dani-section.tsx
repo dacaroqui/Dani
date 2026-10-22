@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useReveal } from "@/hooks/use-reveal";
-import { Modulo } from "@/components/home/modulo";
-import { tonosVioleta } from "@/components/home/tonos";
+import { ModularScene } from "@/components/home/brand/modular";
 import dani from "@/assets/dani-retrato.png.asset.json";
 import { assetUrl, onAssetError } from "@/lib/asset";
 
@@ -23,9 +22,9 @@ export function DaniSection() {
         data-visible={visible}
       >
         <div className="relative">
-          <Modulo
-            behavior="pliegue"
-            tones={tonosVioleta}
+          <ModularScene
+            variant="square"
+            animate={false}
             className="absolute -top-16 -left-10 h-28 w-28 rotate-12 md:h-36 md:w-36"
           />
           <p className="text-xs font-bold tracking-[0.3em] text-brand-green uppercase">
