@@ -27,7 +27,6 @@ export const BATALLA_CONFIG = {
     { id: "lancha", nombre: "Lancha", celdas: 2, color: "#2E294E", tinta: "#F2F2F2" },
   ],
 };
-
 type BarcoConfig = (typeof BATALLA_CONFIG.barcos)[number];
 type Barco = BarcoConfig & { posiciones: number[] };
 type Resultado = "agua" | "impacto";
@@ -75,6 +74,83 @@ function CeldaMarca({ tinta, rellena }: { tinta: string; rellena: boolean }) {
   );
 }
 
+function MarcaAgua() {
+  return (
+    <svg viewBox="0 0 20 20" className="h-2/5 w-2/5" aria-hidden>
+      <path
+        d="M4 4 L16 16 M16 4 L4 16"
+        stroke="currentColor"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+const MUESTRA =
+  "flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border md:h-8 md:w-8";
+
+/** Leyenda compacta de los cuatro estados posibles de una celda. */
+function LeyendaEstados() {
+  const items = [
+    {
+      nombre: "Agua",
+      muestra: (
+        <span
+          className={cn(MUESTRA, "border-brand-violet/15 bg-brand-paper/70 text-brand-violet/55")}
+        >
+          <MarcaAgua />
+        </span>
+      ),
+    },
+    {
+      nombre: "Impacto",
+      muestra: (
+        <span
+          className={MUESTRA}
+          style={{ backgroundColor: "#60568B", borderColor: "rgb(46 41 78 / 0.25)" }}
+        >
+          <CeldaMarca tinta="#F2F2F2" rellena={false} />
+        </span>
+      ),
+    },
+    {
+      nombre: "Hundido",
+      muestra: (
+        <span
+          className={cn(MUESTRA, "border-2 border-brand-ink")}
+          style={{ backgroundColor: "#347356" }}
+        >
+          <CeldaMarca tinta="#F2F2F2" rellena />
+        </span>
+      ),
+    },
+    {
+      nombre: "Barco revelado",
+      muestra: (
+        <span
+          aria-hidden
+          className={cn(MUESTRA, "border-brand-violet/15")}
+          style={{ backgroundColor: "#9084DA" }}
+        />
+      ),
+    },
+  ];
+  return (
+    <ul aria-label="Leyenda de estados" className="mt-5 flex flex-wrap gap-x-6 gap-y-2.5">
+      {items.map((it) => (
+        <li
+          key={it.nombre}
+          className="flex items-center gap-2.5 text-sm font-semibold md:text-base"
+        >
+          {it.muestra}
+          {it.nombre}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function BatallaNaval() {
   const [barcos, setBarcos] = useState<Barco[] | null>(null);
   const [disparos, setDisparos] = useState<Map<number, Resultado>>(new Map());
@@ -84,16 +160,22 @@ export function BatallaNaval() {
   const [porIteracion, setPorIteracion] = useState(BATALLA_CONFIG.disparosPorIteracionInicial);
   const [evento, setEvento] = useState<string | null>(null);
   const [instrucciones, setInstrucciones] = useState(false);
+  const [confirmarReinicio, setConfirmarReinicio] = useState(false);
 
   // La flota se coloca solo en el cliente (el HTML inicial coincide siempre).
   useEffect(() => setBarcos(colocarBarcos()), []);
 
   useEffect(() => {
-    if (!instrucciones) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setInstrucciones(false);
+    if (!instrucciones && !confirmarReinicio) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setInstrucciones(false);
+        setConfirmarReinicio(false);
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [instrucciones]);
+  }, [instrucciones, confirmarReinicio]);
 
   const disparados = BATALLA_CONFIG.disparosTotales - restantes;
   const finJuego = restantes === 0;
@@ -123,6 +205,13 @@ export function BatallaNaval() {
     setBalance(BATALLA_CONFIG.balanceInicial);
     setHistorial([BATALLA_CONFIG.balanceInicial]);
     setEvento(null);
+    setConfirmarReinicio(false);
+  };
+
+  /** Con partida en curso pide confirmación; al inicio o al final reinicia directo. */
+  const pedirNuevoJuego = () => {
+    if (disparados > 0 && !finJuego) setConfirmarReinicio(true);
+    else nuevoJuego();
   };
 
   const disparar = (idx: number) => {
@@ -157,11 +246,27 @@ export function BatallaNaval() {
         ? `Terminaste con ${dinero(balance)}: mantuviste tu dinero.`
         : `Terminaste con ${dinero(balance)}: perdiste ${dinero(-delta)}.`;
 
+  const kpis = [
+    {
+      etiqueta: "Total de disparos restantes",
+      valor: String(restantes),
+      principal: true,
+      inactivo: false,
+    },
+    {
+      etiqueta: "Disparos restantes en la iteración",
+      valor: finJuego ? "0" : String(restoIteracion),
+      principal: false,
+      inactivo: finJuego,
+    },
+    { etiqueta: "Balance", valor: dinero(balance), principal: true, inactivo: false },
+  ];
+
   return (
     <div>
       {/* Controles de partida. */}
       <div className="flex flex-wrap items-center gap-4">
-        <label className="flex items-center gap-3 text-sm font-semibold">
+        <label className="flex items-center gap-3 text-base font-semibold md:text-lg">
           Disparos por iteración:
           <input
             type="number"
@@ -174,20 +279,20 @@ export function BatallaNaval() {
                 setPorIteracion(Math.min(BATALLA_CONFIG.disparosPorIteracionMax, Math.max(1, v)));
               }
             }}
-            className="w-20 rounded-lg border border-brand-violet/35 bg-white/70 px-3 py-2 text-center font-titulo text-base tabular-nums"
+            className="w-24 rounded-lg border border-brand-violet/35 bg-white/70 px-3 py-2.5 text-center font-titulo text-lg tabular-nums"
           />
         </label>
         <button
           type="button"
-          onClick={nuevoJuego}
-          className="grain rounded-xl bg-brand-green px-6 py-3 text-sm font-bold tracking-[0.12em] text-brand-paper uppercase transition-transform duration-200 hover:-translate-y-0.5"
+          onClick={pedirNuevoJuego}
+          className="grain rounded-xl bg-brand-green px-7 py-3.5 text-sm font-bold tracking-[0.12em] text-brand-paper uppercase transition-transform duration-200 hover:-translate-y-0.5 md:text-base"
         >
           Empezar un juego nuevo
         </button>
         <button
           type="button"
           onClick={() => setInstrucciones(true)}
-          className="rounded-xl border border-brand-violet/45 px-6 py-3 text-sm font-bold tracking-[0.12em] text-brand-violet uppercase transition-colors hover:border-brand-violet hover:bg-brand-violet/10"
+          className="rounded-xl border border-brand-violet/45 px-7 py-3.5 text-sm font-bold tracking-[0.12em] text-brand-violet uppercase transition-colors hover:border-brand-violet hover:bg-brand-violet/10 md:text-base"
         >
           Instrucciones
         </button>
@@ -197,34 +302,49 @@ export function BatallaNaval() {
       {finJuego ? (
         <div
           role="status"
-          className="grain gradient-estado mt-8 flex flex-wrap items-center gap-5 rounded-2xl p-6 text-brand-paper md:p-8"
+          className="grain gradient-estado mt-8 flex flex-wrap items-center gap-5 rounded-2xl p-6 text-brand-paper md:p-10"
         >
-          <svg viewBox="-50 -50 100 100" className="h-11 w-11 shrink-0" aria-hidden>
+          <svg viewBox="-50 -50 100 100" className="h-14 w-14 shrink-0" aria-hidden>
             <path d={DANI_STAR_D} fill="#F2F2F2" />
           </svg>
           <div>
-            <p className="font-titulo text-2xl md:text-3xl">¡Juego finalizado!</p>
-            <p className="mt-1 text-base font-medium text-brand-paper/90 md:text-lg">
-              {mensajeFin}
-            </p>
+            <p className="font-titulo text-3xl md:text-4xl">¡Juego finalizado!</p>
+            <p className="mt-2 text-lg font-medium text-brand-paper/90 md:text-xl">{mensajeFin}</p>
           </div>
         </div>
       ) : null}
 
-      <div className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]">
+      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] items-start gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
         {/* Panel: estadísticas y gráfica. */}
-        <div className="order-2 lg:order-1">
-          <div className="grid grid-cols-3 gap-3 md:gap-4">
-            {[
-              { etiqueta: "Total de disparos restantes", valor: String(restantes) },
-              { etiqueta: "Disparos restantes en la iteración", valor: String(restoIteracion) },
-              { etiqueta: "Balance", valor: dinero(balance) },
-            ].map((s) => (
-              <div key={s.etiqueta} className="card-marca grain rounded-xl p-4 md:p-5">
-                <p className="text-[11px] font-semibold tracking-[0.14em] text-brand-violet uppercase md:text-xs">
+        <div className="order-2 min-w-0 lg:order-1">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+            {kpis.map((s, i) => (
+              <div
+                key={s.etiqueta}
+                className={cn(
+                  "card-marca grain rounded-xl p-4 md:p-5",
+                  i === 2 && "col-span-2 md:col-span-1",
+                  s.inactivo && "opacity-55",
+                )}
+              >
+                <p
+                  className={cn(
+                    "font-semibold text-brand-violet uppercase",
+                    s.principal
+                      ? "text-[13px] tracking-[0.12em] md:text-base"
+                      : "text-[11px] tracking-[0.14em] md:text-xs",
+                  )}
+                >
                   {s.etiqueta}
                 </p>
-                <p className="font-titulo mt-2 text-xl tabular-nums md:text-3xl">{s.valor}</p>
+                <p
+                  className={cn(
+                    "font-titulo mt-2 tabular-nums",
+                    s.principal ? "text-3xl md:text-4xl" : "text-xl text-brand-violet md:text-2xl",
+                  )}
+                >
+                  {s.valor}
+                </p>
               </div>
             ))}
           </div>
@@ -232,7 +352,7 @@ export function BatallaNaval() {
             <p
               aria-live="polite"
               className={cn(
-                "mt-4 text-sm font-semibold tabular-nums",
+                "mt-4 text-base font-semibold tabular-nums md:text-lg",
                 delta > 0
                   ? "text-brand-green"
                   : delta < 0
@@ -250,45 +370,65 @@ export function BatallaNaval() {
         </div>
 
         {/* Tablero. */}
-        <div className="order-1 lg:order-2">
+        <div className="order-1 min-w-0 lg:order-2">
           <div className="grain rounded-2xl border border-brand-violet/25 bg-[#e9e5f4] p-3 md:p-4">
-            <div
-              className="grid gap-1"
-              style={{ gridTemplateColumns: `auto repeat(${BATALLA_CONFIG.columnas}, 1fr)` }}
-            >
-              <span aria-hidden />
-              {COLUMNAS_LETRAS.map((l) => (
-                <span
-                  key={l}
-                  aria-hidden
-                  className="flex items-center justify-center text-xs font-bold text-brand-violet md:text-sm"
+            <div className="relative">
+              <div className="overflow-x-auto md:overflow-x-visible">
+                <div
+                  className="grid min-w-[500px] gap-1 md:min-w-0"
+                  style={{
+                    gridTemplateColumns: `auto repeat(${BATALLA_CONFIG.columnas}, 1fr)`,
+                  }}
                 >
-                  {l}
-                </span>
-              ))}
-              {Array.from({ length: BATALLA_CONFIG.filas }, (_, f) => (
-                <FilaTablero
-                  key={f}
-                  fila={f}
-                  disparos={disparos}
-                  barcoEn={barcoEn}
-                  hundidos={hundidos}
-                  finJuego={finJuego}
-                  onDisparar={disparar}
-                />
-              ))}
+                  <span aria-hidden />
+                  {COLUMNAS_LETRAS.map((l) => (
+                    <span
+                      key={l}
+                      aria-hidden
+                      className="flex items-center justify-center text-sm font-bold text-brand-violet md:text-base"
+                    >
+                      {l}
+                    </span>
+                  ))}
+                  {Array.from({ length: BATALLA_CONFIG.filas }, (_, f) => (
+                    <FilaTablero
+                      key={f}
+                      fila={f}
+                      disparos={disparos}
+                      barcoEn={barcoEn}
+                      hundidos={hundidos}
+                      finJuego={finJuego}
+                      onDisparar={disparar}
+                    />
+                  ))}
+                </div>
+              </div>
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#e9e5f4] to-transparent md:hidden"
+              />
             </div>
+            <p className="mt-2 text-xs font-semibold text-brand-violet/70 md:hidden">
+              Desliza el tablero para ver todas las columnas.
+            </p>
           </div>
-          <p aria-live="polite" className="mt-4 min-h-6 text-sm font-semibold text-brand-violet">
+          <p
+            aria-live="polite"
+            className="mt-4 min-h-7 text-base font-semibold text-brand-violet md:text-lg"
+          >
             {evento ?? "Toca una celda para disparar. Cada disparo cuesta US$ 10.000."}
           </p>
+          <LeyendaEstados />
           {/* Flota: leyenda de colores. */}
-          <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2.5">
             {BATALLA_CONFIG.barcos.map((b) => (
-              <li key={b.id} className="flex items-center gap-2 text-xs font-semibold md:text-sm">
+              <li
+                key={b.id}
+                className="flex items-center gap-2.5 text-sm font-semibold md:text-base"
+              >
                 <span
                   aria-hidden
-                  className="inline-block h-3 w-3 rounded-[3px]"
+                  className="inline-block h-4 w-4 rounded-[3px]"
                   style={{ backgroundColor: b.color }}
                 />
                 {b.nombre} ({b.celdas})
@@ -310,9 +450,9 @@ export function BatallaNaval() {
           className="fixed inset-0 z-50 grid place-items-center bg-brand-ink/60 p-5"
           onClick={(e) => e.target === e.currentTarget && setInstrucciones(false)}
         >
-          <div className="grain card-marca max-h-[85svh] w-full max-w-lg overflow-y-auto rounded-2xl p-8">
-            <h2 className="font-titulo text-2xl">Instrucciones</h2>
-            <ul className="mt-5 list-disc space-y-2.5 pl-5 text-sm leading-relaxed md:text-base">
+          <div className="grain card-marca max-h-[85svh] w-full max-w-xl overflow-y-auto rounded-2xl p-8">
+            <h2 className="font-titulo text-3xl">Instrucciones</h2>
+            <ul className="mt-5 list-disc space-y-2.5 pl-5 text-base leading-relaxed md:text-lg">
               <li>El tablero es de 10 por 10: columnas A a J, filas 1 a 10.</li>
               <li>
                 Tienes {BATALLA_CONFIG.disparosTotales} disparos. Cada disparo cuesta{" "}
@@ -325,8 +465,8 @@ export function BatallaNaval() {
                 {dinero(150_000)}, 4 celdas {dinero(240_000)}, 5 celdas {dinero(350_000)}.
               </li>
               <li>
-                El agua se marca con X. El impacto muestra la estrella. Al hundirse, el barco toma
-                su color completo.
+                El agua se marca con X. El impacto muestra la estrella. Al hundirse, la estrella se
+                rellena y la celda toma el color completo del barco.
               </li>
               <li>
                 Los disparos por iteración son solo informativos: el contador se reinicia solo y
@@ -337,10 +477,45 @@ export function BatallaNaval() {
             <button
               type="button"
               onClick={() => setInstrucciones(false)}
-              className="mt-7 rounded-xl bg-brand-violet px-6 py-3 text-sm font-bold tracking-[0.12em] text-brand-paper uppercase"
+              className="mt-7 rounded-xl bg-brand-violet px-7 py-3.5 text-sm font-bold tracking-[0.12em] text-brand-paper uppercase md:text-base"
             >
               Cerrar
             </button>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Confirmación de reinicio con partida en curso. */}
+      {confirmarReinicio ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Confirmar juego nuevo"
+          className="fixed inset-0 z-50 grid place-items-center bg-brand-ink/60 p-5"
+          onClick={(e) => e.target === e.currentTarget && setConfirmarReinicio(false)}
+        >
+          <div className="grain card-marca w-full max-w-md rounded-2xl p-8">
+            <h2 className="font-titulo text-2xl md:text-3xl">¿Empezar un juego nuevo?</h2>
+            <p className="mt-3 text-base leading-relaxed md:text-lg">
+              Perderás el progreso de esta partida: quedan {restantes} disparos y tu balance es{" "}
+              {dinero(balance)}.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={nuevoJuego}
+                className="grain rounded-xl bg-brand-green px-6 py-3 text-sm font-bold tracking-[0.12em] text-brand-paper uppercase md:text-base"
+              >
+                Sí, empezar de nuevo
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmarReinicio(false)}
+                className="rounded-xl border border-brand-violet/45 px-6 py-3 text-sm font-bold tracking-[0.12em] text-brand-violet uppercase transition-colors hover:border-brand-violet hover:bg-brand-violet/10 md:text-base"
+              >
+                Seguir jugando
+              </button>
+            </div>
           </div>
         </div>
       ) : null}
@@ -367,7 +542,7 @@ function FilaTablero({
     <>
       <span
         aria-hidden
-        className="flex items-center justify-center pr-1 text-xs font-bold text-brand-violet md:text-sm"
+        className="flex items-center justify-center pr-1 text-sm font-bold text-brand-violet md:text-base"
       >
         {fila + 1}
       </span>
@@ -381,29 +556,23 @@ function FilaTablero({
         let contenido = null;
         let estilo: CSSProperties = {};
         let clase =
-          "flex aspect-square items-center justify-center rounded-[3px] border transition-colors duration-200";
+          "flex aspect-square items-center justify-center rounded-[2px] border transition-colors duration-200";
 
         if (resultado === "agua") {
-          clase += " border-brand-violet/15 bg-brand-paper/70 text-brand-violet/55";
-          contenido = (
-            <svg viewBox="0 0 20 20" className="h-2/5 w-2/5" aria-hidden>
-              <path
-                d="M4 4 L16 16 M16 4 L4 16"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-              />
-            </svg>
-          );
+          clase += " border-brand-violet/12 bg-brand-paper/60 text-brand-violet/55";
+          contenido = <MarcaAgua />;
         } else if (barco && (resultado === "impacto" || revelado)) {
-          estilo = { backgroundColor: barco.color, borderColor: "rgb(46 41 78 / 0.25)" };
+          // Impacto: estrella de contorno. Hundido: estrella rellena y borde tinta.
+          estilo = hundido
+            ? { backgroundColor: barco.color, borderColor: "#2E294E", borderWidth: 2 }
+            : { backgroundColor: barco.color, borderColor: "rgb(46 41 78 / 0.25)" };
           if (resultado === "impacto") {
             contenido = <CeldaMarca tinta={barco.tinta} rellena={hundido} />;
           }
         } else {
           clase += finJuego
-            ? " border-brand-violet/15 bg-brand-paper/70"
-            : " border-brand-violet/20 bg-white/60 hover:border-brand-violet/60 hover:bg-brand-mint/40";
+            ? " border-brand-violet/12 bg-brand-paper/60"
+            : " border-brand-violet/15 bg-white/45 hover:border-brand-violet/60 hover:bg-brand-mint/40";
         }
 
         return (
@@ -425,7 +594,7 @@ function FilaTablero({
 }
 
 /** Gráfica de área: balance vs disparo (0 a 40), con las iteraciones
- * marcadas con líneas verticales punteadas. */
+ * marcadas con líneas verticales punteadas y eje Y en dinero. */
 function GraficaBalance({
   historial,
   porIteracion,
@@ -434,8 +603,8 @@ function GraficaBalance({
   porIteracion: number;
 }) {
   const W = 560;
-  const H = 230;
-  const PAD = { l: 12, r: 12, t: 18, b: 26 };
+  const H = 240;
+  const PAD = { l: 84, r: 12, t: 20, b: 26 };
   const total = BATALLA_CONFIG.disparosTotales;
 
   const valores = [...historial, BATALLA_CONFIG.balanceInicial];
@@ -459,9 +628,19 @@ function GraficaBalance({
   const marcas: number[] = [];
   for (let k = porIteracion; k <= total; k += porIteracion) marcas.push(k);
 
+  // Ticks del eje Y en dinero, redondeados a múltiplos de 50.000.
+  const paso = 50_000;
+  const yMin = Math.ceil(min / paso) * paso;
+  const yMax = Math.floor(max / paso) * paso;
+  const salto = Math.max(paso, Math.round((yMax - yMin) / 3 / paso) * paso);
+  const ticks: number[] = [];
+  for (let v = yMin; v <= yMax; v += salto) ticks.push(v);
+
+  const ultimoValor = historial[historial.length - 1] ?? 0;
+
   return (
     <div className="card-marca grain mt-6 rounded-xl p-4 md:p-6">
-      <p className="text-[11px] font-semibold tracking-[0.14em] text-brand-violet uppercase md:text-xs">
+      <p className="text-sm font-semibold tracking-[0.14em] text-brand-violet uppercase md:text-base">
         Tabla de ganancias / pérdidas
       </p>
       <svg
@@ -476,6 +655,29 @@ function GraficaBalance({
             <stop offset="1" stopColor="#D1F1AE" stopOpacity="0.15" />
           </linearGradient>
         </defs>
+        {/* Eje Y: guías horizontales y valores en dinero. */}
+        {ticks.map((v) => (
+          <g key={v}>
+            <line
+              x1={x(0)}
+              x2={x(total)}
+              y1={y(v)}
+              y2={y(v)}
+              stroke="#60568B"
+              strokeOpacity="0.14"
+            />
+            <text
+              x={PAD.l - 8}
+              y={y(v) + 4}
+              textAnchor="end"
+              fontSize="11.5"
+              fill="#60568B"
+              fontWeight="600"
+            >
+              {dinero(v)}
+            </text>
+          </g>
+        ))}
         {/* Balance inicial de referencia. */}
         <line
           x1={x(0)}
@@ -502,7 +704,7 @@ function GraficaBalance({
               x={x(k)}
               y={H - 8}
               textAnchor="middle"
-              fontSize="11"
+              fontSize="12"
               fill="#60568B"
               fontWeight="600"
             >
@@ -521,20 +723,34 @@ function GraficaBalance({
         />
         <circle
           cx={x(historial.length - 1)}
-          cy={y(historial[historial.length - 1] ?? 0)}
-          r="4"
+          cy={y(ultimoValor)}
+          r="4.5"
           fill="#347356"
           stroke="#F2F2F2"
           strokeWidth="1.6"
         />
         <text
-          x={x(0)}
+          x={x(historial.length - 1) - 8}
+          y={y(ultimoValor) - 10}
+          textAnchor="end"
+          fontSize="12.5"
+          fontWeight="700"
+          fill="#2E294E"
+          stroke="#F2F2F2"
+          strokeWidth="3.5"
+          paintOrder="stroke"
+        >
+          {dinero(ultimoValor)}
+        </text>
+        <text
+          x={x(total)}
           y={y(BATALLA_CONFIG.balanceInicial) - 6}
-          fontSize="11"
+          textAnchor="end"
+          fontSize="11.5"
           fill="#60568B"
           fontWeight="600"
         >
-          {dinero(BATALLA_CONFIG.balanceInicial)}
+          Capital inicial {dinero(BATALLA_CONFIG.balanceInicial)}
         </text>
       </svg>
     </div>
