@@ -45,7 +45,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
         <>
           {/* El cruce violeta → verde al salir de IMV: las mitades de la
               estrella se juntan (el actor aprobado, ahora en esta costura). */}
-          <ShiftBand to="greens" actor="join" className="h-[200px] md:h-[268px]" />
+          <ShiftBand to="greens" actor="join" className="h-[220px] md:h-[268px]" />
           <div className="relative h-[152px] overflow-hidden md:h-[240px] xl:h-[320px]">
             <EstrellasPanel className="absolute inset-0 h-full w-full" />
           </div>
