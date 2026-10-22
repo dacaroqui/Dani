@@ -5,7 +5,7 @@ export function Footer() {
   return (
     <footer id="contacto-pie" className="border-t border-border">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-6 px-5 py-8 md:flex-row md:items-center md:justify-between md:px-10">
-        <p className="text-xs tracking-[0.22em] uppercase">{site.name}</p>
+        <p className="text-[13px] font-semibold tracking-[0.2em] uppercase">{site.name}</p>
         <nav
           aria-label="Contacto"
           className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-muted-foreground"
@@ -25,7 +25,7 @@ export function Footer() {
             LinkedIn
           </a>
         </nav>
-        <p className="text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
+        <p className="text-xs tracking-[0.18em] text-muted-foreground uppercase">
           Facilitación con criterio · {new Date().getFullYear()}
         </p>
       </div>

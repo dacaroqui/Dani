@@ -52,7 +52,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
             <div className="max-w-3xl">
               <p
                 className={cn(
-                  "text-xs font-bold tracking-[0.3em] uppercase",
+                  "text-[13px] font-bold tracking-[0.28em] uppercase",
                   en ? "text-brand-green" : "text-brand-mint",
                 )}
               >
@@ -73,7 +73,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
 
             <div className="flex flex-col items-start gap-4">
               <Link
-                to="/test"
+                to={camino.testTo}
                 className={cn(
                   "grain group relative inline-flex items-center gap-3 overflow-hidden rounded-xl px-8 py-4 text-sm font-bold tracking-[0.14em] uppercase transition-transform duration-200 hover:-translate-y-1 hover:rotate-[-1deg]",
                   en ? "bg-brand-green text-brand-paper" : "bg-brand-mint text-brand-ink",
@@ -84,8 +84,8 @@ export function Camino({ camino }: { camino: CaminoData }) {
               <Link
                 to={camino.lineTo}
                 className={cn(
-                  "text-xs font-semibold tracking-[0.22em] uppercase underline-offset-4 transition-colors hover:underline",
-                  en ? "text-brand-violet" : "text-brand-paper/80",
+                  "text-sm font-bold tracking-[0.2em] uppercase underline-offset-4 transition-colors hover:underline",
+                  en ? "text-brand-violet" : "text-brand-paper/90",
                 )}
               >
                 {camino.lineLabel} →
@@ -126,7 +126,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
                   />
                   <span
                     aria-hidden
-                    className="absolute top-5 right-5 translate-y-1 rounded-full bg-brand-paper/90 px-3 py-1.5 text-[11px] font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
+                    className="absolute top-5 right-5 translate-y-1 rounded-full bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
                   >
                     Ver más →
                   </span>

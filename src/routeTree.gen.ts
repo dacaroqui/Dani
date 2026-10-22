@@ -18,6 +18,7 @@ import { Route as InglesRouteImport } from './routes/ingles'
 import { Route as InteraccionesRouteImport } from './routes/interacciones'
 import { Route as SobreDaniRouteImport } from './routes/sobre-dani'
 import { Route as TestRouteImport } from './routes/test'
+import { Route as TestInglesRouteImport } from './routes/test-ingles'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -64,6 +65,11 @@ const TestRoute = TestRouteImport.update({
   path: '/test',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TestInglesRoute = TestInglesRouteImport.update({
+  id: '/test-ingles',
+  path: '/test-ingles',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/interacciones': typeof InteraccionesRoute
   '/sobre-dani': typeof SobreDaniRoute
   '/test': typeof TestRoute
+  '/test-ingles': typeof TestInglesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByTo {
   '/interacciones': typeof InteraccionesRoute
   '/sobre-dani': typeof SobreDaniRoute
   '/test': typeof TestRoute
+  '/test-ingles': typeof TestInglesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -98,6 +106,7 @@ export interface FileRoutesById {
   '/interacciones': typeof InteraccionesRoute
   '/sobre-dani': typeof SobreDaniRoute
   '/test': typeof TestRoute
+  '/test-ingles': typeof TestInglesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -111,6 +120,7 @@ export interface FileRouteTypes {
     | '/interacciones'
     | '/sobre-dani'
     | '/test'
+    | '/test-ingles'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -122,6 +132,7 @@ export interface FileRouteTypes {
     | '/interacciones'
     | '/sobre-dani'
     | '/test'
+    | '/test-ingles'
   id:
     | '__root__'
     | '/'
@@ -133,6 +144,7 @@ export interface FileRouteTypes {
     | '/interacciones'
     | '/sobre-dani'
     | '/test'
+    | '/test-ingles'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -145,6 +157,7 @@ export interface RootRouteChildren {
   InteraccionesRoute: typeof InteraccionesRoute
   SobreDaniRoute: typeof SobreDaniRoute
   TestRoute: typeof TestRoute
+  TestInglesRoute: typeof TestInglesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -212,6 +225,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/test-ingles': {
+      id: '/test-ingles'
+      path: '/test-ingles'
+      fullPath: '/test-ingles'
+      preLoaderRoute: typeof TestInglesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -225,6 +245,7 @@ const rootRouteChildren: RootRouteChildren = {
   InteraccionesRoute: InteraccionesRoute,
   SobreDaniRoute: SobreDaniRoute,
   TestRoute: TestRoute,
+  TestInglesRoute: TestInglesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

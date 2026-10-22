@@ -35,8 +35,7 @@ const lineMeta: Record<
   ix: { kicker: "Interacciones", title: "Interacciones", to: "/interacciones" },
 };
 
-const cardShell =
-  "card-marca grain rounded-2xl p-8 transition-transform duration-300 hover:-translate-y-1 md:p-9";
+const cardShell = "card-marca grain rounded-2xl p-8 md:p-9";
 
 function lineAccent(line: ProductLine) {
   return line === "en" ? "text-brand-green" : "text-primary";
@@ -94,7 +93,7 @@ function Card({
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{product.lede}</p>
       )}
       <span
-        className={`mt-6 inline-flex text-xs tracking-[0.22em] uppercase ${lineAccent(product.line)}`}
+        className={`mt-6 inline-flex text-[13px] font-semibold tracking-[0.2em] uppercase ${lineAccent(product.line)}`}
       >
         {open ? "Cerrar" : "Ver"}
         <span className="ml-3 transition-transform duration-500 group-hover:translate-x-2">→</span>

@@ -13,8 +13,7 @@ export const Route = createFileRoute("/contacto")({
   component: ContactoPage,
 });
 
-const cardCls =
-  "card-marca grain group rounded-2xl p-8 transition-transform duration-300 hover:-translate-y-1 md:p-12";
+const cardCls = "card-marca grain group rounded-2xl p-8 md:p-12";
 
 function ContactoPage() {
   return (

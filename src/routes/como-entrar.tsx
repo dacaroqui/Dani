@@ -15,8 +15,7 @@ export const Route = createFileRoute("/como-entrar")({
 });
 
 function EntrarCard({ a }: { a: (typeof audiences)[number] }) {
-  const cls =
-    "card-marca grain rounded-2xl p-8 transition-transform duration-300 hover:-translate-y-1 md:p-10";
+  const cls = "card-marca grain rounded-2xl p-8 md:p-10";
   const inner = (
     <>
       <h2 className="font-display text-3xl">{a.title}</h2>

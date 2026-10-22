@@ -378,6 +378,75 @@ export function testResult(score: number) {
   };
 }
 
+// Diagnóstico de la línea de inglés: no es un examen de gramática. Mira
+// desde dónde hablas cuando el trabajo aprieta.
+export const englishTestQuestions = [
+  {
+    id: "e1",
+    prompt: "En una reunión en inglés, cuando no encuentras la palabra exacta…",
+    options: [
+      { id: "a", label: "Te callas y esperas a que pase tu turno", score: 0 },
+      { id: "b", label: "Rodeas: explicas la idea con otras palabras", score: 2 },
+      { id: "c", label: "La dices en español y sigues", score: 1 },
+    ],
+  },
+  {
+    id: "e2",
+    prompt: "Antes de escribir un correo importante en inglés…",
+    options: [
+      { id: "a", label: "Lo escribes en español y lo traduces entero", score: 0 },
+      { id: "b", label: "Piensas directamente en inglés, aunque salga imperfecto", score: 2 },
+      { id: "c", label: "Estructura en inglés, relleno traducido", score: 1 },
+    ],
+  },
+  {
+    id: "e3",
+    prompt: "Cuando alguien habla rápido en una call y pierdes el hilo…",
+    options: [
+      { id: "a", label: "Finges seguirlo y lo revisas después", score: 0 },
+      { id: "b", label: "Pides que lo repita, sin drama", score: 2 },
+      { id: "c", label: "Reconstruyes desde las palabras que pillaste", score: 1 },
+    ],
+  },
+  {
+    id: "e4",
+    prompt: "Presentando en inglés, si una frase se tuerce a mitad…",
+    options: [
+      { id: "a", label: "Te bloqueas y se nota", score: 0 },
+      { id: "b", label: "Rehaces la frase y sigues como si nada", score: 2 },
+      { id: "c", label: "Pausa larga, y retomas", score: 1 },
+    ],
+  },
+  {
+    id: "e5",
+    prompt: "Tu relación con el error al hablar inglés es…",
+    options: [
+      { id: "a", label: "Evitarlo, aunque eso te deje fuera de la conversación", score: 0 },
+      { id: "b", label: "Usarlo: prefiero decirlo torpe a no decirlo", score: 2 },
+      { id: "c", label: "Depende de quién escuche", score: 1 },
+    ],
+  },
+] as const;
+
+export function englishTestResult(score: number) {
+  if (score >= 8) {
+    return {
+      title: "Hablas desde la conversación, no desde la traducción.",
+      body: "El inglés no es tu freno: cuando se tuerce, rodeas y sigues. El siguiente trabajo no es más vocabulario — es ensayar las conversaciones que de verdad importan, con alguien que las sostenga contigo.",
+    };
+  }
+  if (score >= 5) {
+    return {
+      title: "Hablas mejor de lo que te dices.",
+      body: "Funcionas, pero te cuesta: traduces partes, mides a quién escuchas, evitas el error cuando puedes. Lo que te falta no es nivel. Es práctica real en voz alta, donde el error no cueste.",
+    };
+  }
+  return {
+    title: "El freno no es el vocabulario.",
+    body: "Cuando aprieta, te sales de la conversación: te callas, traduces, finges el hilo. No es un problema de inglés — es lo que te dices a ti mismo al hablarlo. Eso sí se entrena.",
+  };
+}
+
 export const figures = [
   { n: "26", l: "años de práctica" },
   { n: "6", l: "países" },
@@ -394,6 +463,7 @@ export type Camino = {
   claim: string;
   sub: string;
   ctaTest: string;
+  testTo: "/test-ingles" | "/test";
   lineTo: "/ingles" | "/interacciones";
   lineLabel: string;
   productos: CaminoProducto[];
@@ -406,6 +476,7 @@ export const caminos: Camino[] = [
     claim: "Sabes inglés. Lo que te frena es lo que te dices a ti mismo.",
     sub: "Descubre qué te bloquea.",
     ctaTest: "Hacer el test",
+    testTo: "/test-ingles",
     lineTo: "/ingles",
     lineLabel: "Ver la línea",
     productos: [
@@ -427,6 +498,7 @@ export const caminos: Camino[] = [
     claim: "Liderar no se aprende acumulando técnicas.",
     sub: "Repetir lo que una vez funcionó también deforma.",
     ctaTest: "¿Qué tan deformado estás?",
+    testTo: "/test",
     lineTo: "/interacciones",
     lineLabel: "Ver la línea",
     productos: [

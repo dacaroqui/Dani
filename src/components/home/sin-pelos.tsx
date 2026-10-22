@@ -84,7 +84,7 @@ export function SinPelos() {
 
       <div className="grain relative">
         <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-28 md:px-10 md:py-44">
-          <p className="text-xs font-semibold tracking-[0.3em] text-brand-mint uppercase">
+          <p className="text-[13px] font-semibold tracking-[0.28em] text-brand-mint uppercase">
             Sin pelos en la lengua
           </p>
 

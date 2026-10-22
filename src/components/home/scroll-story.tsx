@@ -10,20 +10,21 @@ import {
 
 /**
  * Coreografía del hero sobre la composición modular aprobada. Una sola
- * línea de tiempo; cada elemento tiene un papel: la estrella Dani abre
- * (sus dos mitades entran de lados opuestos y se juntan, como la bola y
- * el semicírculo), la bola verde y el semicírculo violeta se buscan, y
- * las columnas siempre suben — nacen desde abajo al entrar y salen hacia
- * arriba cediendo al bloque violeta que engancha con Sin Pelos.
+ * línea de tiempo; cada elemento tiene un papel: la bola verde y el
+ * semicírculo violeta se buscan, las columnas siempre suben — nacen
+ * desde abajo al entrar y salen hacia arriba cediendo al bloque violeta
+ * que engancha con Sin Pelos — y la estrella Dani es la marca del
+ * cambio: aparece juntándose justo cuando la bola se transforma.
  *
- * 0. Intro (<2s): la estrella se junta, las columnas suben escalonadas
- *    desde abajo, la bola y el semicírculo entran por los lados, la
- *    cápsula cae sobre la columna verde y el titular sube línea a línea.
+ * 0. Intro (<2s): las columnas suben escalonadas desde abajo (en móvil
+ *    ya asoman desde el primer frame), la bola y el semicírculo entran
+ *    por los lados, la cápsula cae y el titular sube línea a línea.
  * 1. La bola se acerca al semicírculo.
  * 2. El semicírculo responde cambiando de orientación.
  * 3. La bola se deforma a semicírculo que le hace frente (momento
- *    aprobado: intacto).
- * 4. Todo sube y cede: la estrella se parte como entra, las columnas
+ *    aprobado: intacto); las mitades de la estrella se juntan sobre la
+ *    composición: el símbolo del cambio.
+ * 4. Todo sube y cede: la estrella se parte como se juntó, las columnas
  *    suben escalonadas y se llevan la cápsula, el semicírculo y la bola.
  * 5. El bloque violeta sube desde abajo y engancha con Sin Pelos.
  *
@@ -65,26 +66,26 @@ export function ScrollStory() {
       const offLeft = () => -Math.round(window.innerWidth * 0.8);
       const offRight = () => Math.round(window.innerWidth * 0.8);
       const starSplit = () => Math.round(window.innerWidth * 0.06) + 56;
+      const isMobile = () => window.innerWidth < 768;
 
       // Estado previo a la intro: la composición final llega sola en < 2s.
-      gsap.set(q("[data-col]"), { yPercent: 101 });
+      // En móvil las columnas ya asoman dos tercios desde el primer frame:
+      // nunca una pantalla blanca que parezca carga incompleta.
+      gsap.set(q("[data-col]"), { yPercent: () => (isMobile() ? 30 : 101) });
       gsap.set(q("[data-circle]"), { x: offLeft, rotation: -40 });
       gsap.set(q("[data-semi]"), { x: offRight, rotation: 28 });
       gsap.set(q("[data-capsule]"), { y: -Math.round(window.innerHeight * 0.5), rotation: 24 });
       gsap.set(q("[data-word]"), { yPercent: 115 });
       gsap.set(q("[data-sub]"), { opacity: 0, y: 24 });
+      // La estrella espera su momento: aparece cuando la bola se
+      // transforma (es la marca del cambio), no como adorno suspendido.
       gsap.set(q("[data-star-solid]"), { x: () => starSplit(), rotation: 12, opacity: 0 });
       gsap.set(q("[data-star-grad]"), { x: () => -starSplit(), rotation: -12, opacity: 0 });
 
-      // Intro: la estrella se junta primero (es la apertura), luego las
-      // columnas suben, los círculos entran, el titular y la frase.
+      // Intro: las columnas suben escalonadas, los círculos entran, el
+      // titular y la frase.
       const intro = gsap.timeline({ defaults: { ease: "power1.out" } });
-      intro.to(
-        q("[data-star-solid], [data-star-grad]"),
-        { x: 0, rotation: 0, opacity: 1, duration: 0.65, ease: "power2.out" },
-        0.05,
-      );
-      intro.to(q("[data-col]"), { yPercent: 0, duration: 0.65, stagger: 0.09 }, 0.3);
+      intro.to(q("[data-col]"), { yPercent: 0, duration: 0.65, stagger: 0.09 }, 0.15);
       intro.to(q("[data-circle]"), { x: 0, rotation: 0, duration: 0.7 }, 0.45);
       intro.to(q("[data-semi]"), { x: 0, rotation: 0, duration: 0.7 }, 0.6);
       intro.to(q("[data-capsule]"), { y: 0, rotation: -7, duration: 0.6 }, 0.75);
@@ -122,8 +123,14 @@ export function ScrollStory() {
         { rotation: -14, x: -28, duration: 0.7, ease: "power1.inOut", immediateRender: false },
         0.9,
       );
-      // 3. La bola se deforma a semicírculo que le hace frente.
+      // 3. La bola se deforma a semicírculo que le hace frente — y ahí
+      // aparece la estrella: sus mitades se juntan como marca del cambio.
       tl.to(morph, { t: 1, duration: 0.8, onUpdate: applyMorph }, 1.6);
+      tl.to(
+        q("[data-star-solid], [data-star-grad]"),
+        { x: 0, rotation: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
+        1.7,
+      );
 
       // 4. Todo sube y cede: la estrella se parte como entró, las columnas
       // suben escalonadas (su movimiento de siempre) y se llevan la
@@ -199,10 +206,11 @@ export function ScrollStory() {
             className="surface-green absolute inset-y-0 left-[85%] w-[15%] md:left-[84%] md:w-[16%]"
           />
 
-          {/* La estrella Dani: abre la composición. Sus mitades entran de
-              lados opuestos y se juntan; la mitad en degradado lleva el
-              verde de la bola. */}
-          <div className="absolute top-[26%] left-[6%] w-[20vw] max-w-[110px] md:top-[9%] md:left-[27%] md:w-[9vw] md:max-w-[140px]">
+          {/* La estrella Dani, anclada a la composición (junto al
+              semicírculo violeta y las columnas): aparece cuando la bola
+              se transforma — la marca del cambio. En móvil va mayor y
+              sobre las columnas, para que contraste. */}
+          <div className="absolute top-[13%] left-[56%] w-[26vw] md:top-[8%] md:left-[36%] md:w-[9vw] md:max-w-[120px]">
             <svg viewBox="-50 -50 100 100" className="h-full w-full" aria-hidden>
               <StarGradientDefs id={starId} />
               <DaniStarHalves gradId={starId} />

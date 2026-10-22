@@ -23,7 +23,7 @@ export function DaniSection() {
         data-visible={visible}
       >
         <div className="relative">
-          <p className="text-xs font-bold tracking-[0.3em] text-brand-green uppercase">
+          <p className="text-[13px] font-bold tracking-[0.28em] text-brand-green uppercase">
             Dani Jiménez
           </p>
           <blockquote className="font-titulo relative z-10 mt-8 max-w-[24ch] text-[clamp(1.7rem,7.2vw,2.6rem)] leading-[1.08]">
@@ -32,7 +32,7 @@ export function DaniSection() {
           </blockquote>
           <Link
             to="/sobre-dani"
-            className="mt-10 inline-flex text-xs font-semibold tracking-[0.22em] text-brand-violet uppercase underline-offset-4 transition-colors hover:text-brand-green hover:underline"
+            className="mt-10 inline-flex text-sm font-semibold tracking-[0.2em] text-brand-violet uppercase underline-offset-4 transition-colors hover:text-brand-green hover:underline"
           >
             Conocer a Dani →
           </Link>
