@@ -167,3 +167,65 @@ export function textoImpacto(hundido: boolean, nombre: string, premio: string) {
   if (hundido) return `¡${nombre} hundido! +${premio}`;
   return "¡Impacto! 🔥";
 }
+
+export type ResultadoDisparo = "agua" | "impacto";
+
+export type BarcoResuelto = {
+  id: string;
+  nombre: string;
+  celdas: number;
+  posiciones: number[];
+};
+
+/** Resuelve un lote al cerrar la iteración. El nombre solo sale si el barco queda hundido en este lote. */
+export function resolverIteracion(args: {
+  cola: number[];
+  barcos: BarcoResuelto[];
+  disparos: Map<number, ResultadoDisparo>;
+  balance: number;
+  costo: number;
+  recompensas: Record<number, number>;
+  premio: (n: number) => string;
+}) {
+  const barcoEn = new Map<number, BarcoResuelto>();
+  for (const b of args.barcos) for (const p of b.posiciones) barcoEn.set(p, b);
+
+  const disparos = new Map(args.disparos);
+  let balance = args.balance;
+  const historial: number[] = [];
+  const hundidos: string[] = [];
+  let aguas = 0;
+  let impactos = 0;
+
+  for (const idx of args.cola) {
+    if (disparos.has(idx)) continue;
+    const barco = barcoEn.get(idx);
+    balance -= args.costo;
+    if (!barco) {
+      disparos.set(idx, "agua");
+      aguas += 1;
+    } else {
+      disparos.set(idx, "impacto");
+      const completo = barco.posiciones.every((p) => disparos.get(p) === "impacto");
+      if (completo) {
+        const premio = args.recompensas[barco.celdas] ?? 0;
+        balance += premio;
+        hundidos.push(textoImpacto(true, barco.nombre, args.premio(premio)));
+      } else {
+        impactos += 1;
+      }
+    }
+    historial.push(balance);
+  }
+
+  const partes: string[] = [];
+  if (impactos) partes.push(textoImpacto(false, "", ""));
+  if (aguas) partes.push(aguas === 1 ? "Agua." : `${aguas} al agua.`);
+  partes.push(...hundidos);
+  return {
+    disparos,
+    balance,
+    historial,
+    texto: partes.join(" ") || "Iteración resuelta.",
+  };
+}
