@@ -11,20 +11,10 @@ import { ShiftBand } from "@/components/home/brand/shift-band";
 import { cn } from "@/lib/utils";
 
 /**
- * IMV va primero (decisión de Dani). Cada línea queda enmarcada por su
- * pieza de marca: Interacciones de Máximo Valor abre con la banda de la
- * metamorfosis — la bola persistente se transforma en la estrella Dani;
- * como llega desde Sin Pelos (violeta), la banda queda en familia violeta
- * y el momento lo da la bola, no un cruce de color — y sus tarjetas son
- * columnas modulares coronadas por el semicírculo del color vecino.
- * Interactions in English abre con el cruce de vuelta a verde (las
- * mitades de la estrella se juntan) y su cabecera tesela la estrella
- * partida en retícula; sus tarjetas son teselas en S.
- *
- * Hover: en inglés la tesela se desplaza (gesto heredado de su antigua
- * banda) y la tarjeta se expande sutil; en IMV la cresta cae dentro de la
- * tarjeta. En ambas el degradado se intensifica y aparece el cue "Ver
- * más". En táctil el cue queda visible (media hover:none).
+ * IMV va primero (decisión de Dani). Cada línea abre con columnas que
+ * cruzan de color y, en English, una banda de planos más la malla tenue.
+ * Las tarjetas de Interacciones de Máximo Valor son columnas con barras
+ * de distinta altura; las de English siguen siendo teselas en S.
  */
 
 // Tinta legible por tesela (AA): papel sobre los tonos profundos de
@@ -43,20 +33,13 @@ export function Camino({ camino }: { camino: CaminoData }) {
     >
       {en ? (
         <>
-          {/* El cruce violeta → verde al salir de IMV: las mitades de la
-              estrella se juntan (el actor aprobado, ahora en esta costura). */}
-          <ShiftBand to="greens" actor="join" className="h-[220px] md:h-[268px]" />
+          <ShiftBand to="greens" className="h-[220px] md:h-[268px]" />
           <div className="relative h-[152px] overflow-hidden md:h-[240px] xl:h-[320px]">
             <EstrellasPanel className="absolute inset-0 h-full w-full" />
           </div>
         </>
       ) : (
-        <ShiftBand
-          to="violets"
-          from="violets"
-          actor="ball-star"
-          className="h-[300px] md:h-[420px]"
-        />
+        <ShiftBand to="violets" from="violets" className="h-[300px] md:h-[420px]" />
       )}
 
       <div className="grain relative">
@@ -138,7 +121,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
                   />
                   <span
                     aria-hidden
-                    className="absolute top-5 right-5 translate-y-1 rounded-full bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
+                    className="absolute top-5 right-5 translate-y-1 bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
                   >
                     Ver más →
                   </span>

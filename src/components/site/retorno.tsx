@@ -21,9 +21,9 @@ function AudienceCard({ a }: { a: (typeof audiences)[number] }) {
           {inner}
         </Link>
       );
-    case "/test":
+    case "/test-deformado":
       return (
-        <Link to="/test" className={cls}>
+        <Link to="/test-deformado" className={cls}>
           {inner}
         </Link>
       );
@@ -59,7 +59,7 @@ export function Retorno() {
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           <Link
-            to="/test"
+            to="/test-deformado"
             className="group rounded-2xl border border-border bg-card p-8 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)] transition-colors hover:border-primary hover:bg-primary/10 md:p-10"
           >
             <p className="eyebrow">Test</p>

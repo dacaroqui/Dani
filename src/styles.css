@@ -211,10 +211,9 @@
   }
 }
 
-/* Patrón repetido quieto: fondo editorial (Dani, footer). Motivo de la
-   pieza modular: círculo y semicírculo. Muy sutil: solo textura de papel. */
+/* Patrón quieto: líneas y puntos de la malla, sin cápsulas ni bolitas. */
 @utility pattern-quiet {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'><g fill='none' stroke='%2360568b' stroke-opacity='0.05'><circle cx='56' cy='44' r='24'/><path d='M18 92a19 19 0 0 1 38 0z'/></g></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'><g fill='%2360568b' fill-opacity='0.05' stroke='%2360568b' stroke-opacity='0.04' stroke-width='0.7'><line x1='12' y1='16' x2='56' y2='48'/><line x1='56' y1='48' x2='100' y2='16'/><line x1='56' y1='48' x2='56' y2='96'/><circle cx='12' cy='16' r='1.4'/><circle cx='56' cy='48' r='1.4'/><circle cx='100' cy='16' r='1.4'/><circle cx='56' cy='96' r='1.4'/></g></svg>");
   background-size: 112px 112px;
 }
 

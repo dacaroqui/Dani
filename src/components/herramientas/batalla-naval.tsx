@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { DANI_STAR_D } from "@/components/home/brand/dani-star";
+import { colocarBarcos } from "@/lib/batalla-naval";
 import { cn } from "@/lib/utils";
 
 /**
@@ -38,28 +39,12 @@ const dinero = (n: number) => `US$ ${nf.format(n)}`;
 const coord = (idx: number) =>
   `${COLUMNAS_LETRAS[idx % BATALLA_CONFIG.columnas]}${Math.floor(idx / BATALLA_CONFIG.columnas) + 1}`;
 
-/** Coloca la flota al azar: horizontal o vertical, sin solaparse. */
-function colocarBarcos(): Barco[] {
-  const { filas, columnas, barcos } = BATALLA_CONFIG;
-  const ocupadas = new Set<number>();
-  return [...barcos]
-    .sort((a, b) => b.celdas - a.celdas)
-    .map((b) => {
-      for (let intento = 0; intento < 400; intento++) {
-        const horizontal = Math.random() < 0.5;
-        const maxF = horizontal ? filas : filas - b.celdas + 1;
-        const maxC = horizontal ? columnas - b.celdas + 1 : columnas;
-        const f = Math.floor(Math.random() * maxF);
-        const c = Math.floor(Math.random() * maxC);
-        const posiciones = Array.from({ length: b.celdas }, (_, i) =>
-          horizontal ? f * columnas + c + i : (f + i) * columnas + c,
-        );
-        if (posiciones.some((p) => ocupadas.has(p))) continue;
-        posiciones.forEach((p) => ocupadas.add(p));
-        return { ...b, posiciones };
-      }
-      return { ...b, posiciones: [] };
-    });
+function flotaAlAzar(): Barco[] {
+  const puestos = colocarBarcos(BATALLA_CONFIG.barcos);
+  return BATALLA_CONFIG.barcos.map((b) => {
+    const hallado = puestos.find((p) => p.id === b.id);
+    return { ...b, posiciones: hallado?.posiciones ?? [] };
+  });
 }
 
 function CeldaMarca({ tinta, rellena }: { tinta: string; rellena: boolean }) {
@@ -173,7 +158,7 @@ export function BatallaNaval() {
   const [confirmarReinicio, setConfirmarReinicio] = useState(false);
 
   // La flota se coloca solo en el cliente (el HTML inicial coincide siempre).
-  useEffect(() => setBarcos(colocarBarcos()), []);
+  useEffect(() => setBarcos(flotaAlAzar()), []);
 
   useEffect(() => {
     if (!instrucciones && !confirmarReinicio) return;
@@ -209,7 +194,7 @@ export function BatallaNaval() {
   );
 
   const nuevoJuego = () => {
-    setBarcos(colocarBarcos());
+    setBarcos(flotaAlAzar());
     setDisparos(new Map());
     setRestantes(BATALLA_CONFIG.disparosTotales);
     setBalance(BATALLA_CONFIG.balanceInicial);

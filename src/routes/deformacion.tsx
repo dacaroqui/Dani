@@ -37,7 +37,7 @@ function DeformacionPage() {
           </p>
           <div className="flex flex-wrap gap-4">
             <Link
-              to="/test"
+              to="/test-deformado"
               className="border border-border px-6 py-4 text-sm tracking-[0.16em] uppercase hover:border-primary hover:text-primary"
             >
               ¿Qué tan deformado estás?

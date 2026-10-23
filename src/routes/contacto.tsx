@@ -31,10 +31,10 @@ function ContactoPage() {
               hola@danijimenez.com
             </p>
           </a>
-          <Link to="/test" className={cardCls}>
+          <Link to="/test-deformado" className={cardCls}>
             <p className="eyebrow">Antes, si quieres</p>
             <p className="mt-4 text-xl transition-colors group-hover:text-brand-violet">
-              Hacer el test — sin dejar el correo
+              ¿Qué tan deformado estás?
             </p>
           </Link>
         </div>

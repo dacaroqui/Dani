@@ -43,7 +43,7 @@ function EntrarCard({ a, i }: { a: (typeof audiences)[number]; i: number }) {
       />
       <span
         aria-hidden
-        className="absolute top-5 right-5 translate-y-1 rounded-full bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
+        className="absolute top-5 right-5 translate-y-1 bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
       >
         {a.cta} →
       </span>
@@ -58,9 +58,9 @@ function EntrarCard({ a, i }: { a: (typeof audiences)[number]; i: number }) {
           {inner}
         </Link>
       );
-    case "/test":
+    case "/test-deformado":
       return (
-        <Link to="/test" className={cls}>
+        <Link to="/test-deformado" className={cls}>
           {inner}
         </Link>
       );

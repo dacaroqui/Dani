@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { useReveal } from "@/hooks/use-reveal";
-import { StarField } from "@/components/home/brand/dani-star";
+import { GeometricMesh } from "@/components/site/geometric-mesh";
 import dani from "@/assets/dani-retrato.png.asset.json";
 import { assetUrl, onAssetError } from "@/lib/asset";
 
 /**
- * Editorial limpio sobre blanco: la frase de Dani protagonista, el retrato
- * desplazado y, detrás, el teselado del símbolo como marca de agua.
+ * Editorial limpio sobre papel: la frase de Dani, el retrato desplazado
+ * y la malla tenue detrás. La estrella no se tesela.
  */
 export function DaniSection() {
   const { ref, visible } = useReveal<HTMLElement>(0.2);
@@ -39,10 +39,8 @@ export function DaniSection() {
         </div>
 
         <div className="relative md:-mt-10 md:translate-x-6">
-          {/* Marca de agua: el teselado del símbolo, contenido tras el
-              marco de la foto. */}
-          <div aria-hidden className="grain absolute -inset-10 z-0 opacity-[0.08]">
-            <StarField className="h-full w-full" cell={96} />
+          <div aria-hidden className="absolute -inset-10 z-0 opacity-70">
+            <GeometricMesh variant="thread" />
           </div>
           <div
             aria-hidden

@@ -4,6 +4,7 @@ import { Nav } from "@/components/site/nav";
 import { Footer } from "@/components/site/footer";
 import { ModularScene } from "@/components/home/brand/modular";
 import { DaniStar } from "@/components/home/brand/dani-star";
+import { GeometricMesh } from "@/components/site/geometric-mesh";
 import { cn } from "@/lib/utils";
 
 /**
@@ -23,6 +24,7 @@ export function SiteLayout({
 }) {
   return (
     <div className="brand relative min-h-svh overflow-x-clip bg-brand-paper text-brand-ink">
+      <GeometricMesh variant="thread" className="fixed inset-0 z-0 opacity-35" />
       <Nav />
       {children}
       {closingBand ? <ClosingBand /> : null}

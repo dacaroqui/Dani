@@ -25,6 +25,7 @@ export type Product = {
   title: string;
   lede: string;
   body: string;
+  to?: "/test-deformado" | "/test-ingles";
 };
 
 export const englishProducts: Product[] = [
@@ -63,8 +64,9 @@ export const interaccionProducts: Product[] = [
     id: "ix-test",
     line: "ix",
     title: "¿Qué tan deformado estás?",
-    lede: "Un test de autoobservación. Entras sin dejar el correo.",
-    body: "Nueve preguntas para ver qué tanto tu práctica se ha adaptado — o se ha rígido. El resultado es inmediato. El correo, si acaso, al final y solo si quieres seguir la conversación.",
+    lede: "12 preguntas. Unos 4 minutos. Entras sin dejar el correo.",
+    body: "Un autodiagnóstico para ver qué atajo tomó tu oficio: sobre-estructura, dependencia o desconexión. El resultado es interno, en esta misma página.",
+    to: "/test-deformado",
   },
   {
     id: "ix-libro",
@@ -301,7 +303,7 @@ export const audiences = [
     title: "Coaches, facilitadores y formadores",
     text: "Quienes ya tienen herramientas y sospechan que el problema no es aprender otra.",
     cta: "Hacer el test",
-    href: "/test",
+    href: "/test-deformado",
   },
   {
     id: "orgs",
@@ -464,7 +466,7 @@ export type Camino = {
   claim: string;
   sub: string;
   ctaTest: string;
-  testTo: "/test-ingles" | "/test";
+  testTo: "/test-ingles" | "/test-deformado";
   lineTo: "/ingles" | "/interacciones";
   lineLabel: string;
   productos: CaminoProducto[];
@@ -479,7 +481,7 @@ export const caminos: Camino[] = [
     claim: "Liderar no se aprende acumulando técnicas.",
     sub: "Repetir lo que una vez funcionó también deforma.",
     ctaTest: "¿Qué tan deformado estás?",
-    testTo: "/test",
+    testTo: "/test-deformado",
     lineTo: "/interacciones",
     lineLabel: "Ver la línea",
     productos: [
