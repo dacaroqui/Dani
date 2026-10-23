@@ -8,6 +8,7 @@ import {
   modularCardFamily,
 } from "@/components/home/brand/modular";
 import { ShiftBand } from "@/components/home/brand/shift-band";
+import { GeometricMesh } from "@/components/site/geometric-mesh";
 import { cn } from "@/lib/utils";
 
 /**
@@ -43,6 +44,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
       )}
 
       <div className="grain relative">
+        <GeometricMesh variant="page" tone={en ? "mint" : "violet"} className="z-[1]" />
         <div className="relative z-10 mx-auto max-w-[1400px] px-5 pt-10 pb-24 md:px-10 md:pt-14 md:pb-32">
           <div className="flex flex-wrap items-end justify-between gap-8">
             <div className="max-w-3xl">

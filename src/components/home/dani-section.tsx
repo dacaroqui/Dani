@@ -1,15 +1,18 @@
+import { useId } from "react";
 import { Link } from "@tanstack/react-router";
 import { useReveal } from "@/hooks/use-reveal";
+import { DaniStarHalves } from "@/components/home/brand/dani-star";
 import { GeometricMesh } from "@/components/site/geometric-mesh";
 import dani from "@/assets/dani-retrato.png.asset.json";
 import { assetUrl, onAssetError } from "@/lib/asset";
 
 /**
- * Editorial limpio sobre papel: la frase de Dani, el retrato desplazado
- * y la malla tenue detrás. La estrella no se tesela.
+ * Editorial sobre papel: el símbolo de la marca ancla la sección y la
+ * malla nace de sus cuatro puntas. Retrato desplazado, grano quieto.
  */
 export function DaniSection() {
   const { ref, visible } = useReveal<HTMLElement>(0.2);
+  const starId = useId().replace(/[:]/g, "");
 
   return (
     <section
@@ -18,11 +21,31 @@ export function DaniSection() {
       aria-label="Sobre Dani"
       className="pattern-quiet relative overflow-hidden bg-brand-paper text-brand-ink"
     >
+      <GeometricMesh variant="radiate" tone="paper" className="z-[1]" />
       <div
         className="reveal relative z-10 mx-auto grid max-w-[1400px] items-center gap-14 px-5 py-24 md:grid-cols-[1.15fr_0.85fr] md:px-10 md:py-40"
         data-visible={visible}
       >
         <div className="relative">
+          <div
+            data-mesh-origin
+            className="mb-8 w-[92px] md:mb-10 md:w-[128px]"
+          >
+            <svg viewBox="-50 -50 100 100" className="h-full w-full overflow-visible" aria-hidden>
+              <linearGradient
+                id={starId}
+                x1="-46"
+                y1="46"
+                x2="40"
+                y2="-28"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0" stopColor="#347356" />
+                <stop offset="1" stopColor="#D1F1AE" />
+              </linearGradient>
+              <DaniStarHalves gradId={starId} solidFill="#60568B" baseFill="#FFFFFF" />
+            </svg>
+          </div>
           <p className="text-[13px] font-bold tracking-[0.28em] text-brand-green uppercase">
             Dani Jiménez
           </p>
@@ -39,9 +62,6 @@ export function DaniSection() {
         </div>
 
         <div className="relative md:-mt-10 md:translate-x-6">
-          <div aria-hidden className="absolute -inset-10 z-0 opacity-70">
-            <GeometricMesh variant="thread" />
-          </div>
           <div
             aria-hidden
             className="absolute -right-3 -bottom-3 h-full w-full rotate-2 bg-brand-mint"
