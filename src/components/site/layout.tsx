@@ -17,14 +17,17 @@ import { cn } from "@/lib/utils";
 export function SiteLayout({
   children,
   closingBand = true,
+  mesh = "page",
 }: {
   children: ReactNode;
   /** La banda de cierre invita a /contacto; se omite en la propia página de contacto. */
   closingBand?: boolean;
+  /** `edge` deja solo una constelación mínima en la cabecera. */
+  mesh?: "page" | "edge" | "none";
 }) {
   return (
     <div className="brand relative min-h-svh overflow-x-clip bg-brand-paper text-brand-ink">
-      <GeometricMesh variant="thread" className="fixed inset-0 z-0 opacity-10" />
+      {layoutMesh(mesh)}
       <Nav />
       {children}
       {closingBand ? <ClosingBand /> : null}
@@ -63,6 +66,21 @@ function ClosingBand() {
       </div>
     </section>
   );
+}
+
+function layoutMesh(mesh: "page" | "edge" | "none") {
+  switch (mesh) {
+    case "none":
+      return null;
+    case "edge":
+      return <GeometricMesh variant="edge" className="fixed inset-x-0 top-0 z-0 h-40 md:h-52" />;
+    case "page":
+      return <GeometricMesh variant="thread" className="fixed inset-0 z-0" />;
+    default: {
+      const _n: never = mesh;
+      return _n;
+    }
+  }
 }
 
 export function PageIntro({

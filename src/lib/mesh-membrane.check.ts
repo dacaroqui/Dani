@@ -1,5 +1,7 @@
 import {
   assignCluster,
+  buildEdgeMesh,
+  buildSparseMesh,
   buildTriMesh,
   cursorPush,
   followActivity,
@@ -49,6 +51,16 @@ const d0 = nodeDrift(0, 0.2, 0.04);
 const d1 = nodeDrift(2.4, 0.2, 0.04);
 assert(d0.dx !== d1.dx || d0.dy !== d1.dy, "drift moves over time");
 assert(Math.hypot(d0.dx, d0.dy) <= 0.04 + 1e-9, "drift stays in amplitude");
+
+const sparse = buildSparseMesh();
+assert(sparse.nodes.length >= 12 && sparse.nodes.length <= 18, "sparse node count");
+assert(sparse.edges.length < sparse.nodes.length * 2, "sparse stays airy");
+assert(
+  sparse.nodes.every((n) => n.x >= 0 && n.x <= 1 && n.y >= 0 && n.y <= 1),
+  "sparse nodes in unit square",
+);
+const edge = buildEdgeMesh();
+assert(edge.nodes.length <= 8 && edge.edges.length >= 4, "edge mesh is a whisper");
 
 const far = cursorPush(0.9, 0.9, 0.1, 0.1, 0.12, 0.05);
 assert(far.w < 0.01, "cursor push falls off far away");

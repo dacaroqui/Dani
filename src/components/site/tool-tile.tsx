@@ -15,6 +15,7 @@ export function ToolTile({
   lede,
   cue,
   className,
+  art,
 }: {
   to: string;
   kicker: string;
@@ -22,6 +23,7 @@ export function ToolTile({
   lede: string;
   cue: string;
   className?: string | undefined;
+  art?: string | undefined;
 }) {
   return (
     <Link
@@ -29,6 +31,13 @@ export function ToolTile({
       className={`grain group relative flex h-52 flex-col justify-end overflow-hidden rounded-2xl p-7 text-brand-paper transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.02] md:h-64 md:p-9 ${className ?? ""}`}
     >
       <ModularCardTile family="green" crest="violet" className="absolute inset-0 h-full w-full" />
+      {art ? (
+        <img
+          src={art}
+          alt=""
+          className="pointer-events-none absolute top-2 right-3 h-[78%] w-auto max-w-[42%] object-contain md:right-6 md:h-[86%]"
+        />
+      ) : null}
       {/* El degradado se intensifica en hover. */}
       <div
         aria-hidden

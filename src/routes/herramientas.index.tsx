@@ -28,6 +28,7 @@ function HerramientasPage() {
           <ToolTile
             to="/herramientas/batalla-naval"
             kicker="Juego jugable"
+            art="/arquetipos/barquito.svg"
             title="Batalla Naval Ágil"
             lede="La decisión con recursos limitados, en tablero: 40 disparos, US$ 400.000 y cinco barcos escondidos."
             cue="Jugar"

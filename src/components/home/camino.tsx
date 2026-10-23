@@ -8,6 +8,7 @@ import {
   modularCardFamily,
 } from "@/components/home/brand/modular";
 import { ShiftBand } from "@/components/home/brand/shift-band";
+import { ToolTile } from "@/components/site/tool-tile";
 import { cn } from "@/lib/utils";
 
 /**
@@ -132,6 +133,17 @@ export function Camino({ camino }: { camino: CaminoData }) {
               </li>
             ))}
           </ul>
+          {!en ? (
+            <ToolTile
+              to="/herramientas/batalla-naval"
+              kicker="Juego jugable"
+              art="/arquetipos/barquito.svg"
+              title="Batalla Naval Ágil"
+              lede="40 disparos, US$ 400.000 y cinco barcos escondidos. La decisión con recursos limitados, en tablero."
+              cue="Jugar"
+              className="mt-8"
+            />
+          ) : null}
         </div>
       </div>
     </section>

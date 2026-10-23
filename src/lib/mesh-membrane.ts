@@ -91,6 +91,59 @@ export function buildTriMesh(cols: number, rows: number): MeshGraph {
   return { nodes, edges, cols, rows };
 }
 
+/**
+ * Constelación ultra-escasa: 15 nodos con mucho aire entre ellos y
+ * solo aristas a vecinos inmediatos. Sin caras rellenas.
+ */
+export function buildSparseMesh(): MeshGraph {
+  const cols = 5;
+  const rows = 3;
+  const nodes: MeshNode[] = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const jitter = ((c * 13 + r * 29) % 7) / 220;
+      nodes.push({
+        x: 0.1 + (c / Math.max(1, cols - 1)) * 0.8 + (r % 2 ? 0.03 : -0.02) + jitter,
+        y: 0.14 + (r / Math.max(1, rows - 1)) * 0.7 + jitter * 0.6,
+        phase: ((c * 17 + r * 31) % 100) / 100,
+        hue: (c + r) % 5,
+      });
+    }
+  }
+  const edges: [number, number][] = [];
+  const idx = (c: number, r: number) => r * cols + c;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (c + 1 < cols && (c + r) % 2 === 0) edges.push([idx(c, r), idx(c + 1, r)]);
+      if (r + 1 < rows && (c + r) % 2 === 1) edges.push([idx(c, r), idx(c, r + 1)]);
+    }
+  }
+  return { nodes, edges, cols, rows };
+}
+
+/** Pocos nodos arriba, para cabeceras de páginas limpias. */
+export function buildEdgeMesh(): MeshGraph {
+  const nodes: MeshNode[] = [];
+  for (let i = 0; i < 7; i++) {
+    nodes.push({
+      x: 0.08 + (i / 6) * 0.84,
+      y: 0.1 + ((i % 3) * 0.07),
+      phase: (i * 19) / 100,
+      hue: i % 5,
+    });
+  }
+  const edges: [number, number][] = [
+    [0, 1],
+    [1, 2],
+    [2, 4],
+    [4, 5],
+    [5, 6],
+    [1, 3],
+    [3, 5],
+  ];
+  return { nodes, edges, cols: 7, rows: 1 };
+}
+
 export function nodeDrift(t: number, phase: number, amp: number) {
   return {
     dx: Math.sin(t * 0.35 + phase * Math.PI * 2) * amp,

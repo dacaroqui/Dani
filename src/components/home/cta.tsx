@@ -1,6 +1,7 @@
 import { useReveal } from "@/hooks/use-reveal";
 import { Link } from "@tanstack/react-router";
 import { DaniStar } from "@/components/home/brand/dani-star";
+import { GeometricMesh } from "@/components/site/geometric-mesh";
 
 /**
  * Cierre: el degradado de transición entre estados con grano — la
@@ -18,6 +19,7 @@ export function Cta() {
       aria-label="Hablemos"
       className="grain gradient-estado relative overflow-hidden text-brand-paper"
     >
+      <GeometricMesh variant="edge" tone="gradient" className="z-[1] top-auto h-[42%] bottom-0" />
       <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-28 md:px-10 md:py-44">
         <div className="reveal" data-visible={visible}>
           <DaniStar mono="#F2F2F2" className="mb-10 h-14 w-auto md:h-20" />
