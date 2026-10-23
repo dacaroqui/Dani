@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { DANI_STAR_D } from "@/components/home/brand/dani-star";
-import { colocarBarcos } from "@/lib/batalla-naval";
+import { colocarBarcos, textoImpacto } from "@/lib/batalla-naval";
 import { cn } from "@/lib/utils";
 
 /**
@@ -32,6 +32,9 @@ export const BATALLA_CONFIG = {
 type BarcoConfig = (typeof BATALLA_CONFIG.barcos)[number];
 type Barco = BarcoConfig & { posiciones: number[] };
 type Resultado = "agua" | "impacto";
+
+/** Ámbar neutro: no coincide con ningún color de barco. */
+const IMPACTO_FONDO = "#C46A2B";
 
 const COLUMNAS_LETRAS = "ABCDEFGHIJ".slice(0, BATALLA_CONFIG.columnas).split("");
 const nf = new Intl.NumberFormat("es-CO");
@@ -99,13 +102,13 @@ function LeyendaEstados() {
       ),
     },
     {
-      nombre: "Impacto",
+      nombre: "Impacto 🔥",
       muestra: (
         <span
-          className={MUESTRA}
-          style={{ backgroundColor: "#60568B", borderColor: "rgb(46 41 78 / 0.25)" }}
+          className={cn(MUESTRA, "text-sm")}
+          style={{ backgroundColor: IMPACTO_FONDO, borderColor: "rgb(46 41 78 / 0.25)" }}
         >
-          <CeldaMarca tinta="#F2F2F2" rellena={false} />
+          🔥
         </span>
       ),
     },
@@ -215,15 +218,13 @@ export function BatallaNaval() {
     const resultado: Resultado = barco ? "impacto" : "agua";
     const nuevos = new Map(disparos).set(idx, resultado);
     let nuevoBalance = balance - BATALLA_CONFIG.costoDisparo;
-    let texto = barco ? `Impacto en ${coord(idx)}.` : `Agua en ${coord(idx)}.`;
+    let texto = `Agua en ${coord(idx)}.`;
 
     if (barco) {
       const completo = barco.posiciones.every((p) => nuevos.get(p) === "impacto");
-      if (completo) {
-        const premio = BATALLA_CONFIG.recompensas[barco.celdas] ?? 0;
-        nuevoBalance += premio;
-        texto = `¡${barco.nombre} hundido! +${dinero(premio)}`;
-      }
+      const premio = BATALLA_CONFIG.recompensas[barco.celdas] ?? 0;
+      if (completo) nuevoBalance += premio;
+      texto = textoImpacto(completo, barco.nombre, dinero(premio));
     }
 
     setDisparos(nuevos);
@@ -454,8 +455,8 @@ export function BatallaNaval() {
                 {dinero(150_000)}, 4 celdas {dinero(240_000)}, 5 celdas {dinero(350_000)}.
               </li>
               <li>
-                El agua se marca con X. El impacto muestra la estrella. Al hundirse, la estrella se
-                rellena y la celda toma el color completo del barco.
+                El agua se marca con X. El impacto muestra un fueguito 🔥, igual en todos los
+                barcos. Solo al hundirse la celda toma el color del barco.
               </li>
               <li>
                 Los disparos por iteración son solo informativos: el contador se reinicia solo y
@@ -543,19 +544,28 @@ function FilaTablero({
         let clase =
           "flex aspect-square items-center justify-center rounded-[2px] border transition-colors duration-200";
 
+        let aria = `Disparar en ${coord(idx)}`;
         if (resultado === "agua") {
           clase += " border-brand-violet/10 bg-brand-lavender/20 text-brand-violet/70";
           contenido = <MarcaAgua />;
-        } else if (barco && (resultado === "impacto" || revelado)) {
-          // Impacto: estrella de contorno. Hundido: estrella rellena, borde
-          // tinta y grano, como las superficies de marca.
+          aria = `Agua en ${coord(idx)}`;
+        } else if (barco && resultado === "impacto" && !hundido) {
+          estilo = { backgroundColor: IMPACTO_FONDO, borderColor: "rgb(46 41 78 / 0.25)" };
+          contenido = (
+            <span aria-hidden className="text-[clamp(0.85rem,2.4vw,1.15rem)] leading-none">
+              🔥
+            </span>
+          );
+          aria = `Impacto en ${coord(idx)}`;
+        } else if (barco && (hundido || revelado)) {
           estilo = hundido
             ? { backgroundColor: barco.color, borderColor: "#2E294E", borderWidth: 2 }
             : { backgroundColor: barco.color, borderColor: "rgb(46 41 78 / 0.25)" };
-          if (resultado === "impacto") {
-            contenido = <CeldaMarca tinta={barco.tinta} rellena={hundido} />;
+          if (hundido) {
+            contenido = <CeldaMarca tinta={barco.tinta} rellena />;
+            clase += " grain";
+            aria = `${barco.nombre} hundido en ${coord(idx)}`;
           }
-          if (hundido) clase += " grain";
         } else {
           clase += finJuego
             ? " border-brand-violet/10 bg-brand-paper/50"
@@ -566,7 +576,7 @@ function FilaTablero({
           <button
             key={idx}
             type="button"
-            aria-label={`Disparar en ${coord(idx)}`}
+            aria-label={aria}
             disabled={Boolean(resultado) || finJuego}
             onClick={() => onDisparar(idx)}
             className={clase}

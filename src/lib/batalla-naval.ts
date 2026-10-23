@@ -161,3 +161,9 @@ export function colocarBarcos(
       return { id: b.id, celdas: b.celdas, posiciones };
     });
 }
+
+/** Feedback de disparo: el nombre del barco solo sale al hundirlo. */
+export function textoImpacto(hundido: boolean, nombre: string, premio: string) {
+  if (hundido) return `¡${nombre} hundido! +${premio}`;
+  return "¡Impacto! 🔥";
+}

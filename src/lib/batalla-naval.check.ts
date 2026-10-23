@@ -5,6 +5,7 @@ import {
   colocarBarcos,
   distanciaMinimaBarcos,
   firmaTablero,
+  textoImpacto,
   zonaProhibida,
 } from "./batalla-naval.ts";
 
@@ -46,5 +47,13 @@ for (let i = 0; i < n; i++) {
 }
 
 assert(firmas.size === n, `cada reinicio cambia el tablero (${firmas.size}/${n})`);
+
+const parcial = textoImpacto(false, "Acorazado", "US$ 240.000");
+assert(parcial === "¡Impacto! 🔥", "impacto parcial no nombra el barco");
+assert(!parcial.includes("Acorazado") && !parcial.includes("4"), "impacto parcial no filtra tamaño");
+assert(
+  textoImpacto(true, "Acorazado", "US$ 240.000") === "¡Acorazado hundido! +US$ 240.000",
+  "hundido sí nombra el barco",
+);
 
 console.log("batalla-naval ok");
