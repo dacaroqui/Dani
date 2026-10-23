@@ -1,7 +1,6 @@
 import { useEffect, useId, useMemo, useRef } from "react";
 import { gsapClient } from "@/lib/gsap";
 import { circlePts, morphPts, ptsToPath, semiPts, type Pt } from "@/lib/shape-morph";
-import { FAMILY } from "@/lib/brand";
 import { GreenGradientDefs } from "@/components/home/brand/modular";
 import {
   DaniStarHalves,
@@ -10,17 +9,14 @@ import {
 import { GeometricMesh } from "@/components/site/geometric-mesh";
 
 /**
- * Hero: columnas + bola verde + semicírculo violeta (la bola se deforma
- * a semicírculo) y la estrella partida como único símbolo focal. La
- * cápsula suelta sobre la columna verde no se pinta. La malla tenue
- * queda detrás, como hilo conductor.
+ * Hero: columnas, bola verde y la estrella partida visible desde el
+ * primer frame (con silueta blanca), como en e2674e0. Sin semicírculo
+ * morado y sin cápsula suelta. La malla tenue queda detrás.
  *
- * 0. Intro: las columnas suben, la bola y el semicírculo entran, el titular.
- * 1. La bola se acerca al semicírculo.
- * 2. El semicírculo responde cambiando de orientación.
- * 3. La bola se deforma a semicírculo; la estrella se junta.
- * 4. Las columnas ceden hacia arriba.
- * 5. El bloque violeta sube y engancha con Sin Pelos.
+ * 0. Intro: columnas, bola y titular.
+ * 1. La bola se desplaza y se deforma a semicírculo.
+ * 2. Las columnas y la estrella ceden hacia arriba.
+ * 3. El bloque violeta sube y engancha con Sin Pelos.
  */
 const N = 72;
 const BIG = { cx: 50, cy: 50, r: 44 };
@@ -34,7 +30,6 @@ export function ScrollStory() {
   const circlePathRef = useRef<SVGPathElement>(null);
   const gradId = useId().replace(/[:]/g, "");
   const starId = useId().replace(/[:]/g, "");
-  const violetGradId = useId().replace(/[:]/g, "");
 
   const circle = useMemo(() => circlePts(BIG.cx, BIG.cy, BIG.r, N), []);
   const semiLeft = useMemo(() => semiFacingLeftPts(BIG.cx, BIG.cy, BIG.r, N), []);
@@ -52,23 +47,19 @@ export function ScrollStory() {
       };
 
       const offLeft = () => -Math.round(window.innerWidth * 0.8);
-      const offRight = () => Math.round(window.innerWidth * 0.8);
       const starSplit = () => Math.round(window.innerWidth * 0.06) + 56;
       const isMobile = () => window.innerWidth < 768;
 
       gsap.set(q("[data-col]"), { yPercent: () => (isMobile() ? 18 : 22) });
       gsap.set(q("[data-circle]"), { x: offLeft, rotation: -40 });
-      gsap.set(q("[data-semi]"), { x: offRight, rotation: 28 });
       gsap.set(q("[data-word]"), { yPercent: 115 });
       gsap.set(q("[data-sub]"), { opacity: 0, y: 24 });
-      gsap.set(q("[data-star-solid]"), { x: () => starSplit(), rotation: 12, opacity: 0 });
-      gsap.set(q("[data-star-grad]"), { x: () => -starSplit(), rotation: -12, opacity: 0 });
-      gsap.set(q("[data-star-base]"), { opacity: 0 });
+      gsap.set(q("[data-star-solid], [data-star-grad]"), { x: 0, rotation: 0, opacity: 1 });
+      gsap.set(q("[data-star-base]"), { opacity: 1 });
 
       const intro = gsap.timeline({ defaults: { ease: "power1.out" } });
       intro.to(q("[data-col]"), { yPercent: 0, duration: 0.65, stagger: 0.09 }, 0.15);
       intro.to(q("[data-circle]"), { x: 0, rotation: 0, duration: 0.7 }, 0.45);
-      intro.to(q("[data-semi]"), { x: 0, rotation: 0, duration: 0.7 }, 0.6);
       intro.to(
         q("[data-word]"),
         { yPercent: 0, duration: 0.5, stagger: 0.11, ease: "power2.out" },
@@ -94,47 +85,34 @@ export function ScrollStory() {
         { x: 64, duration: 0.6, ease: "power1.inOut", immediateRender: false },
         0.3,
       );
-      tl.fromTo(
-        q("[data-semi]"),
-        { rotation: 0, x: 0 },
-        { rotation: -14, x: -28, duration: 0.7, ease: "power1.inOut", immediateRender: false },
-        0.9,
-      );
-      tl.to(morph, { t: 1, duration: 0.8, onUpdate: applyMorph }, 1.6);
-      tl.to(
-        q("[data-star-solid], [data-star-grad]"),
-        { x: 0, rotation: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
-        1.7,
-      );
-      tl.to(q("[data-star-base]"), { opacity: 1, duration: 0.45, ease: "power2.out" }, 1.7);
+      tl.to(morph, { t: 1, duration: 0.8, onUpdate: applyMorph }, 1.2);
 
-      tl.to(q("[data-headline]"), { yPercent: -24, opacity: 0, duration: 0.7 }, 2.5);
-      tl.to(q("[data-star-base]"), { opacity: 0, duration: 0.4 }, 2.5);
-      tl.to(q("[data-star-solid]"), { x: () => starSplit(), opacity: 0, duration: 0.5 }, 2.5);
-      tl.to(q("[data-star-grad]"), { x: () => -starSplit(), opacity: 0, duration: 0.5 }, 2.55);
+      tl.to(q("[data-headline]"), { yPercent: -24, opacity: 0, duration: 0.7 }, 2.2);
+      tl.to(q("[data-star-base]"), { opacity: 0, duration: 0.4 }, 2.2);
+      tl.to(q("[data-star-solid]"), { x: () => starSplit(), opacity: 0, duration: 0.5 }, 2.2);
+      tl.to(q("[data-star-grad]"), { x: () => -starSplit(), opacity: 0, duration: 0.5 }, 2.25);
       tl.fromTo(
         q("[data-col='0']"),
         { yPercent: 0 },
         { yPercent: -110, duration: 0.9, immediateRender: false },
-        2.5,
+        2.2,
       );
       tl.fromTo(
         q("[data-col='1']"),
         { yPercent: 0 },
         { yPercent: -110, duration: 0.9, immediateRender: false },
-        2.62,
+        2.32,
       );
       tl.fromTo(
         q("[data-col='2']"),
         { yPercent: 0 },
         { yPercent: -110, duration: 0.9, immediateRender: false },
-        2.74,
+        2.44,
       );
-      tl.to(q("[data-semi]"), { y: () => -window.innerHeight * 0.8, duration: 0.9 }, 2.7);
       tl.to(
         q("[data-circle]"),
         { y: () => -window.innerHeight * 0.8, duration: 0.9, ease: "power1.in" },
-        2.75,
+        2.4,
       );
 
       tl.fromTo(
@@ -146,9 +124,9 @@ export function ScrollStory() {
           ease: "power2.inOut",
           immediateRender: false,
         },
-        3.6,
+        3.3,
       );
-      tl.to({}, { duration: 0.2 }, 4.5);
+      tl.to({}, { duration: 0.2 }, 4.2);
 
       return () => {
         intro.kill();
@@ -192,22 +170,6 @@ export function ScrollStory() {
             <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden>
               <GreenGradientDefs id={gradId} />
               <path ref={circlePathRef} d={ptsToPath(circle)} fill={`url(#${gradId})`} />
-            </svg>
-          </div>
-
-          <div
-            data-semi
-            className="absolute top-[12%] left-[46%] aspect-square w-[32vw] max-w-[180px] md:top-[15%] md:left-[41%] md:w-[24vw] md:max-w-[330px]"
-          >
-            <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden>
-              <defs>
-                <linearGradient id={violetGradId} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor={FAMILY.violet.light} />
-                  <stop offset="0.5" stopColor={FAMILY.violet.base} />
-                  <stop offset="1" stopColor={FAMILY.violet.deep} />
-                </linearGradient>
-              </defs>
-              <path d="M 50 6 A 44 44 0 0 1 50 94 Z" fill={`url(#${violetGradId})`} />
             </svg>
           </div>
         </div>

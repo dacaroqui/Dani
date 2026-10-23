@@ -5,9 +5,9 @@ import { FamilyGradientDefs, familyFill } from "@/components/home/brand/ondas";
 import { cn } from "@/lib/utils";
 
 /**
- * Composición modular aprobada: columnas verticales con semicírculos y
- * círculos que forman la figura. Las cápsulas sueltas (pills flotantes
- * encima de las columnas) no se pintan. El grano lo aporta `.grain`.
+ * Composición modular: columnas con el círculo verde grande y el círculo
+ * de papel. Sin cápsula suelta y sin bolita/semicírculo morado. El grano
+ * lo aporta `.grain`.
  */
 
 export function GreenGradientDefs({ id }: { id: string }) {
@@ -32,12 +32,6 @@ const COLUMN_FAMILIES: Record<ModularPalette, [FamilyName, FamilyName, FamilyNam
   violets: ["lavender", "violet", "lavender"],
 };
 
-const SEMI_FAMILY: Record<ModularPalette, FamilyName> = {
-  full: "violet",
-  greens: "green",
-  violets: "violet",
-};
-
 export function ModularScene({
   className,
   animate = true,
@@ -51,7 +45,6 @@ export function ModularScene({
   const famId = useId().replace(/[:]/g, "");
   const ref = useRef<SVGSVGElement>(null);
   const cols = COLUMN_FAMILIES[palette];
-  const semi = SEMI_FAMILY[palette];
 
   useEffect(() => {
     const el = ref.current;
@@ -133,28 +126,12 @@ export function ModularScene({
       <rect data-mod-col x="0" y="0" width="55" height="60" fill={familyFill(famId, cols[0])} />
       <rect data-mod-col x="55" y="0" width="21" height="60" fill={familyFill(famId, cols[1])} />
       <rect data-mod-col x="76" y="0" width="44" height="60" fill={familyFill(famId, cols[2])} />
-      <path
-        data-mod-shape
-        data-mod-breathe
-        d="M 4 60 A 30 30 0 0 1 64 60 Z"
-        fill={familyFill(famId, semi)}
-        style={SHAPE_STYLE}
-      />
       <circle
         data-mod-shape
         data-mod-breathe
         cx="-4"
         cy="15"
         r="24"
-        fill={`url(#${gradId})`}
-        style={SHAPE_STYLE}
-      />
-      <circle
-        data-mod-shape
-        data-mod-breathe
-        cx="63"
-        cy="22"
-        r="11"
         fill={`url(#${gradId})`}
         style={SHAPE_STYLE}
       />
