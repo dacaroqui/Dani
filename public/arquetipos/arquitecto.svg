@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <linearGradient id="colA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A89BE6"/>
+      <stop offset="1" stop-color="#60568B"/>
+    </linearGradient>
+    <linearGradient id="colB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9084DA"/>
+      <stop offset="1" stop-color="#4E4674"/>
+    </linearGradient>
+    <linearGradient id="colC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B7AEE8"/>
+      <stop offset="1" stop-color="#60568B"/>
+    </linearGradient>
+    <linearGradient id="mintG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E7F8C9"/>
+      <stop offset="1" stop-color="#D1F1AE"/>
+    </linearGradient>
+    <linearGradient id="greenG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4E9A6A"/>
+      <stop offset="1" stop-color="#347356"/>
+    </linearGradient>
+    <filter id="grain" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="3" stitchTiles="stitch" result="n"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.16"/>
+      </feComponentTransfer>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="#F2F2F2"/>
+  <circle cx="196" cy="430" r="38" fill="url(#mintG)"/>
+  <rect x="182" y="620" width="28" height="90" rx="14" fill="url(#mintG)"/>
+  <path d="M510 0 A42 42 0 0 0 594 0 Z" fill="url(#mintG)"/>
+  <path d="M508 210 C 548 250 470 310 520 360 C 562 402 488 450 528 510 C 560 556 500 600 528 800 L 500 800 C 478 610 548 560 508 500 C 470 444 542 390 500 340 C 462 294 538 240 508 210 Z" fill="url(#mintG)"/>
+  <path d="M618 430 C 648 500 600 560 630 800 L 598 800 C 578 580 628 520 598 450 Z" fill="url(#greenG)"/>
+  <g>
+    <polygon points="40,0 188,0 228,-48 80,-48" fill="#C4BBF0"/>
+    <rect x="40" y="0" width="148" height="800" fill="url(#colA)"/>
+    <polygon points="188,0 228,-48 228,752 188,800" fill="#7A70B4"/>
+  </g>
+  <g>
+    <polygon points="250,40 332,40 368,-4 286,-4" fill="#B7AEE8"/>
+    <rect x="250" y="40" width="82" height="760" fill="url(#colB)"/>
+    <polygon points="332,40 368,-4 368,756 332,800" fill="#6D649E"/>
+  </g>
+  <g>
+    <polygon points="360,0 518,0 556,-42 398,-42" fill="#D0C8F4"/>
+    <rect x="360" y="0" width="158" height="800" fill="url(#colC)"/>
+    <polygon points="518,0 556,-42 556,758 518,800" fill="#746AA8"/>
+  </g>
+  <g>
+    <polygon points="640,20 720,20 754,-18 674,-18" fill="#B7AEE8"/>
+    <rect x="640" y="20" width="80" height="780" fill="url(#colB)"/>
+    <polygon points="720,20 754,-18 754,762 720,800" fill="#6D649E"/>
+  </g>
+  <rect width="800" height="800" filter="url(#grain)" fill="#60568B" opacity="0.22"/>
+</svg>

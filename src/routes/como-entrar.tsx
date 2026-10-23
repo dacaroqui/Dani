@@ -26,7 +26,7 @@ const TEXT_IX = ["text-brand-paper", "text-brand-ink", "text-brand-paper", "text
 
 function EntrarCard({ a, i }: { a: (typeof audiences)[number]; i: number }) {
   const cls = cn(
-    "grain group relative flex h-44 flex-col justify-end overflow-hidden rounded-2xl p-6 transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] sm:h-60 md:p-7",
+    "grain group relative flex h-44 flex-col justify-end overflow-hidden rounded-2xl p-6 outline-none transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] focus-visible:z-10 focus-visible:scale-[1.03] sm:h-60 md:p-7",
     TEXT_IX[i % 4],
   );
   const inner = (
@@ -36,19 +36,20 @@ function EntrarCard({ a, i }: { a: (typeof audiences)[number]; i: number }) {
         crest={modularCardCrest(i)}
         className="absolute inset-0 h-full w-full"
       />
-      {/* El degradado se intensifica en hover. */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-brand-ink/0 transition-colors duration-500 group-hover:bg-brand-ink/15"
+        className="absolute inset-0 bg-brand-ink/0 transition-colors duration-500 group-hover:bg-brand-ink/15 group-focus-visible:bg-brand-ink/15"
       />
       <span
         aria-hidden
-        className="absolute top-5 right-5 translate-y-1 bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
+        className="absolute top-5 right-5 translate-y-1 bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
       >
         {a.cta} →
       </span>
-      <h2 className="font-titulo relative text-xl leading-snug">{a.title}</h2>
-      <p className="relative mt-2 text-sm leading-relaxed opacity-90">{a.text}</p>
+      <div className="relative mt-auto min-h-[6.25rem] w-full">
+        <h2 className="font-titulo min-h-[3.25rem] text-xl leading-snug">{a.title}</h2>
+        <p className="mt-2 min-h-[2.5rem] text-sm leading-relaxed opacity-90">{a.text}</p>
+      </div>
     </>
   );
   switch (a.href) {

@@ -24,7 +24,7 @@ export function SiteLayout({
 }) {
   return (
     <div className="brand relative min-h-svh overflow-x-clip bg-brand-paper text-brand-ink">
-      <GeometricMesh variant="thread" className="fixed inset-0 z-0 opacity-25" />
+      <GeometricMesh variant="thread" className="fixed inset-0 z-0 opacity-10" />
       <Nav />
       {children}
       {closingBand ? <ClosingBand /> : null}

@@ -1,11 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { GeometricMesh } from "@/components/site/geometric-mesh";
-import {
-  ModularCardTile,
-  modularCardCrest,
-  modularCardFamily,
-} from "@/components/home/brand/modular";
+import { ArquetipoIlustracion } from "@/components/test-deformacion/arquetipo-ilustracion";
 import {
   CIERRE,
   CONTACTO,
@@ -146,7 +142,7 @@ export function TestExperience() {
 
   return (
     <div className="relative">
-      <GeometricMesh variant="thread" className="opacity-30" />
+      <GeometricMesh variant="thread" className="opacity-12" />
       {paso === "portada" ? <Portada onStart={empezar} /> : null}
       {paso === "pregunta" ? (
         <Pregunta
@@ -236,19 +232,21 @@ function Pregunta({
             type="button"
             aria-pressed={elegida === i}
             onClick={() => onElegir(i)}
-            className={cn(
-              "grain group relative flex overflow-hidden text-left transition-transform duration-200 hover:-translate-x-[-4px]",
-              elegida === i ? "text-brand-ink" : "text-brand-ink",
-            )}
+            className="grain group relative flex overflow-hidden text-left outline-none transition-transform duration-200 hover:-translate-x-[-4px] focus-visible:-translate-x-[-4px]"
           >
             <span
               aria-hidden
               className={cn(
-                "w-2 shrink-0",
-                i === 0 ? "surface-violet" : i === 1 ? "surface-green" : "surface-lavender",
+                "w-2 shrink-0 bg-brand-violet/15 transition-colors duration-200",
+                i === 0 &&
+                  "group-hover:bg-brand-violet group-focus-visible:bg-brand-violet group-aria-pressed:bg-brand-violet",
+                i === 1 &&
+                  "group-hover:bg-brand-green group-focus-visible:bg-brand-green group-aria-pressed:bg-brand-green",
+                i === 2 &&
+                  "group-hover:bg-brand-lavender group-focus-visible:bg-brand-lavender group-aria-pressed:bg-brand-lavender",
               )}
             />
-            <span className="flex flex-1 items-start gap-4 bg-[#ece8f6] px-5 py-5 md:px-6">
+            <span className="flex flex-1 items-start gap-4 bg-[#ece8f6] px-5 py-5 transition-colors duration-200 group-aria-pressed:bg-[#e4ddef] md:px-6">
               <span className="font-titulo w-8 text-2xl text-brand-violet">{op.letra}</span>
               <span className="text-base leading-relaxed md:text-lg">{op.texto}</span>
             </span>
@@ -410,13 +408,20 @@ function Resultado({
   return (
     <article className="relative mx-auto max-w-[860px] px-5 pb-28 md:px-10">
       <p className="eyebrow text-brand-green">Tu resultado</p>
-      <h2 className="font-titulo mt-4 text-[clamp(2.4rem,8vw,4.4rem)] leading-[0.96]">{p.nombre}</h2>
-      <p className="mt-4 text-sm font-bold tracking-[0.16em] text-brand-violet uppercase">
-        {p.etiqueta}
-      </p>
-      <p className="mt-6 max-w-2xl text-xl font-medium text-brand-ink md:text-2xl">{p.frase}</p>
+      <div className="mt-6 flex flex-col gap-8 md:flex-row md:items-end">
+        <div className="grain relative aspect-square w-full max-w-[280px] shrink-0 overflow-hidden md:w-[240px]">
+          <ArquetipoIlustracion perfil={perfil} alt={p.nombre} />
+        </div>
+        <div className="min-w-0 flex-1">
+          <h2 className="font-titulo text-[clamp(2.4rem,8vw,4.4rem)] leading-[0.96]">{p.nombre}</h2>
+          <p className="mt-4 text-sm font-bold tracking-[0.16em] text-brand-violet uppercase">
+            {p.etiqueta}
+          </p>
+          <p className="mt-6 max-w-2xl text-xl font-medium text-brand-ink md:text-2xl">{p.frase}</p>
+        </div>
+      </div>
 
-      <div className="mt-14 space-y-12">
+      <div className="mt-20 space-y-16 md:space-y-20">
         {p.secciones.map((sec) => {
           const pregunta = sec.titulo === "La pregunta que te toca";
           return (
@@ -447,7 +452,7 @@ function Resultado({
         })}
       </div>
 
-      <section className="card-marca grain mt-16 p-6 md:p-8">
+      <section className="card-marca grain mt-24 p-6 md:p-8">
         <h3 className="font-titulo text-2xl">Tu distribución</h3>
         <div className="mt-6 space-y-4">
           {ejes.map((c) => {
@@ -475,15 +480,11 @@ function Resultado({
         </p>
       </section>
 
-      <section className="mt-16">
+      <section className="mt-24">
         <h3 className="font-titulo text-2xl">Los cuatro arquetipos</h3>
         <div className="card-marca grain mt-5 flex flex-col gap-5 p-6 md:flex-row md:items-center md:p-8">
-          <div className="relative hidden h-28 w-24 shrink-0 overflow-hidden md:block">
-            <ModularCardTile
-              family={modularCardFamily(0)}
-              crest={modularCardCrest(0)}
-              className="h-full w-full"
-            />
+          <div className="relative hidden h-28 w-28 shrink-0 overflow-hidden md:block">
+            <ArquetipoIlustracion perfil={perfil} />
           </div>
           <div className="flex-1">
             <p className="font-titulo text-xl">Documento completo en PDF</p>
@@ -502,7 +503,7 @@ function Resultado({
         </div>
       </section>
 
-      <section className="mt-16">
+      <section className="mt-24">
         <h3 className="font-titulo text-2xl">Los otros tres perfiles</h3>
         <ul className="mt-6 grid gap-4">
           {ORDEN_PERFILES.filter((c) => c !== perfil).map((c, i) => (
@@ -514,16 +515,25 @@ function Resultado({
                   i === 0 ? "surface-violet" : i === 1 ? "surface-green" : "surface-lavender",
                 )}
               />
-              <p className="font-titulo text-xl">{PERFILES[c].nombre}</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {PERFILES[c].resumen}
-              </p>
+              <div className="flex items-start gap-4">
+                <ArquetipoIlustracion
+                  perfil={c}
+                  className="h-16 w-16 shrink-0 md:h-20 md:w-20"
+                  alt={PERFILES[c].nombre}
+                />
+                <div>
+                  <p className="font-titulo text-xl">{PERFILES[c].nombre}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {PERFILES[c].resumen}
+                  </p>
+                </div>
+              </div>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="grain surface-violet mt-16 p-8 text-brand-paper md:p-10">
+      <section className="grain surface-violet mt-24 p-8 text-brand-paper md:p-10">
         <h3 className="font-titulo text-3xl md:text-4xl">{CIERRE.titulo}</h3>
         {CIERRE.parrafos.map((par) => (
           <p key={par.slice(0, 24)} className="mt-4 max-w-2xl text-base leading-relaxed md:text-lg">

@@ -37,9 +37,9 @@ export function GeometricMesh({
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const density = variant === "hero" ? { cols: 14, rows: 9 } : { cols: 10, rows: 7 };
     const amp = variant === "hero" ? 0.014 : 0.01;
-    const lineAlpha = variant === "hero" ? 0.07 : variant === "band" ? 0.06 : 0.045;
-    const nodeAlpha = variant === "hero" ? 0.12 : 0.08;
-    const nodeR = variant === "hero" ? 1.35 : 1.05;
+    const lineAlpha = variant === "hero" ? 0.024 : variant === "band" ? 0.02 : 0.016;
+    const nodeAlpha = variant === "hero" ? 0.04 : 0.028;
+    const nodeR = variant === "hero" ? 1.1 : 0.9;
 
     const graph = buildTriMesh(density.cols, density.rows);
     const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, activity: 0, last: 0 };
@@ -79,10 +79,10 @@ export function GeometricMesh({
 
       ctx.clearRect(0, 0, w, h);
       const wash = ctx.createLinearGradient(0, 0, w, h);
-      wash.addColorStop(0, "rgba(96, 86, 139, 0.018)");
-      wash.addColorStop(0.45, "rgba(144, 132, 218, 0.012)");
-      wash.addColorStop(0.72, "rgba(52, 115, 86, 0.014)");
-      wash.addColorStop(1, "rgba(209, 241, 174, 0.016)");
+      wash.addColorStop(0, "rgba(96, 86, 139, 0.006)");
+      wash.addColorStop(0.45, "rgba(144, 132, 218, 0.004)");
+      wash.addColorStop(0.72, "rgba(52, 115, 86, 0.005)");
+      wash.addColorStop(1, "rgba(209, 241, 174, 0.005)");
       ctx.fillStyle = wash;
       ctx.fillRect(0, 0, w, h);
 
