@@ -50,12 +50,13 @@ function ProductTile({
   const ref = useRef<HTMLDivElement>(null);
   useKeepInView(ref, open);
   const en = product.line === "en";
+  const paletteIndex = !en && index > 0 ? index - 1 : index;
   const tileClass = cn(
     "grain group relative z-20 flex w-full flex-col rounded-2xl p-6 text-left transition-transform duration-500 ease-out hover:z-30 hover:scale-[1.03] has-[:focus-visible]:z-30 has-[:focus-visible]:scale-[1.03] md:p-7",
     product.art
       ? "h-[22rem] sm:h-[24rem] xl:h-[26rem]"
       : "h-44 justify-end sm:h-60 xl:h-72",
-    (en ? TEXT_EN : TEXT_IX)[index % 4],
+    (en ? TEXT_EN : TEXT_IX)[paletteIndex % 4],
   );
   const cue = product.to ? "Hacer el test" : open ? "Cerrar" : "Ver más";
 
@@ -74,8 +75,8 @@ function ProductTile({
             />
           ) : (
             <ModularCardTile
-              family={modularCardFamily(index)}
-              crest={modularCardCrest(index)}
+              family={modularCardFamily(paletteIndex)}
+              crest={modularCardCrest(paletteIndex)}
               className="absolute inset-0 h-full w-full"
             />
           )}
@@ -106,7 +107,7 @@ function ProductTile({
           {cue} →
         </span>
         {product.art ? (
-          <div className="pointer-events-none relative z-[2] mx-auto mt-10 aspect-square w-[62%] max-w-[11rem] overflow-hidden rounded-xl bg-brand-paper ring-1 ring-brand-ink/12">
+          <div className="pointer-events-none relative z-[2] mx-auto mt-8 flex aspect-square w-[48%] max-w-[8.25rem] items-center justify-center">
             <CardArt src={product.art} />
           </div>
         ) : null}

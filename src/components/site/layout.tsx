@@ -89,32 +89,57 @@ export function PageIntro({
   title,
   lede,
   eyebrowClass,
+  compact = false,
 }: {
   eyebrow: string;
   title: string;
   lede?: string;
   eyebrowClass?: string;
+  /** Cabecera más baja: el tablero de Batalla Naval cabe de un vistazo. */
+  compact?: boolean;
 }) {
   return (
     <header className="relative">
       {/* Cabecera de página: la composición modular a sangre, con la
           entrada de columnas ascendentes del hero. La nav flota sobre
           ella hasta hacer scroll. */}
-      <div className="grain relative h-[150px] overflow-hidden md:h-[220px]">
+      <div
+        className={cn(
+          "grain relative overflow-hidden",
+          compact ? "h-[72px] md:h-[88px]" : "h-[150px] md:h-[220px]",
+        )}
+      >
         <ModularScene palette="full" className="absolute inset-0 h-full w-full" />
       </div>
       <div
         data-mesh-surface="paper"
-        className="relative z-20 mx-auto max-w-[1400px] px-5 pt-12 pb-12 md:px-10 md:pt-16 md:pb-16"
+        className={cn(
+          "relative z-20 mx-auto max-w-[1400px] px-5 md:px-10",
+          compact ? "pt-4 pb-4 md:pt-5 md:pb-5" : "pt-12 pb-12 md:pt-16 md:pb-16",
+        )}
       >
         <div className="flex items-center gap-4">
-          <DaniStar withGrain={false} className="h-8 w-auto" />
+          <DaniStar withGrain={false} className={cn("w-auto", compact ? "h-5" : "h-8")} />
           <p className={cn("eyebrow", eyebrowClass)}>{eyebrow}</p>
         </div>
-        <h1 className="font-titulo mt-6 max-w-[16ch] text-5xl leading-[1.02] md:text-7xl">
+        <h1
+          className={cn(
+            "font-titulo max-w-[16ch] leading-[1.02]",
+            compact ? "mt-3 text-3xl md:text-4xl" : "mt-6 text-5xl md:text-7xl",
+          )}
+        >
           {title}
         </h1>
-        {lede ? <p className="mt-6 max-w-xl text-lg text-muted-foreground">{lede}</p> : null}
+        {lede ? (
+          <p
+            className={cn(
+              "max-w-xl text-muted-foreground",
+              compact ? "mt-2 text-sm md:text-base" : "mt-6 text-lg",
+            )}
+          >
+            {lede}
+          </p>
+        ) : null}
       </div>
     </header>
   );
