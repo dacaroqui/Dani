@@ -26,36 +26,41 @@ export type Product = {
   lede: string;
   body: string;
   to?: "/test-deformado" | "/test-ingles";
+  art?: string;
 };
 
 export const englishProducts: Product[] = [
   {
-    id: "en-test",
-    line: "en",
-    title: "Test diagnóstico",
-    lede: "Una lectura breve de cómo usas el inglés cuando el trabajo aprieta.",
-    body: "No es un examen de gramática. Es una conversación estructurada para ver desde dónde hablas en reuniones, correos y presentaciones — y qué te está costando sostener.",
-  },
-  {
     id: "en-entrevistas",
     line: "en",
-    title: "Preparación de entrevistas",
-    lede: "Ensayar la conversación que importa, no memorizar respuestas.",
+    title: "English Interview",
+    lede: "Ensaya la conversación que importa, no un guion.",
     body: "Simulamos la entrevista real: ritmo, silencios, cómo sostener una pregunta difícil. Sales con criterio, no con un guion que se rompe al primer desvío.",
+    art: "/cards/card_eng_interview.webp",
   },
   {
     id: "en-coaching",
     line: "en",
-    title: "English Business Coaching",
-    lede: "Inglés de negocio con criterio: cuándo hablar, cuándo callar, cómo intervenir.",
-    body: "Acompañamiento uno a uno sobre tu práctica real — reuniones, negociación, liderazgo en otra lengua. Menos clases sueltas, más presencia.",
+    title: "Talk to Me",
+    lede: "Hablar sin traducir primero: práctica real, en voz alta.",
+    body: "Acompañamiento uno a uno sobre tu práctica real: reuniones, negociación, liderazgo en otra lengua. Menos clases sueltas, más presencia.",
+    art: "/cards/card_eng_talk.webp",
   },
   {
     id: "en-orales",
     line: "en",
-    title: "Presentaciones orales",
-    lede: "Sostener la sala en otra lengua cuando el plan se tuerce.",
+    title: "Delivering Presentations",
+    lede: "Sostén la sala en inglés cuando el plan se tuerce.",
     body: "Una presentación no es un texto leído en voz alta. Trabajamos estructura, cuerpo y la capacidad de responder cuando alguien interrumpe el guion.",
+    art: "/cards/card_eng_presentations.webp",
+  },
+  {
+    id: "en-being",
+    line: "en",
+    title: "Business English Interactions in Groups (BEING)",
+    lede: "Inglés de negocio practicado en grupo, en interacción real.",
+    body: "El inglés de negocio se sostiene en grupo: turnos, desacuerdos y la capacidad de intervenir sin traducir primero. BEING es esa práctica, en sala.",
+    art: "/cards/card_eng_being.webp",
   },
 ];
 
@@ -74,27 +79,31 @@ export const interaccionProducts: Product[] = [
     title: "Libro Deformación auténtica",
     lede: "Un hilo, no el centro: cómo deformarse sin perder el eje.",
     body: "Deformación no es el producto. Es la anotación que recorre el trabajo: la forma en que una práctica viva se tuerce para seguir siendo fiel. El libro acompaña; no sustituye la sala.",
+    art: "/cards/card_imv_libro.webp",
   },
   {
     id: "ix-maletin",
     line: "ix",
-    title: "Maletín de Actividades Portátiles",
-    lede: "Recursos listos para la sala, con la pregunta de para qué los usas.",
+    title: "Mapa de Actividades Portátiles",
+    lede: "Recursos con criterio de uso, no un recetario.",
     body: "No es un recetario. Cada actividad llega con criterio de uso: qué sostiene, qué rompe, cuándo no sacarla. Un punto de partida, no un destino.",
+    art: "/cards/card_imv_mapa.webp",
   },
   {
     id: "ix-flow",
     line: "ix",
     title: "Flow Learning",
-    lede: "Diseñar el ritmo del grupo, no el del PowerPoint.",
+    lede: "Diseña el ritmo del grupo, no el del PowerPoint.",
     body: "Una forma de construir experiencias de aprendizaje que respiran con quienes están en la sala. Útil cuando el contenido ya lo tienes y lo que falla es el pulso.",
+    art: "/cards/card_imv_flow.webp",
   },
   {
     id: "ix-lideres",
     line: "ix",
-    title: "Programa líderes",
-    lede: "Nombre provisional. Para quien sostiene equipos, no solo reuniones.",
-    body: "Un recorrido para líderes que facilitan sin llamarse facilitadores: leer la interacción, decidir con criterio e intervenir — o no — cuando el equipo se sale del plan.",
+    title: "Secretos de la Educación Experiencial en Interacciones Grupales (SEEING)",
+    lede: "La experiencia como maestra, aplicada a grupos.",
+    body: "Un recorrido para quien facilita grupos: leer la interacción, decidir con criterio e intervenir — o no — cuando el equipo se sale del plan.",
+    art: "/cards/card_imv_seeing.webp",
   },
 ];
 
@@ -458,7 +467,7 @@ export const figures = [
 
 // Home nueva: los dos caminos. Los nombres y etiquetas identifican cada
 // línea sin depender del color.
-export type CaminoProducto = { nombre: string; lede: string };
+export type CaminoProducto = { nombre: string; lede: string; art: string };
 
 export type Camino = {
   id: "en" | "ix";
@@ -485,15 +494,25 @@ export const caminos: Camino[] = [
     lineTo: "/interacciones",
     lineLabel: "Ver la línea",
     productos: [
-      { nombre: "Libro Deformación Auténtica", lede: "Cómo deformarse sin perder el eje." },
+      {
+        nombre: "Libro Deformación Auténtica",
+        lede: "Cómo deformarse sin perder el eje.",
+        art: "/cards/card_imv_libro.webp",
+      },
       {
         nombre: "Mapa de Actividades Portátiles",
         lede: "Recursos con criterio de uso, no un recetario.",
+        art: "/cards/card_imv_mapa.webp",
       },
-      { nombre: "Flow Learning", lede: "Diseña el ritmo del grupo, no el del PowerPoint." },
+      {
+        nombre: "Flow Learning",
+        lede: "Diseña el ritmo del grupo, no el del PowerPoint.",
+        art: "/cards/card_imv_flow.webp",
+      },
       {
         nombre: "Secretos de la Educación Experiencial en Interacciones Grupales (SEEING)",
         lede: "La experiencia como maestra, aplicada a grupos.",
+        art: "/cards/card_imv_seeing.webp",
       },
     ],
   },
@@ -507,15 +526,25 @@ export const caminos: Camino[] = [
     lineTo: "/ingles",
     lineLabel: "Ver la línea",
     productos: [
-      { nombre: "English Interview", lede: "Ensaya la conversación que importa, no un guion." },
-      { nombre: "Talk to Me", lede: "Hablar sin traducir primero: práctica real, en voz alta." },
+      {
+        nombre: "English Interview",
+        lede: "Ensaya la conversación que importa, no un guion.",
+        art: "/cards/card_eng_interview.webp",
+      },
+      {
+        nombre: "Talk to Me",
+        lede: "Hablar sin traducir primero: práctica real, en voz alta.",
+        art: "/cards/card_eng_talk.webp",
+      },
       {
         nombre: "Delivering Presentations",
         lede: "Sostén la sala en inglés cuando el plan se tuerce.",
+        art: "/cards/card_eng_presentations.webp",
       },
       {
         nombre: "Business English Interactions in Groups (BEING)",
         lede: "Inglés de negocio practicado en grupo, en interacción real.",
+        art: "/cards/card_eng_being.webp",
       },
     ],
   },

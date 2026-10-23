@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ModularCardTile } from "@/components/home/brand/modular";
+import { CardArt } from "@/components/site/card-art";
 
 /**
  * Acceso ancho a una herramienta jugable: la misma tesela de marca de las
@@ -32,11 +33,9 @@ export function ToolTile({
     >
       <ModularCardTile family="green" crest="violet" className="absolute inset-0 h-full w-full" />
       {art ? (
-        <img
-          src={art}
-          alt=""
-          className="pointer-events-none absolute top-2 right-3 h-[86%] w-auto max-w-[44%] rounded-2xl object-contain object-right md:right-5 md:h-[90%]"
-        />
+        <div className="pointer-events-none absolute top-2 right-3 aspect-square h-[78%] max-w-[42%] overflow-hidden rounded-2xl bg-brand-paper ring-1 ring-brand-ink/10 md:right-5 md:h-[84%]">
+          <CardArt src={art} />
+        </div>
       ) : null}
       {/* El degradado se intensifica en hover. */}
       <div
