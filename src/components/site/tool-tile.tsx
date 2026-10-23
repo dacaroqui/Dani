@@ -35,7 +35,7 @@ export function ToolTile({
         <img
           src={art}
           alt=""
-          className="pointer-events-none absolute top-1 right-2 h-[88%] w-auto max-w-[46%] object-contain object-right md:right-5 md:h-[92%]"
+          className="pointer-events-none absolute top-2 right-3 h-[86%] w-auto max-w-[44%] rounded-2xl object-contain object-right md:right-5 md:h-[90%]"
         />
       ) : null}
       {/* El degradado se intensifica en hover. */}

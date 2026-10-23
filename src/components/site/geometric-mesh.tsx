@@ -170,11 +170,11 @@ function surfaceInk(surface: Surface, near: boolean) {
       };
     case "lavender":
       return {
-        stroke: near ? "#4A3F78" : BRAND.violet,
-        fill: near ? "#4A3F78" : BRAND.violet,
+        stroke: "#4A3F78",
+        fill: "#4A3F78",
         hi: near ? BRAND.mint : BRAND.paper,
-        lineA: near ? 0.52 : 0.42,
-        nodeA: near ? 0.55 : 0.46,
+        lineA: near ? 0.55 : 0.48,
+        nodeA: near ? 0.58 : 0.5,
         lineW: 0.9,
         nodeR: near ? 2.8 : 2.3,
         glow: false,
