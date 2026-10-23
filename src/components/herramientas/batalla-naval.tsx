@@ -279,7 +279,7 @@ export function BatallaNaval() {
   ];
 
   return (
-    <div>
+    <div className="relative z-20">
       {/* Controles de partida. */}
       <div className="flex flex-wrap items-center gap-4">
         <label className="flex items-center gap-3 text-base font-semibold md:text-lg">

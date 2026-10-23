@@ -24,7 +24,7 @@ function HerramientasPage() {
           title="En un escenario se necesita…"
           lede="Cómo usamos el criterio en las dinámicas que siguen, para tu equipo."
         />
-        <div className="mx-auto max-w-[1400px] px-5 pb-28 md:px-10 md:pb-40">
+        <div className="relative z-20 mx-auto max-w-[1400px] px-5 pb-28 md:px-10 md:pb-40">
           <ToolTile
             to="/herramientas/batalla-naval"
             kicker="Juego jugable"

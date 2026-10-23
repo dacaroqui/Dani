@@ -31,7 +31,7 @@ export function SiteLayout({
       <Nav />
       {children}
       {closingBand ? <ClosingBand /> : null}
-      <div className="pattern-quiet border-t border-brand-violet/15 bg-brand-paper">
+      <div className="pattern-quiet relative z-20 border-t border-brand-violet/15 bg-brand-paper">
         <Footer />
       </div>
     </div>
@@ -42,9 +42,10 @@ function ClosingBand() {
   return (
     <section
       aria-label="Hablemos"
+      data-mesh-surface="field"
       className="grain gradient-estado relative overflow-hidden text-brand-paper"
     >
-      <div className="relative z-10 mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-10 px-5 py-16 md:px-10 md:py-24">
+      <div className="relative z-20 mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-10 px-5 py-16 md:px-10 md:py-24">
         <div className="flex items-center gap-6 md:gap-8">
           <DaniStar mono="#F2F2F2" className="h-12 w-auto shrink-0 md:h-16" />
           <h2 className="font-titulo max-w-[18ch] text-2xl leading-[1.05] text-balance md:text-4xl">
@@ -73,9 +74,9 @@ function layoutMesh(mesh: "page" | "edge" | "none") {
     case "none":
       return null;
     case "edge":
-      return <GeometricMesh variant="edge" className="fixed inset-0 z-0" />;
+      return <GeometricMesh variant="edge" className="fixed inset-0 z-[15]" />;
     case "page":
-      return <GeometricMesh variant="thread" className="fixed inset-0 z-0" />;
+      return <GeometricMesh variant="thread" className="fixed inset-0 z-[15]" />;
     default: {
       const _n: never = mesh;
       return _n;
@@ -104,7 +105,7 @@ export function PageIntro({
       </div>
       <div
         data-mesh-surface="paper"
-        className="relative mx-auto max-w-[1400px] px-5 pt-12 pb-12 md:px-10 md:pt-16 md:pb-16"
+        className="relative z-20 mx-auto max-w-[1400px] px-5 pt-12 pb-12 md:px-10 md:pt-16 md:pb-16"
       >
         <div className="flex items-center gap-4">
           <DaniStar withGrain={false} className="h-8 w-auto" />

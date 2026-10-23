@@ -51,7 +51,7 @@ function ProductTile({
   useKeepInView(ref, open);
   const en = product.line === "en";
   const tileClass = cn(
-    "grain group relative flex w-full flex-col rounded-2xl p-6 text-left transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] has-[:focus-visible]:z-10 has-[:focus-visible]:scale-[1.03] md:p-7",
+    "grain group relative z-20 flex w-full flex-col rounded-2xl p-6 text-left transition-transform duration-500 ease-out hover:z-30 hover:scale-[1.03] has-[:focus-visible]:z-30 has-[:focus-visible]:scale-[1.03] md:p-7",
     product.art
       ? "h-[22rem] sm:h-[24rem] xl:h-[26rem]"
       : "h-44 justify-end sm:h-60 xl:h-72",
@@ -193,7 +193,7 @@ export function ProductList({ line }: { line: ProductLine }) {
   const [openId, setOpenId] = useState<string | null>(null);
 
   return (
-    <div className="mx-auto max-w-[1400px] px-5 pb-24 md:px-10">
+    <div className="relative z-20 mx-auto max-w-[1400px] px-5 pb-24 md:px-10">
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {products.map((p, i) => (
           <li key={p.id}>

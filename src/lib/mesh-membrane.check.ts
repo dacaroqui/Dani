@@ -4,13 +4,22 @@ import {
   buildFieldMesh,
   buildSparseMesh,
   buildTriMesh,
+  createSwarm,
   cursorPush,
+  CURSOR_LINK,
+  CURSOR_PUSH_R,
   edgesFromTriangles,
   followActivity,
   gauss,
+  LINK_DIST,
+  nearbyPairs,
   nodeDrift,
+  particleHex,
   smoothstep,
+  stepSwarm,
+  swarmCount,
   type MeshGraph,
+  type SwarmMouse,
 } from "./mesh-membrane.ts";
 
 function assert(cond: boolean, msg: string) {
@@ -96,5 +105,98 @@ const far = cursorPush(0.9, 0.9, 0.1, 0.1, 0.12, 0.05);
 assert(far.w < 0.01, "cursor push falls off far away");
 const near = cursorPush(0.12, 0.1, 0.1, 0.1, 0.12, 0.05);
 assert(near.w > 0.5 && Math.hypot(near.dx, near.dy) > 0, "cursor push near");
+
+const desktop = swarmCount(1440);
+assert(desktop.dots === 82 && desktop.bokeh === 10, "desktop swarm count");
+const mobile = swarmCount(390);
+assert(mobile.dots === 48 && mobile.bokeh === 8, "mobile swarm count");
+
+let seed = 11;
+const rng = () => {
+  seed = (seed * 1664525 + 1013904223) >>> 0;
+  return seed / 0x100000000;
+};
+
+const swarm = createSwarm(1200, 800, rng);
+assert(swarm.length === 92, "desktop swarm length includes bokeh");
+assert(swarm.filter((p) => p.bokeh).length === 10, "desktop bokeh count");
+assert(swarm.filter((p) => !p.bokeh).length === 82, "desktop crisp dots");
+assert(
+  swarm.every((p) => p.x >= 0 && p.x <= 1200 && p.y >= 0 && p.y <= 800),
+  "swarm spans the full viewport",
+);
+assert(
+  swarm.every((p) => p.hue >= 0 && p.hue <= 3),
+  "swarm uses Dani palette indices",
+);
+assert(
+  swarm.every((p) => {
+    const speed = Math.hypot(p.baseVx, p.baseVy);
+    return speed >= 0.35 && speed <= 0.65 + 1e-9;
+  }),
+  "base speed stays in the live range",
+);
+assert(
+  swarm.filter((p) => !p.bokeh).every((p) => p.r >= 1.3 && p.r <= 3.2 + 1e-9),
+  "crisp radius",
+);
+assert(
+  swarm.filter((p) => p.bokeh).every((p) => p.bokehR >= 4.5 && p.bokehR <= 7 + 1e-9),
+  "bokeh radius",
+);
+
+const mobileSwarm = createSwarm(390, 800, rng);
+assert(mobileSwarm.filter((p) => !p.bokeh).length === 48, "mobile crisp dots");
+assert(mobileSwarm.filter((p) => p.bokeh).length === 8, "mobile bokeh count");
+
+const mouse: SwarmMouse = { x: 600, y: 400, vx: 0, vy: 0, active: false, pulse: 0 };
+const pinned = swarm[0];
+if (!pinned) throw new Error("missing particle");
+pinned.x = -12;
+pinned.y = 900;
+pinned.vx = -0.4;
+pinned.vy = 0.4;
+pinned.baseVx = -0.4;
+pinned.baseVy = 0.4;
+stepSwarm(swarm, 1200, 800, mouse);
+assert(pinned.x >= 0 && pinned.x <= 1200, "bounce clamps x");
+assert(pinned.y >= 0 && pinned.y <= 800, "bounce clamps y");
+assert(pinned.baseVx > 0, "left edge reverses baseVx");
+assert(pinned.baseVy < 0, "bottom edge reverses baseVy");
+
+const after = swarm.map((p) => ({ x: p.x, y: p.y }));
+stepSwarm(swarm, 1200, 800, mouse);
+assert(
+  swarm.some((p, i) => {
+    const prev = after[i];
+    return !!prev && (p.x !== prev.x || p.y !== prev.y);
+  }),
+  "swarm keeps moving without reduced-motion gating",
+);
+
+const closeA = swarm[1];
+const closeB = swarm[2];
+if (!closeA || !closeB) throw new Error("missing pair");
+closeA.x = 100;
+closeA.y = 100;
+closeA.bokeh = false;
+closeB.x = 140;
+closeB.y = 100;
+closeB.bokeh = false;
+const pairs = nearbyPairs(swarm, LINK_DIST);
+assert(
+  pairs.some(([i, j, d]) => (i === 1 && j === 2) || (i === 2 && j === 1) && d < 150),
+  "nearby pair within 150px",
+);
+assert(CURSOR_LINK === 185 && CURSOR_PUSH_R === 130, "cursor radii");
+
+assert(particleHex(0, "paper") === "#60568B", "paper violet");
+assert(particleHex(1, "paper") === "#9084DA", "paper lavender");
+assert(particleHex(2, "paper") === "#347356", "paper green");
+assert(particleHex(3, "paper") === "#74B464", "paper mint contrast");
+assert(particleHex(0, "field") === "#9084DA", "field lavender");
+assert(particleHex(1, "green") === "#B8AEE8", "green lilac");
+assert(particleHex(2, "field") === "#D1F1AE", "field mint");
+assert(particleHex(3, "green") === "#9084DA", "green fallback lavender");
 
 console.log("mesh-membrane ok");

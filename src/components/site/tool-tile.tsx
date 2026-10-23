@@ -31,7 +31,7 @@ export function ToolTile({
     <Link
       to={to}
       className={cn(
-        "grain group relative flex flex-col justify-end overflow-hidden rounded-2xl p-7 text-brand-paper transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.02] md:h-64 md:p-9",
+        "grain group relative z-20 flex flex-col justify-end overflow-hidden rounded-2xl p-7 text-brand-paper transition-transform duration-500 ease-out hover:z-30 hover:scale-[1.02] md:h-64 md:p-9",
         art ? "min-h-60 md:min-h-0" : "h-52 md:h-64",
         className,
       )}

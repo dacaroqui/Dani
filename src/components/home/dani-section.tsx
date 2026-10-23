@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { useReveal } from "@/hooks/use-reveal";
-import { GeometricMesh } from "@/components/site/geometric-mesh";
 import dani from "@/assets/dani-retrato.png.asset.json";
 import { assetUrl, onAssetError } from "@/lib/asset";
 
@@ -18,9 +17,8 @@ export function DaniSection() {
       aria-label="Sobre Dani"
       className="pattern-quiet relative overflow-hidden bg-brand-paper text-brand-ink"
     >
-      <GeometricMesh variant="thread" className="z-[1]" />
       <div
-        className="reveal relative z-10 mx-auto grid max-w-[1400px] items-center gap-14 px-5 py-24 md:grid-cols-[1.15fr_0.85fr] md:px-10 md:py-40"
+        className="reveal relative z-20 mx-auto grid max-w-[1400px] items-center gap-14 px-5 py-24 md:grid-cols-[1.15fr_0.85fr] md:px-10 md:py-40"
         data-visible={visible}
       >
         <div className="relative">

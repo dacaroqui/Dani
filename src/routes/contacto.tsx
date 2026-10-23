@@ -24,7 +24,7 @@ function ContactoPage() {
           title="Si algo te incomodó un poco, probablemente sea buena señal."
           lede="Una conversación de 30 minutos, sin guion y sin venta. O un correo."
         />
-        <div className="mx-auto grid max-w-[1400px] gap-5 px-5 md:grid-cols-2 md:px-10">
+        <div className="relative z-20 mx-auto grid max-w-[1400px] gap-5 px-5 md:grid-cols-2 md:px-10">
           <a href="mailto:hola@danijimenez.com" className={cardCls}>
             <p className="eyebrow">Escribir</p>
             <p className="mt-4 text-xl transition-colors group-hover:text-brand-violet">
