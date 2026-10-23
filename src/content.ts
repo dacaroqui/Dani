@@ -27,6 +27,7 @@ export type Product = {
   body: string;
   to?: "/test-deformado" | "/test-ingles";
   art?: string;
+  fullTitle?: string;
 };
 
 export const englishProducts: Product[] = [
@@ -57,7 +58,8 @@ export const englishProducts: Product[] = [
   {
     id: "en-being",
     line: "en",
-    title: "Business English Interactions in Groups (BEING)",
+    title: "BEING",
+    fullTitle: "Business English Interactions in Groups",
     lede: "Inglés de negocio practicado en grupo, en interacción real.",
     body: "El inglés de negocio se sostiene en grupo: turnos, desacuerdos y la capacidad de intervenir sin traducir primero. BEING es esa práctica, en sala.",
     art: "/cards/card_eng_being.webp",
@@ -100,7 +102,8 @@ export const interaccionProducts: Product[] = [
   {
     id: "ix-lideres",
     line: "ix",
-    title: "Secretos de la Educación Experiencial en Interacciones Grupales (SEEING)",
+    title: "SEEING",
+    fullTitle: "Secretos de la Educación Experiencial en Interacciones Grupales",
     lede: "La experiencia como maestra, aplicada a grupos.",
     body: "Un recorrido para quien facilita grupos: leer la interacción, decidir con criterio e intervenir — o no — cuando el equipo se sale del plan.",
     art: "/cards/card_imv_seeing.webp",
@@ -467,7 +470,7 @@ export const figures = [
 
 // Home nueva: los dos caminos. Los nombres y etiquetas identifican cada
 // línea sin depender del color.
-export type CaminoProducto = { nombre: string; lede: string; art: string };
+export type CaminoProducto = { nombre: string; lede: string; art: string; fullTitle?: string };
 
 export type Camino = {
   id: "en" | "ix";
@@ -510,7 +513,8 @@ export const caminos: Camino[] = [
         art: "/cards/card_imv_flow.webp",
       },
       {
-        nombre: "Secretos de la Educación Experiencial en Interacciones Grupales (SEEING)",
+        nombre: "SEEING",
+        fullTitle: "Secretos de la Educación Experiencial en Interacciones Grupales",
         lede: "La experiencia como maestra, aplicada a grupos.",
         art: "/cards/card_imv_seeing.webp",
       },
@@ -542,7 +546,8 @@ export const caminos: Camino[] = [
         art: "/cards/card_eng_presentations.webp",
       },
       {
-        nombre: "Business English Interactions in Groups (BEING)",
+        nombre: "BEING",
+        fullTitle: "Business English Interactions in Groups",
         lede: "Inglés de negocio practicado en grupo, en interacción real.",
         art: "/cards/card_eng_being.webp",
       },

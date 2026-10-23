@@ -9,6 +9,7 @@ import {
 } from "@/components/home/brand/modular";
 import { ShiftBand } from "@/components/home/brand/shift-band";
 import { CardArt } from "@/components/site/card-art";
+import { SiglaInfo } from "@/components/site/sigla-info";
 import { ToolTile } from "@/components/site/tool-tile";
 import { cn } from "@/lib/utils";
 
@@ -100,22 +101,24 @@ export function Camino({ camino }: { camino: CaminoData }) {
                 <Link
                   to={camino.lineTo}
                   className={cn(
-                    "grain group relative flex h-[22rem] flex-col overflow-hidden rounded-2xl p-6 outline-none transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] focus-visible:z-10 focus-visible:scale-[1.03] sm:h-[24rem] md:p-7 xl:h-[26rem]",
+                    "grain group relative flex h-[22rem] flex-col rounded-2xl p-6 outline-none transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] focus-visible:z-10 focus-visible:scale-[1.03] sm:h-[24rem] md:p-7 xl:h-[26rem]",
                     (en ? TEXT_EN : TEXT_IX)[i % 4],
                   )}
                 >
-                  {en ? (
-                    <OndaCardTile
-                      family={ONDA_PALETTE[i % 4] ?? "mint"}
-                      className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:translate-x-[7%] group-focus-visible:translate-x-[7%]"
-                    />
-                  ) : (
-                    <ModularCardTile
-                      family={modularCardFamily(i)}
-                      crest={modularCardCrest(i)}
-                      className="absolute inset-0 h-full w-full"
-                    />
-                  )}
+                  <div className="absolute inset-0 overflow-hidden rounded-2xl">
+                    {en ? (
+                      <OndaCardTile
+                        family={ONDA_PALETTE[i % 4] ?? "mint"}
+                        className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:translate-x-[7%] group-focus-visible:translate-x-[7%]"
+                      />
+                    ) : (
+                      <ModularCardTile
+                        family={modularCardFamily(i)}
+                        crest={modularCardCrest(i)}
+                        className="absolute inset-0 h-full w-full"
+                      />
+                    )}
+                  </div>
                   <div
                     aria-hidden
                     className="absolute inset-0 bg-brand-ink/0 transition-colors duration-500 group-hover:bg-brand-ink/15 group-focus-visible:bg-brand-ink/15"
@@ -129,8 +132,17 @@ export function Camino({ camino }: { camino: CaminoData }) {
                   <div className="relative z-[1] mx-auto mt-10 aspect-square w-[62%] max-w-[11rem] overflow-hidden rounded-xl bg-brand-paper ring-1 ring-brand-ink/12">
                     <CardArt src={p.art} />
                   </div>
-                  <div className="relative mt-auto min-h-[6.25rem] w-full">
-                    <h3 className="font-titulo min-h-[3.25rem] text-xl leading-snug">{p.nombre}</h3>
+                  <div className="relative z-[3] mt-auto min-h-[6.25rem] w-full">
+                    <h3 className="font-titulo flex min-h-[3.25rem] items-center justify-between gap-3 text-xl leading-snug">
+                      <span>{p.nombre}</span>
+                      {p.fullTitle ? (
+                        <SiglaInfo
+                          sigla={p.nombre}
+                          fullTitle={p.fullTitle}
+                          tone={en ? "green" : "violet"}
+                        />
+                      ) : null}
+                    </h3>
                     <p className="mt-2 min-h-[2.5rem] text-sm leading-relaxed opacity-90">{p.lede}</p>
                   </div>
                 </Link>

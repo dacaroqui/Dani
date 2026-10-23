@@ -7,6 +7,7 @@ import {
   modularCardFamily,
 } from "@/components/home/brand/modular";
 import { CardArt } from "@/components/site/card-art";
+import { SiglaInfo } from "@/components/site/sigla-info";
 import { englishProducts, interaccionProducts, type Product, type ProductLine } from "@/content";
 import { useKeepInView } from "@/hooks/use-keep-in-view";
 import { cn } from "@/lib/utils";
@@ -50,7 +51,7 @@ function ProductTile({
   useKeepInView(ref, open);
   const en = product.line === "en";
   const tileClass = cn(
-    "grain group relative flex w-full flex-col overflow-hidden rounded-2xl p-6 text-left outline-none transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] focus-visible:z-10 focus-visible:scale-[1.03] md:p-7",
+    "grain group relative flex w-full flex-col rounded-2xl p-6 text-left outline-none transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] focus-visible:z-10 focus-visible:scale-[1.03] md:p-7",
     product.art
       ? "h-[22rem] sm:h-[24rem] xl:h-[26rem]"
       : "h-44 justify-end sm:h-60 xl:h-72",
@@ -59,18 +60,20 @@ function ProductTile({
   const cue = product.to ? "Hacer el test" : open ? "Cerrar" : "Ver más";
   const inner = (
     <>
-      {en ? (
-        <OndaCardTile
-          family={ONDA_PALETTE[index % 4] ?? "mint"}
-          className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:translate-x-[7%] group-focus-visible:translate-x-[7%]"
-        />
-      ) : (
-        <ModularCardTile
-          family={modularCardFamily(index)}
-          crest={modularCardCrest(index)}
-          className="absolute inset-0 h-full w-full"
-        />
-      )}
+      <div className="absolute inset-0 overflow-hidden rounded-2xl">
+        {en ? (
+          <OndaCardTile
+            family={ONDA_PALETTE[index % 4] ?? "mint"}
+            className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:translate-x-[7%] group-focus-visible:translate-x-[7%]"
+          />
+        ) : (
+          <ModularCardTile
+            family={modularCardFamily(index)}
+            crest={modularCardCrest(index)}
+            className="absolute inset-0 h-full w-full"
+          />
+        )}
+      </div>
       <div
         aria-hidden
         className="absolute inset-0 bg-brand-ink/0 transition-colors duration-500 group-hover:bg-brand-ink/15 group-focus-visible:bg-brand-ink/15"
@@ -86,8 +89,17 @@ function ProductTile({
           <CardArt src={product.art} />
         </div>
       ) : null}
-      <div className="relative mt-auto min-h-[6.25rem] w-full">
-        <h3 className="font-titulo min-h-[3.25rem] text-xl leading-snug">{product.title}</h3>
+      <div className="relative z-[3] mt-auto min-h-[6.25rem] w-full">
+        <h3 className="font-titulo flex min-h-[3.25rem] items-center justify-between gap-3 text-xl leading-snug">
+          <span>{product.title}</span>
+          {product.fullTitle ? (
+            <SiglaInfo
+              sigla={product.title}
+              fullTitle={product.fullTitle}
+              tone={en ? "green" : "violet"}
+            />
+          ) : null}
+        </h3>
         <p className="mt-2 min-h-[2.5rem] text-sm leading-relaxed opacity-90">{product.lede}</p>
       </div>
     </>
