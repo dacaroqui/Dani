@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { BRAND } from "@/lib/brand";
 import {
   buildEdgeMesh,
+  buildFieldMesh,
   buildSparseMesh,
   cursorPush,
   followActivity,
@@ -11,16 +12,13 @@ import { cn } from "@/lib/utils";
 
 type Variant = "hero" | "thread" | "band" | "edge";
 type Tone = "paper" | "green" | "gradient";
+type Surface = "paper" | "lavender" | "mint" | "green" | "field";
 
-const REST_LINE = 0.12;
-const REST_NODE = 0.16;
-const NEAR_LINE = 0.26;
-const NEAR_NODE = 0.28;
-const HALO_PX = 140;
+const HALO_PX = 160;
 
 /**
- * Constelación whisper: 7–15 punticos y líneas de pelo. Nunca rellena
- * polígonos. El color se adapta solo en el halo del cursor.
+ * Constelación whisper: 12–16 punticos y líneas de pelo. Nunca rellena
+ * polígonos. El color se lee de la superficie bajo cada nodo.
  */
 export function GeometricMesh({
   className,
@@ -42,7 +40,12 @@ export function GeometricMesh({
     if (!ctx) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const graph = variant === "edge" ? buildEdgeMesh() : buildSparseMesh();
+    const graph =
+      variant === "edge"
+        ? buildEdgeMesh()
+        : tone === "green"
+          ? buildFieldMesh()
+          : buildSparseMesh();
     const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, activity: 0, last: 0 };
     let raf = 0;
     let running = true;
@@ -78,7 +81,7 @@ export function GeometricMesh({
       mouse.y += (mouse.ty - mouse.y) * 0.12;
       ctx.clearRect(0, 0, w, h);
 
-      const halo = readHalo(wrap, mouse.x, mouse.y, tone);
+      const surfaces = readSurfaces(wrap);
       const pts = graph.nodes.map((n) => {
         const drift = reduced ? { dx: 0, dy: 0 } : nodeDrift(t, n.phase, 0.008);
         const push = reduced
@@ -87,19 +90,19 @@ export function GeometricMesh({
         const x = (n.x + drift.dx + push.dx) * w;
         const y = (n.y + drift.dy + push.dy) * h;
         const distPx = Math.hypot(x - mouse.x * w, y - mouse.y * h);
-        return { x, y, hue: n.hue, near: push.w, close: distPx < HALO_PX };
+        const surface = hitSurface(surfaces, wrap, x, y, tone, x / w);
+        return { x, y, hue: n.hue, near: distPx < HALO_PX, surface };
       });
 
-      ctx.lineWidth = 0.7;
       ctx.lineCap = "round";
       for (const [ia, ib] of graph.edges) {
         const a = pts[ia];
         const b = pts[ib];
         if (!a || !b) continue;
-        const hot = a.close || b.close;
-        const color = hot ? halo : BRAND.violet;
-        const alpha = hot ? NEAR_LINE : REST_LINE;
-        ctx.strokeStyle = hexAlpha(color, alpha);
+        const mid = hitSurface(surfaces, wrap, (a.x + b.x) / 2, (a.y + b.y) / 2, tone, (a.x + b.x) / (2 * w));
+        const ink = surfaceInk(mid, a.near || b.near);
+        ctx.lineWidth = ink.lineW;
+        ctx.strokeStyle = hexAlpha(ink.stroke, ink.lineA);
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
@@ -107,10 +110,20 @@ export function GeometricMesh({
       }
 
       for (const p of pts) {
-        const color = p.close ? halo : restNode(p.hue);
-        ctx.fillStyle = hexAlpha(color, p.close ? NEAR_NODE : REST_NODE);
+        const ink = surfaceInk(p.surface, p.near);
+        if (ink.glow && p.hue % 3 === 0) {
+          ctx.save();
+          ctx.fillStyle = hexAlpha(ink.fill, 0.14);
+          ctx.shadowColor = hexAlpha(ink.fill, 0.4);
+          ctx.shadowBlur = 16;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.fillStyle = hexAlpha(p.near && ink.hi ? ink.hi : ink.fill, ink.nodeA);
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.close ? 2.3 : 1.8, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, ink.nodeR, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -142,40 +155,121 @@ export function GeometricMesh({
   );
 }
 
-function restNode(hue: number) {
-  const colors = [BRAND.violet, BRAND.lavender, BRAND.green, BRAND.mint] as const;
-  return colors[hue % colors.length] ?? BRAND.violet;
+function surfaceInk(surface: Surface, near: boolean) {
+  switch (surface) {
+    case "paper":
+      return {
+        stroke: BRAND.violet,
+        fill: BRAND.violet,
+        hi: near ? BRAND.green : null,
+        lineA: near ? 0.55 : 0.25,
+        nodeA: near ? 0.58 : 0.44,
+        lineW: 0.85,
+        nodeR: near ? 2.6 : 2.2,
+        glow: false,
+      };
+    case "lavender":
+      return {
+        stroke: near ? "#4A3F78" : BRAND.violet,
+        fill: near ? "#4A3F78" : BRAND.violet,
+        hi: near ? BRAND.mint : BRAND.paper,
+        lineA: near ? 0.52 : 0.42,
+        nodeA: near ? 0.55 : 0.46,
+        lineW: 0.9,
+        nodeR: near ? 2.8 : 2.3,
+        glow: false,
+      };
+    case "mint":
+      return {
+        stroke: BRAND.green,
+        fill: BRAND.green,
+        hi: null,
+        lineA: near ? 0.52 : 0.4,
+        nodeA: near ? 0.55 : 0.45,
+        lineW: 0.9,
+        nodeR: near ? 2.8 : 2.3,
+        glow: false,
+      };
+    case "green":
+      return {
+        stroke: BRAND.mint,
+        fill: BRAND.mint,
+        hi: BRAND.paper,
+        lineA: near ? 0.58 : 0.48,
+        nodeA: near ? 0.6 : 0.5,
+        lineW: 0.95,
+        nodeR: near ? 2.9 : 2.4,
+        glow: false,
+      };
+    case "field":
+      return {
+        stroke: near ? "#B5ACE8" : BRAND.lavender,
+        fill: near ? "#B5ACE8" : BRAND.lavender,
+        hi: BRAND.paper,
+        lineA: near ? 0.74 : 0.48,
+        nodeA: near ? 0.78 : 0.5,
+        lineW: 1,
+        nodeR: near ? 3.4 : 2.6,
+        glow: true,
+      };
+    default: {
+      const _n: never = surface;
+      return _n;
+    }
+  }
 }
 
-function readHalo(wrap: HTMLElement, mx: number, my: number, tone: Tone) {
+type SurfaceHit = { r: DOMRect; name: Surface };
+
+function readSurfaces(wrap: HTMLElement): SurfaceHit[] {
   const host = wrap.parentElement ?? wrap;
-  const wr = wrap.getBoundingClientRect();
-  const px = wr.left + mx * wr.width;
-  const py = wr.top + my * wr.height;
+  const hits: SurfaceHit[] = [];
   for (const el of host.querySelectorAll("[data-mesh-surface]")) {
-    const r = el.getBoundingClientRect();
-    if (px < r.left || px > r.right || py < r.top || py > r.bottom) continue;
-    const surface = el.getAttribute("data-mesh-surface");
-    switch (surface) {
-      case "lavender":
-        return "#60568B";
-      case "mint":
-        return "#347356";
-      case "green":
-        return "#D1F1AE";
-      case "violet":
-        return "#9084DA";
-      default:
-        return BRAND.violet;
-    }
+    const raw = el.getAttribute("data-mesh-surface");
+    const name = asSurface(raw);
+    if (!name) continue;
+    hits.push({ r: el.getBoundingClientRect(), name });
+  }
+  return hits;
+}
+
+function asSurface(raw: string | null): Surface | null {
+  switch (raw) {
+    case "paper":
+    case "lavender":
+    case "mint":
+    case "green":
+    case "field":
+      return raw;
+    case "violet":
+      return "lavender";
+    default:
+      return null;
+  }
+}
+
+function hitSurface(
+  hits: SurfaceHit[],
+  wrap: HTMLElement,
+  x: number,
+  y: number,
+  tone: Tone,
+  nx: number,
+): Surface {
+  const wr = wrap.getBoundingClientRect();
+  const px = wr.left + x;
+  const py = wr.top + y;
+  for (const hit of hits) {
+    if (px < hit.r.left || px > hit.r.right || py < hit.r.top || py > hit.r.bottom) continue;
+    return hit.name;
   }
   switch (tone) {
     case "green":
-      return "#D1F1AE";
+      return "field";
     case "gradient":
-      return mx < 0.5 ? "#9084DA" : "#D1F1AE";
+      return nx < 0.5 ? "field" : "green";
     case "paper":
-      return BRAND.violet;
+      return "paper";
     default: {
       const _n: never = tone;
       return _n;

@@ -19,8 +19,8 @@ export function Cta() {
       aria-label="Hablemos"
       className="grain gradient-estado relative overflow-hidden text-brand-paper"
     >
-      <GeometricMesh variant="edge" tone="gradient" className="z-[1] top-auto h-[42%] bottom-0" />
-      <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-28 md:px-10 md:py-44">
+      <GeometricMesh variant="thread" tone="gradient" className="z-[31]" />
+      <div className="relative z-[32] mx-auto max-w-[1400px] px-5 py-28 md:px-10 md:py-44">
         <div className="reveal" data-visible={visible}>
           <DaniStar mono="#F2F2F2" className="mb-10 h-14 w-auto md:h-20" />
           <h2 className="font-titulo max-w-[16ch] text-[clamp(2.4rem,10.5vw,4.9rem)] leading-[1.02] text-balance">

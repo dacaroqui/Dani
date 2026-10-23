@@ -1,32 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 50 660 710" fill="none">
   <defs>
-    <linearGradient id="mintG" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="mintOrb" x1="0.18" y1="0.12" x2="0.86" y2="0.92">
       <stop offset="0" stop-color="#E8F8CE"/>
       <stop offset="1" stop-color="#D1F1AE"/>
     </linearGradient>
-    <linearGradient id="lavSail" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="lavSail" x1="0.15" y1="0.1" x2="0.85" y2="0.95">
       <stop offset="0" stop-color="#A89BE6"/>
       <stop offset="1" stop-color="#9084DA"/>
+    </linearGradient>
+    <linearGradient id="mintSail" x1="0.2" y1="0.05" x2="0.95" y2="0.9">
+      <stop offset="0" stop-color="#E8F8CE"/>
+      <stop offset="1" stop-color="#B7E07A"/>
     </linearGradient>
     <linearGradient id="hullL" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#6B62A0"/>
       <stop offset="1" stop-color="#60568B"/>
     </linearGradient>
     <linearGradient id="hullR" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#9D93E6"/>
-      <stop offset="1" stop-color="#7C70C8"/>
+      <stop offset="0" stop-color="#A89BE6"/>
+      <stop offset="1" stop-color="#9084DA"/>
     </linearGradient>
     <linearGradient id="waveMint" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#D1F1AE"/>
-      <stop offset="1" stop-color="#BFE68C"/>
+      <stop offset="1" stop-color="#B7E07A"/>
     </linearGradient>
     <linearGradient id="waveLav" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#9084DA"/>
-      <stop offset="1" stop-color="#7A70B4"/>
+      <stop offset="0" stop-color="#A89BE6"/>
+      <stop offset="1" stop-color="#9084DA"/>
     </linearGradient>
     <linearGradient id="waveGreen" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#347356"/>
-      <stop offset="1" stop-color="#2C624A"/>
+      <stop offset="0" stop-color="#2C624A"/>
+      <stop offset="1" stop-color="#24563F"/>
     </linearGradient>
     <filter id="grain" x="-8%" y="-8%" width="116%" height="116%">
       <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="5" stitchTiles="stitch"/>
@@ -38,17 +42,17 @@
     </filter>
   </defs>
   <g filter="url(#grain)">
-    <circle cx="214" cy="248" r="118" fill="url(#mintG)"/>
-    <polygon points="404,78 404,428 638,196" fill="url(#mintG)"/>
-    <polygon points="404,92 404,428 168,248" fill="url(#lavSail)"/>
-    <path d="M188 428 A 216 216 0 0 1 404 428 Z" fill="#60568B"/>
-    <rect x="390" y="72" width="28" height="368" fill="#347356"/>
-    <polygon points="638,168 710,168 710,248" fill="#347356"/>
-    <polygon points="638,268 698,268 698,318" fill="#347356"/>
-    <path d="M156 428 A 248 248 0 0 0 404 676 L 404 428 Z" fill="url(#hullL)"/>
-    <path d="M404 428 L 404 676 A 248 248 0 0 0 652 428 Z" fill="url(#hullR)"/>
-    <path d="M70 548 C 150 500 230 500 310 548 C 390 596 470 596 560 548 C 620 516 690 528 760 568 L 760 620 C 680 572 600 572 520 612 C 430 656 340 656 250 612 C 170 572 110 572 70 600 Z" fill="url(#waveMint)"/>
-    <path d="M40 600 C 130 556 230 556 320 600 C 410 644 500 644 600 600 C 670 572 730 580 800 616 L 800 680 C 720 636 640 636 550 676 C 450 720 350 720 250 676 C 160 636 90 636 40 660 Z" fill="url(#waveLav)"/>
-    <path d="M0 656 C 100 616 210 616 310 656 C 410 696 510 696 620 656 C 700 628 760 636 820 668 L 820 800 L 0 800 Z" fill="url(#waveGreen)"/>
+    <circle cx="214" cy="248" r="118" fill="url(#mintOrb)"/>
+    <polygon points="400,88 400,428 168,248" fill="url(#lavSail)"/>
+    <path d="M184 428 A 108 108 0 0 1 400 428 Z" fill="#60568B"/>
+    <polygon points="400,88 400,428 636,196" fill="url(#mintSail)"/>
+    <rect x="392" y="68" width="16" height="360" fill="#24563F"/>
+    <polygon points="636,168 710,168 710,246" fill="#24563F"/>
+    <polygon points="636,268 698,268 698,318" fill="#24563F"/>
+    <path d="M152 428 A 248 248 0 0 0 400 676 L 400 428 Z" fill="url(#hullL)"/>
+    <path d="M400 428 L 400 676 A 248 248 0 0 0 648 428 Z" fill="url(#hullR)"/>
+    <path d="M80 548 C 160 502 240 502 320 548 C 400 594 480 594 560 548 C 620 516 690 524 760 568 L 760 622 C 690 574 620 566 540 608 C 450 654 360 654 270 608 C 190 568 130 568 80 598 Z" fill="url(#waveMint)"/>
+    <path d="M70 598 C 155 554 245 554 330 598 C 415 642 505 642 600 598 C 668 570 730 578 790 616 L 790 672 C 720 628 650 620 560 662 C 460 708 360 708 260 662 C 175 622 115 622 70 650 Z" fill="url(#waveLav)"/>
+    <path d="M60 656 C 150 614 250 614 340 656 C 430 698 530 698 630 656 C 705 626 760 634 820 668 L 820 724 C 750 684 690 676 600 714 C 500 758 390 758 290 714 C 195 674 125 674 60 704 Z" fill="url(#waveGreen)"/>
   </g>
 </svg>

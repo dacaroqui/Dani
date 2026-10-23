@@ -1,6 +1,7 @@
 import {
   assignCluster,
   buildEdgeMesh,
+  buildFieldMesh,
   buildSparseMesh,
   buildTriMesh,
   cursorPush,
@@ -58,6 +59,13 @@ assert(sparse.edges.length < sparse.nodes.length * 2, "sparse stays airy");
 assert(
   sparse.nodes.every((n) => n.x >= 0 && n.x <= 1 && n.y >= 0 && n.y <= 1),
   "sparse nodes in unit square",
+);
+const field = buildFieldMesh();
+assert(field.nodes.length >= 12 && field.nodes.length <= 18, "field node count");
+assert(field.edges.length < field.nodes.length * 2, "field stays airy");
+assert(
+  field.nodes.filter((n) => n.x >= 0.5).length >= 8,
+  "field leans right so the headline stays clear",
 );
 const edge = buildEdgeMesh();
 assert(edge.nodes.length <= 8 && edge.edges.length >= 4, "edge mesh is a whisper");

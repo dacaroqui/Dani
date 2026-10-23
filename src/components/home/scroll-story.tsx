@@ -176,11 +176,11 @@ export function ScrollStory() {
           </div>
         </div>
 
-        <GeometricMesh variant="hero" className="z-[15]" />
+        <GeometricMesh variant="hero" className="z-[31]" />
 
         <div
           data-headline
-          className="absolute inset-x-5 bottom-[6%] z-20 md:left-[6%] md:max-w-[52%]"
+          className="absolute inset-x-5 bottom-[6%] z-[32] md:left-[6%] md:max-w-[52%]"
         >
           <h1 className="font-titulo text-brand-ink text-[clamp(2.9rem,13.5vw,6rem)] leading-[0.94]">
             <span className="block overflow-hidden">
@@ -207,7 +207,7 @@ export function ScrollStory() {
         <div
           data-bloque
           aria-hidden
-          className="surface-violet absolute inset-0 z-30"
+          className="surface-violet absolute inset-0 z-[40]"
           style={{ clipPath: "inset(100% 0% 0% 0%)" }}
         />
       </div>

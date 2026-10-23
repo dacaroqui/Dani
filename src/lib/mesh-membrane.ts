@@ -121,6 +121,58 @@ export function buildSparseMesh(): MeshGraph {
   return { nodes, edges, cols, rows };
 }
 
+/**
+ * Constelación para la banda verde de Cómo trabajo: 14 nodos con aire,
+ * sesgados a la derecha y abajo para no tapar el titular.
+ */
+export function buildFieldMesh(): MeshGraph {
+  const spots: Array<{ x: number; y: number; hue: number }> = [
+    { x: 0.44, y: 0.18, hue: 0 },
+    { x: 0.62, y: 0.14, hue: 1 },
+    { x: 0.80, y: 0.22, hue: 0 },
+    { x: 0.38, y: 0.40, hue: 2 },
+    { x: 0.56, y: 0.36, hue: 1 },
+    { x: 0.74, y: 0.44, hue: 0 },
+    { x: 0.90, y: 0.38, hue: 3 },
+    { x: 0.32, y: 0.64, hue: 1 },
+    { x: 0.50, y: 0.58, hue: 0 },
+    { x: 0.68, y: 0.70, hue: 2 },
+    { x: 0.86, y: 0.62, hue: 1 },
+    { x: 0.46, y: 0.82, hue: 3 },
+    { x: 0.72, y: 0.88, hue: 0 },
+    { x: 0.92, y: 0.80, hue: 2 },
+  ];
+  const nodes: MeshNode[] = spots.map((s, i) => ({
+    x: s.x,
+    y: s.y,
+    phase: ((i * 19) % 100) / 100,
+    hue: s.hue,
+  }));
+  const edges: [number, number][] = [
+    [0, 1],
+    [1, 2],
+    [0, 4],
+    [1, 4],
+    [2, 5],
+    [4, 5],
+    [5, 6],
+    [3, 4],
+    [3, 7],
+    [4, 8],
+    [5, 9],
+    [6, 10],
+    [7, 8],
+    [8, 9],
+    [9, 10],
+    [8, 11],
+    [9, 12],
+    [10, 13],
+    [11, 12],
+    [12, 13],
+  ];
+  return { nodes, edges, cols: 5, rows: 3 };
+}
+
 /** Pocos nodos arriba, para cabeceras de páginas limpias. */
 export function buildEdgeMesh(): MeshGraph {
   const nodes: MeshNode[] = [];
