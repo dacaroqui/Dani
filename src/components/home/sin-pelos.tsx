@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { gsapClient } from "@/lib/gsap";
 import { ModularScene } from "@/components/home/brand/modular";
+import { GeometricMesh } from "@/components/site/geometric-mesh";
 
 /**
  * La banda modular abre la sección como cabecera-divisoria (el modelo que
@@ -77,12 +78,14 @@ export function SinPelos() {
       aria-label="Sin pelos en la lengua"
       className="surface-violet relative overflow-hidden text-brand-paper"
     >
+      <GeometricMesh variant="page" tone="violet" className="z-[1]" />
       {/* Cabecera-divisoria: la composición modular, plana y a sangre. */}
-      <div className="grain relative h-[140px] md:h-[200px]" aria-hidden>
+      <div className="grain relative z-[2] h-[140px] md:h-[200px]" aria-hidden>
         <ModularScene className="absolute inset-0 h-full w-full" />
+        <GeometricMesh variant="band" tone="hero" className="z-[2]" />
       </div>
 
-      <div className="grain relative">
+      <div className="grain relative z-[2]">
         <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-28 md:px-10 md:py-44">
           <p className="text-[13px] font-semibold tracking-[0.28em] text-brand-mint uppercase">
             Sin pelos en la lengua

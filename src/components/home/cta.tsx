@@ -1,12 +1,11 @@
 import { useReveal } from "@/hooks/use-reveal";
 import { Link } from "@tanstack/react-router";
 import { DaniStar } from "@/components/home/brand/dani-star";
+import { GeometricMesh } from "@/components/site/geometric-mesh";
 
 /**
- * Cierre: el degradado de transición entre estados con grano — la
- * referencia maestra de textura y limpieza del sitio. La estrella Dani
- * como acento único (versión blanca sobre el degradado oscuro), la
- * invitación grande y el botón: cada elemento comunica.
+ * Cierre: degradado de transición con grano y una constelación que
+ * converge hacia el CTA. La estrella Dani queda como acento único.
  */
 export function Cta() {
   const { ref, visible } = useReveal<HTMLElement>(0.25);
@@ -18,6 +17,7 @@ export function Cta() {
       aria-label="Hablemos"
       className="grain gradient-estado relative overflow-hidden text-brand-paper"
     >
+      <GeometricMesh variant="converge" tone="gradient" className="z-[1]" />
       <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-28 md:px-10 md:py-44">
         <div className="reveal" data-visible={visible}>
           <DaniStar mono="#F2F2F2" className="mb-10 h-14 w-auto md:h-20" />
@@ -29,6 +29,7 @@ export function Cta() {
           </p>
           <Link
             to="/contacto"
+            data-mesh-origin
             className="group mt-12 inline-flex items-center gap-4 rounded-xl bg-brand-mint px-10 py-5 text-base font-bold tracking-[0.12em] text-brand-ink uppercase transition-transform duration-200 hover:-translate-y-1 hover:rotate-1"
           >
             Hablemos

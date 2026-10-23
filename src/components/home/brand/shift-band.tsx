@@ -51,7 +51,7 @@ export function ShiftBand({
       <div data-shift-to className="absolute inset-0">
         <ModularScene palette={to} animate={false} className="h-full w-full" />
       </div>
-      <GeometricMesh variant="band" className="z-[2] opacity-70" />
+      <GeometricMesh variant="band" tone="hero" className="z-[2]" />
     </div>
   );
 }
