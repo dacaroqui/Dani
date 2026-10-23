@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * (i) junto a SEEING / BEING: hover o foco abre el significado; el tap
+ * (i) pegado a SEEING / BEING: hover o foco abre el significado; el tap
  * lo fija sin navegar la card. Escape o clic fuera lo cierra.
  */
 export function SiglaInfo({
@@ -47,7 +47,7 @@ export function SiglaInfo({
   return (
     <span
       ref={wrapRef}
-      className="relative shrink-0"
+      className="relative z-20 inline-flex shrink-0"
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}
     >
@@ -65,9 +65,16 @@ export function SiglaInfo({
         onKeyDown={(e) => e.stopPropagation()}
         onFocus={() => setHovered(true)}
         onBlur={() => setHovered(false)}
-        className="-m-1.5 inline-flex min-h-9 min-w-9 items-center justify-center p-1.5"
+        className="inline-flex h-11 w-11 items-center justify-center"
       >
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-paper/18 font-titulo text-sm font-bold text-brand-paper ring-1 ring-brand-paper/45 transition-all hover:bg-brand-paper/30">
+        <span
+          className={cn(
+            "flex h-[26px] w-[26px] items-center justify-center rounded-full font-titulo text-[13px] font-bold transition-all",
+            open
+              ? "scale-105 bg-brand-mint text-brand-ink ring-2 ring-brand-paper"
+              : "bg-brand-paper/90 text-brand-ink shadow-sm ring-1 ring-brand-ink/15",
+          )}
+        >
           i
         </span>
       </button>
@@ -75,19 +82,19 @@ export function SiglaInfo({
         <span
           id={tipId}
           role="tooltip"
-          className="absolute right-0 bottom-full z-30 mb-2.5 w-[15.75rem] max-w-[calc(100vw-2rem)]"
+          className="absolute bottom-full left-0 z-30 mb-2.5 w-[14.25rem] max-w-[calc(100vw-2rem)] md:w-[15.75rem]"
         >
-          <span className="relative block rounded-xl bg-brand-paper px-3.5 py-3 text-left text-brand-ink shadow-[0_12px_32px_-8px_rgba(20,18,32,0.38)] ring-1 ring-brand-ink/15">
-            <span className={cn("mb-2 block h-0.5 w-8", bar)} />
+          <span className="relative block rounded-xl bg-brand-paper px-3.5 py-2.5 text-left text-brand-ink shadow-[0_12px_32px_-8px_rgba(20,18,32,0.38)] ring-1 ring-brand-ink/15 md:py-3">
+            <span className={cn("mb-1.5 block h-0.5 w-8 md:mb-2", bar)} />
             <span className={cn("block text-[10px] font-bold tracking-[0.2em] uppercase", label)}>
               Significado de la sigla
             </span>
-            <span className="mt-1.5 block text-xs leading-snug font-semibold md:text-[13px]">
+            <span className="mt-1 block text-xs leading-snug font-semibold md:mt-1.5 md:text-[13px]">
               {fullTitle}
             </span>
             <span
               aria-hidden
-              className="absolute right-4 -bottom-1.5 h-3 w-3 rotate-45 bg-brand-paper"
+              className="absolute bottom-[-6px] left-[18px] h-3 w-3 rotate-45 bg-brand-paper"
             />
           </span>
         </span>

@@ -51,89 +51,84 @@ function ProductTile({
   useKeepInView(ref, open);
   const en = product.line === "en";
   const tileClass = cn(
-    "grain group relative flex w-full flex-col rounded-2xl p-6 text-left outline-none transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] focus-visible:z-10 focus-visible:scale-[1.03] md:p-7",
+    "grain group relative flex w-full flex-col rounded-2xl p-6 text-left transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] has-[:focus-visible]:z-10 has-[:focus-visible]:scale-[1.03] md:p-7",
     product.art
       ? "h-[22rem] sm:h-[24rem] xl:h-[26rem]"
       : "h-44 justify-end sm:h-60 xl:h-72",
     (en ? TEXT_EN : TEXT_IX)[index % 4],
   );
   const cue = product.to ? "Hacer el test" : open ? "Cerrar" : "Ver más";
-  const inner = (
-    <>
-      <div className="absolute inset-0 overflow-hidden rounded-2xl">
-        {en ? (
-          <OndaCardTile
-            family={ONDA_PALETTE[index % 4] ?? "mint"}
-            className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:translate-x-[7%] group-focus-visible:translate-x-[7%]"
-          />
-        ) : (
-          <ModularCardTile
-            family={modularCardFamily(index)}
-            crest={modularCardCrest(index)}
-            className="absolute inset-0 h-full w-full"
-          />
-        )}
-      </div>
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-brand-ink/0 transition-colors duration-500 group-hover:bg-brand-ink/15 group-focus-visible:bg-brand-ink/15"
-      />
-      <span
-        aria-hidden
-        className="absolute top-5 right-5 z-[2] translate-y-1 bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
-      >
-        {cue} →
-      </span>
-      {product.art ? (
-        <div className="relative z-[1] mx-auto mt-10 aspect-square w-[62%] max-w-[11rem] overflow-hidden rounded-xl bg-brand-paper ring-1 ring-brand-ink/12">
-          <CardArt src={product.art} />
-        </div>
-      ) : null}
-      <div className="relative z-[3] mt-auto min-h-[6.25rem] w-full">
-        <h3 className="font-titulo flex min-h-[3.25rem] items-center justify-between gap-3 text-xl leading-snug">
-          <span>{product.title}</span>
-          {product.fullTitle ? (
-            <SiglaInfo
-              sigla={product.title}
-              fullTitle={product.fullTitle}
-              tone={en ? "green" : "violet"}
-            />
-          ) : null}
-        </h3>
-        <p className="mt-2 min-h-[2.5rem] text-sm leading-relaxed opacity-90">{product.lede}</p>
-      </div>
-    </>
-  );
-
-  if (product.to) {
-    return (
-      <Link to={product.to} className={tileClass}>
-        {inner}
-      </Link>
-    );
-  }
 
   return (
     <div>
       <div
         ref={ref}
-        role="button"
-        tabIndex={0}
-        aria-expanded={open}
-        aria-label={open ? `Cerrar ${product.title}` : `Ver más: ${product.title}`}
-        onClick={onToggle}
-        onKeyDown={(e) => {
-          if (e.key !== "Enter" && e.key !== " ") return;
-          if ((e.target as HTMLElement).closest("button")) return;
-          e.preventDefault();
-          onToggle();
-        }}
         className={tileClass}
         style={{ overflowAnchor: open ? "auto" : "none" }}
       >
-        {inner}
+        <div className="absolute inset-0 overflow-hidden rounded-2xl">
+          {en ? (
+            <OndaCardTile
+              family={ONDA_PALETTE[index % 4] ?? "mint"}
+              className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:translate-x-[7%] group-has-[:focus-visible]:translate-x-[7%]"
+            />
+          ) : (
+            <ModularCardTile
+              family={modularCardFamily(index)}
+              crest={modularCardCrest(index)}
+              className="absolute inset-0 h-full w-full"
+            />
+          )}
+        </div>
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-brand-ink/0 transition-colors duration-500 group-hover:bg-brand-ink/15 group-has-[:focus-visible]:bg-brand-ink/15"
+        />
+        {product.to ? (
+          <Link
+            to={product.to}
+            aria-label={`${cue}: ${product.title}`}
+            className="absolute inset-0 z-[1] rounded-2xl outline-none"
+          />
+        ) : (
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-label={open ? `Cerrar ${product.title}` : `Ver más: ${product.title}`}
+            onClick={onToggle}
+            className="absolute inset-0 z-[1] rounded-2xl outline-none"
+          />
+        )}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute top-5 right-5 z-[2] translate-y-1 bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
+        >
+          {cue} →
+        </span>
+        {product.art ? (
+          <div className="pointer-events-none relative z-[2] mx-auto mt-10 aspect-square w-[62%] max-w-[11rem] overflow-hidden rounded-xl bg-brand-paper ring-1 ring-brand-ink/12">
+            <CardArt src={product.art} />
+          </div>
+        ) : null}
+        <div className="pointer-events-none relative z-[3] mt-auto min-h-[6.25rem] w-full">
+          <h3 className="font-titulo flex min-h-[3.25rem] items-center text-xl leading-snug">
+            <span className="inline-flex items-center gap-2.5">
+              <span>{product.title}</span>
+              {product.fullTitle ? (
+                <span className="pointer-events-auto">
+                  <SiglaInfo
+                    sigla={product.title}
+                    fullTitle={product.fullTitle}
+                    tone={en ? "green" : "violet"}
+                  />
+                </span>
+              ) : null}
+            </span>
+          </h3>
+          <p className="mt-2 min-h-[2.5rem] text-sm leading-relaxed opacity-90">{product.lede}</p>
+        </div>
       </div>
-      {open ? (
+      {open && !product.to ? (
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
           {product.body}
         </p>
