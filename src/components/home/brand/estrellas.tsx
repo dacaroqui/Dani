@@ -39,15 +39,7 @@ export function EstrellasPanel({ className }: { className?: string | undefined }
           />
         ))}
       </svg>
-      {COLS.map((col) => (
-        <div
-          key={`mesh-${col.x}`}
-          data-mesh-surface={col.family}
-          className="absolute inset-y-0"
-          style={{ left: `${col.x}%`, width: `${col.w}%` }}
-        />
-      ))}
-      <GeometricMesh variant="band" tone="hero" />
+      <GeometricMesh variant="band" className="opacity-80" />
     </div>
   );
 }

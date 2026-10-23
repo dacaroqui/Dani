@@ -8,8 +8,7 @@ import { GeometricMesh } from "@/components/site/geometric-mesh";
 /**
  * Hero: columnas, bola verde y la estrella partida visible desde el
  * primer frame (con silueta blanca), como en e2674e0. Sin semicírculo
- * morado y sin cápsula suelta. La malla vive encima de las franjas
- * y cambia de color según la superficie.
+ * morado y sin cápsula suelta. La malla tenue queda detrás.
  *
  * 0. Intro: columnas, bola y titular.
  * 1. La bola se desplaza y se deforma a semicírculo.
@@ -138,27 +137,34 @@ export function ScrollStory() {
   return (
     <section ref={rootRef} aria-label="Moldear Interacciones Conscientes">
       <div className="grain relative h-svh overflow-hidden bg-brand-paper">
+        <GeometricMesh variant="hero" className="z-[5]" />
+
         <div aria-hidden className="absolute inset-0 z-10">
           <div
             data-col="0"
-            data-mesh-surface="lavender"
             className="surface-lavender absolute inset-y-0 left-[60%] w-[15%] md:left-[56%] md:w-[17%]"
           />
           <div
             data-col="1"
-            data-mesh-surface="mint"
             className="surface-mint absolute inset-y-0 left-[75%] w-[10%] md:left-[73%] md:w-[11%]"
           />
           <div
             data-col="2"
-            data-mesh-surface="green"
             className="surface-green absolute inset-y-0 left-[85%] w-[15%] md:left-[84%] md:w-[16%]"
           />
 
+          <div className="pointer-events-none absolute top-[13%] left-[56%] z-20 w-[26vw] md:top-[8%] md:left-[36%] md:w-[9vw] md:max-w-[120px]">
+            <svg viewBox="-50 -50 100 100" className="h-full w-full overflow-visible" aria-hidden>
+              <linearGradient id={starId} x1="-46" y1="46" x2="40" y2="-28" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#347356" />
+                <stop offset="1" stopColor="#D1F1AE" />
+              </linearGradient>
+              <DaniStarHalves gradId={starId} solidFill="#60568B" baseFill="#FFFFFF" />
+            </svg>
+          </div>
+
           <div
             data-circle
-            data-mesh-circle
-            data-mesh-surface="green"
             className="absolute top-[6%] left-[-6%] aspect-square w-[40vw] max-w-[220px] md:top-[7%] md:left-[-2%] md:w-[30vw] md:max-w-[400px]"
           >
             <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden>
@@ -166,18 +172,6 @@ export function ScrollStory() {
               <path ref={circlePathRef} d={ptsToPath(circle)} fill={`url(#${gradId})`} />
             </svg>
           </div>
-        </div>
-
-        <GeometricMesh variant="hero" tone="hero" className="z-[15]" />
-
-        <div className="pointer-events-none absolute top-[13%] left-[56%] z-[16] w-[26vw] md:top-[8%] md:left-[36%] md:w-[9vw] md:max-w-[120px]">
-          <svg viewBox="-50 -50 100 100" className="h-full w-full overflow-visible" aria-hidden>
-            <linearGradient id={starId} x1="-46" y1="46" x2="40" y2="-28" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#347356" />
-              <stop offset="1" stopColor="#D1F1AE" />
-            </linearGradient>
-            <DaniStarHalves gradId={starId} solidFill="#60568B" baseFill="#FFFFFF" />
-          </svg>
         </div>
 
         <div

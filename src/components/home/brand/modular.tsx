@@ -123,38 +123,12 @@ export function ModularScene({
     >
       <GreenGradientDefs id={gradId} />
       <FamilyGradientDefs idPrefix={famId} />
-      <rect
-        data-mod-col
-        data-mesh-surface={cols[0]}
-        x="0"
-        y="0"
-        width="55"
-        height="60"
-        fill={familyFill(famId, cols[0])}
-      />
-      <rect
-        data-mod-col
-        data-mesh-surface={cols[1]}
-        x="55"
-        y="0"
-        width="21"
-        height="60"
-        fill={familyFill(famId, cols[1])}
-      />
-      <rect
-        data-mod-col
-        data-mesh-surface={cols[2]}
-        x="76"
-        y="0"
-        width="44"
-        height="60"
-        fill={familyFill(famId, cols[2])}
-      />
+      <rect data-mod-col x="0" y="0" width="55" height="60" fill={familyFill(famId, cols[0])} />
+      <rect data-mod-col x="55" y="0" width="21" height="60" fill={familyFill(famId, cols[1])} />
+      <rect data-mod-col x="76" y="0" width="44" height="60" fill={familyFill(famId, cols[2])} />
       <circle
         data-mod-shape
         data-mod-breathe
-        data-mesh-circle
-        data-mesh-surface="green"
         cx="-4"
         cy="15"
         r="24"
@@ -163,8 +137,6 @@ export function ModularScene({
       />
       <circle
         data-mod-shape
-        data-mesh-circle
-        data-mesh-surface="paper"
         cx="102"
         cy="54"
         r="15"

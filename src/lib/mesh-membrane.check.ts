@@ -1,17 +1,11 @@
 import {
   assignCluster,
-  buildConvergeMesh,
-  buildRadiateMesh,
   buildTriMesh,
-  contrastForSurface,
   cursorPush,
   followActivity,
   gauss,
-  nearestNodeIndices,
   nodeDrift,
   smoothstep,
-  surfaceAtPoint,
-  toneToSurface,
 } from "./mesh-membrane.ts";
 
 function assert(cond: boolean, msg: string) {
@@ -60,70 +54,5 @@ const far = cursorPush(0.9, 0.9, 0.1, 0.1, 0.12, 0.05);
 assert(far.w < 0.01, "cursor push falls off far away");
 const near = cursorPush(0.12, 0.1, 0.1, 0.1, 0.12, 0.05);
 assert(near.w > 0.5 && Math.hypot(near.dx, near.dy) > 0, "cursor push near");
-
-assert(mesh.faces.length > 40, "tri mesh has faces");
-
-const paper = contrastForSurface("paper");
-assert(paper.lines.includes("#60568B") && paper.lineAlpha < 0.08, "paper stays quiet");
-const lavender = contrastForSurface("lavender");
-assert(lavender.lines.includes("#60568B") && lavender.lines.includes("#F2F2F2"), "lavender contrast");
-assert(lavender.lineAlpha > paper.lineAlpha * 4, "lavender louder than paper");
-const mint = contrastForSurface("mint");
-assert(mint.lines[0] === "#347356", "mint uses dark green");
-const green = contrastForSurface("green");
-assert(green.lines.includes("#D1F1AE"), "green uses mint lines");
-const violet = contrastForSurface("violet");
-assert(violet.lines.includes("#9084DA") && violet.lines.includes("#D1F1AE"), "violet uses lavender+mint");
-
-assert(toneToSurface("gradient", 0.2) === "violet", "gradient left");
-assert(toneToSurface("gradient", 0.8) === "green", "gradient right");
-assert(toneToSurface("hero", 0.9) === "paper", "hero fallback paper");
-
-const sampled = surfaceAtPoint(
-  0.7,
-  0.4,
-  [{ surface: "green", x: 0.15, y: 0.2, rx: 0.1, ry: 0.1 }],
-  [
-    { surface: "lavender", left: 0.56, right: 0.73, top: 0, bottom: 1 },
-    { surface: "mint", left: 0.73, right: 0.84, top: 0, bottom: 1 },
-    { surface: "green", left: 0.84, right: 1, top: 0, bottom: 1 },
-  ],
-  "paper",
-);
-assert(sampled === "lavender", "hero stripe sample");
-assert(
-  surfaceAtPoint(0.15, 0.2, [{ surface: "green", x: 0.15, y: 0.2, rx: 0.12, ry: 0.12 }], [], "paper") ===
-    "green",
-  "circle blob wins",
-);
-assert(surfaceAtPoint(0.2, 0.5, [], [], "paper") === "paper", "fallback paper");
-
-const rays = buildRadiateMesh(0.3, 0.4, 12, 6);
-assert(rays.nodes.length === 1 + 12 * 6, "radiate node count");
-assert(rays.edges.length > 80, "radiate has rays and rings");
-assert(
-  Math.hypot(rays.nodes[0]!.x - 0.3, rays.nodes[0]!.y - 0.4) < 1e-9,
-  "radiate center is origin",
-);
-
-const conv = buildConvergeMesh(0.2, 0.7, 8, 6);
-assert(conv.nodes.length === 8 * 6 + 1, "converge adds target");
-assert(
-  conv.edges.some(([i, j]) => i === conv.nodes.length - 1 || j === conv.nodes.length - 1),
-  "converge edges reach target",
-);
-
-const spoke = nearestNodeIndices(
-  [
-    { x: 0.5, y: 0.5 },
-    { x: 0.52, y: 0.51 },
-    { x: 0.9, y: 0.9 },
-  ],
-  0.5,
-  0.5,
-  2,
-  0.2,
-);
-assert(spoke.length === 2 && spoke[0] === 0, "nearest spokes");
 
 console.log("mesh-membrane ok");

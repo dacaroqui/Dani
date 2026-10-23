@@ -142,7 +142,7 @@ export function TestExperience() {
 
   return (
     <div className="relative">
-      <GeometricMesh variant="page" tone="paper" />
+      <GeometricMesh variant="thread" className="opacity-12" />
       {paso === "portada" ? <Portada onStart={empezar} /> : null}
       {paso === "pregunta" ? (
         <Pregunta
