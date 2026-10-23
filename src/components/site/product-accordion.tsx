@@ -47,7 +47,7 @@ function ProductTile({
   open: boolean;
   onToggle: () => void;
 }) {
-  const ref = useRef<HTMLButtonElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   useKeepInView(ref, open);
   const en = product.line === "en";
   const tileClass = cn(
@@ -115,16 +115,24 @@ function ProductTile({
 
   return (
     <div>
-      <button
+      <div
         ref={ref}
-        type="button"
+        role="button"
+        tabIndex={0}
         aria-expanded={open}
+        aria-label={open ? `Cerrar ${product.title}` : `Ver más: ${product.title}`}
         onClick={onToggle}
+        onKeyDown={(e) => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          if ((e.target as HTMLElement).closest("button")) return;
+          e.preventDefault();
+          onToggle();
+        }}
         className={tileClass}
         style={{ overflowAnchor: open ? "auto" : "none" }}
       >
         {inner}
-      </button>
+      </div>
       {open ? (
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
           {product.body}

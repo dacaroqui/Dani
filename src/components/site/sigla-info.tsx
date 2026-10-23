@@ -62,6 +62,7 @@ export function SiglaInfo({
           setPinned((v) => !v);
         }}
         onPointerDown={(e) => e.stopPropagation()}
+        onKeyDown={(e) => e.stopPropagation()}
         onFocus={() => setHovered(true)}
         onBlur={() => setHovered(false)}
         className="-m-1.5 inline-flex min-h-9 min-w-9 items-center justify-center p-1.5"
