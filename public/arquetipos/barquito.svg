@@ -37,18 +37,18 @@
       <feComposite in2="SourceGraphic" operator="in"/>
     </filter>
   </defs>
-  <rect width="800" height="800" fill="#F2F2F2"/>
-  <circle cx="214" cy="248" r="118" fill="url(#mintG)"/>
-  <polygon points="404,78 404,428 638,196" fill="url(#mintG)"/>
-  <polygon points="404,92 404,428 168,248" fill="url(#lavSail)"/>
-  <path d="M188 428 A 216 216 0 0 1 404 428 Z" fill="#60568B"/>
-  <rect x="390" y="72" width="28" height="368" fill="#347356"/>
-  <polygon points="638,168 710,168 710,248" fill="#347356"/>
-  <polygon points="638,268 698,268 698,318" fill="#347356"/>
-  <path d="M156 428 A 248 248 0 0 0 404 676 L 404 428 Z" fill="url(#hullL)"/>
-  <path d="M404 428 L 404 676 A 248 248 0 0 0 652 428 Z" fill="url(#hullR)"/>
-  <path d="M70 548 C 150 500 230 500 310 548 C 390 596 470 596 560 548 C 620 516 690 528 760 568 L 760 620 C 680 572 600 572 520 612 C 430 656 340 656 250 612 C 170 572 110 572 70 600 Z" fill="url(#waveMint)"/>
-  <path d="M40 600 C 130 556 230 556 320 600 C 410 644 500 644 600 600 C 670 572 730 580 800 616 L 800 680 C 720 636 640 636 550 676 C 450 720 350 720 250 676 C 160 636 90 636 40 660 Z" fill="url(#waveLav)"/>
-  <path d="M0 656 C 100 616 210 616 310 656 C 410 696 510 696 620 656 C 700 628 760 636 820 668 L 820 800 L 0 800 Z" fill="url(#waveGreen)"/>
-  <rect width="800" height="800" filter="url(#grain)" fill="#60568B" opacity="0.2"/>
+  <g filter="url(#grain)">
+    <circle cx="214" cy="248" r="118" fill="url(#mintG)"/>
+    <polygon points="404,78 404,428 638,196" fill="url(#mintG)"/>
+    <polygon points="404,92 404,428 168,248" fill="url(#lavSail)"/>
+    <path d="M188 428 A 216 216 0 0 1 404 428 Z" fill="#60568B"/>
+    <rect x="390" y="72" width="28" height="368" fill="#347356"/>
+    <polygon points="638,168 710,168 710,248" fill="#347356"/>
+    <polygon points="638,268 698,268 698,318" fill="#347356"/>
+    <path d="M156 428 A 248 248 0 0 0 404 676 L 404 428 Z" fill="url(#hullL)"/>
+    <path d="M404 428 L 404 676 A 248 248 0 0 0 652 428 Z" fill="url(#hullR)"/>
+    <path d="M70 548 C 150 500 230 500 310 548 C 390 596 470 596 560 548 C 620 516 690 528 760 568 L 760 620 C 680 572 600 572 520 612 C 430 656 340 656 250 612 C 170 572 110 572 70 600 Z" fill="url(#waveMint)"/>
+    <path d="M40 600 C 130 556 230 556 320 600 C 410 644 500 644 600 600 C 670 572 730 580 800 616 L 800 680 C 720 636 640 636 550 676 C 450 720 350 720 250 676 C 160 636 90 636 40 660 Z" fill="url(#waveLav)"/>
+    <path d="M0 656 C 100 616 210 616 310 656 C 410 696 510 696 620 656 C 700 628 760 636 820 668 L 820 800 L 0 800 Z" fill="url(#waveGreen)"/>
+  </g>
 </svg>
