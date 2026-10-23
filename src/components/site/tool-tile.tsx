@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ModularCardTile } from "@/components/home/brand/modular";
 import { CardArt } from "@/components/site/card-art";
+import { cn } from "@/lib/utils";
 
 /**
  * Acceso ancho a una herramienta jugable: la misma tesela de marca de las
@@ -29,11 +30,15 @@ export function ToolTile({
   return (
     <Link
       to={to}
-      className={`grain group relative flex h-52 flex-col justify-end overflow-hidden rounded-2xl p-7 text-brand-paper transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.02] md:h-64 md:p-9 ${className ?? ""}`}
+      className={cn(
+        "grain group relative flex flex-col justify-end overflow-hidden rounded-2xl p-7 text-brand-paper transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.02] md:h-64 md:p-9",
+        art ? "min-h-60 md:min-h-0" : "h-52 md:h-64",
+        className,
+      )}
     >
       <ModularCardTile family="green" crest="violet" className="absolute inset-0 h-full w-full" />
       {art ? (
-        <div className="pointer-events-none absolute top-2 right-3 aspect-square h-[78%] max-w-[42%] overflow-hidden rounded-2xl bg-brand-paper ring-1 ring-brand-ink/10 md:right-5 md:h-[84%]">
+        <div className="pointer-events-none absolute top-4 right-4 z-[1] size-28 overflow-hidden rounded-2xl bg-brand-paper ring-1 ring-brand-ink/10 md:top-2 md:right-5 md:size-auto md:aspect-square md:h-[84%] md:w-auto md:max-w-[38%]">
           <CardArt src={art} />
         </div>
       ) : null}
@@ -44,17 +49,18 @@ export function ToolTile({
       />
       <span
         aria-hidden
-        className="absolute top-5 right-5 translate-y-1 bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
+        className={cn(
+          "absolute top-5 z-[2] translate-y-1 bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80",
+          art ? "left-5 md:top-5 md:right-5 md:left-auto" : "right-5",
+        )}
       >
         {cue} →
       </span>
-      <p className="relative text-[13px] font-bold tracking-[0.28em] text-brand-mint uppercase">
-        {kicker}
-      </p>
-      <h2 className="font-titulo relative mt-2 text-2xl md:text-3xl">{title}</h2>
-      <p className="relative mt-2 max-w-xl text-sm leading-relaxed opacity-90 md:text-base">
-        {lede}
-      </p>
+      <div className={cn("relative z-[1]", art && "pr-[8.25rem] md:pr-[30%] md:max-w-none lg:max-w-xl")}>
+        <p className="text-[13px] font-bold tracking-[0.28em] text-brand-mint uppercase">{kicker}</p>
+        <h2 className="font-titulo mt-2 text-2xl md:text-3xl">{title}</h2>
+        <p className="mt-2 text-sm leading-relaxed opacity-90 md:text-base">{lede}</p>
+      </div>
     </Link>
   );
 }

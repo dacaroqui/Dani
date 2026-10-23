@@ -53,12 +53,75 @@ export type MeshNode = {
   hue: number;
 };
 
+export type MeshBokeh = {
+  x: number;
+  y: number;
+  r: number;
+  phase: number;
+  hue: number;
+};
+
 export type MeshGraph = {
   nodes: MeshNode[];
   edges: [number, number][];
+  triangles: [number, number, number][];
+  bokeh: MeshBokeh[];
   cols: number;
   rows: number;
 };
+
+/** Aristas únicas de triángulos cerrados [a,b] [b,c] [c,a]. */
+export function edgesFromTriangles(
+  triangles: Array<[number, number, number]>,
+  nodeCount: number,
+): [number, number][] {
+  const seen = new Set<string>();
+  const edges: [number, number][] = [];
+  const add = (a: number, b: number) => {
+    if (a === b || a < 0 || b < 0 || a >= nodeCount || b >= nodeCount) return;
+    const i = Math.min(a, b);
+    const j = Math.max(a, b);
+    const key = `${i}-${j}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    edges.push([i, j]);
+  };
+  for (const [a, b, c] of triangles) {
+    add(a, b);
+    add(b, c);
+    add(c, a);
+  }
+  return edges;
+}
+
+function constellation(
+  spots: Array<{ x: number; y: number; hue?: number }>,
+  triangles: Array<[number, number, number]>,
+  bokehSpots: Array<{ x: number; y: number; r: number; hue?: number }>,
+  cols: number,
+  rows: number,
+): MeshGraph {
+  const nodes: MeshNode[] = spots.map((s, i) => ({
+    x: s.x,
+    y: s.y,
+    phase: ((i * 19) % 100) / 100,
+    hue: s.hue ?? i % 5,
+  }));
+  return {
+    nodes,
+    edges: edgesFromTriangles(triangles, nodes.length),
+    triangles,
+    bokeh: bokehSpots.map((b, i) => ({
+      x: b.x,
+      y: b.y,
+      r: b.r,
+      phase: ((i * 23) % 100) / 100,
+      hue: b.hue ?? i % 2,
+    })),
+    cols,
+    rows,
+  };
+}
 
 /** Triangular lattice in 0..1 space. Odd rows are offset to form clean triangles. */
 export function buildTriMesh(cols: number, rows: number): MeshGraph {
@@ -88,112 +151,232 @@ export function buildTriMesh(cols: number, rows: number): MeshGraph {
       }
     }
   }
-  return { nodes, edges, cols, rows };
+  return { nodes, edges, triangles: [], bokeh: [], cols, rows };
 }
 
 /**
- * Constelación ultra-escasa: 15 nodos con mucho aire entre ellos y
- * solo aristas a vecinos inmediatos. Sin caras rellenas.
+ * Ola triangulada tipo `ref_malla_liviana`: 22 nodos, triángulos
+ * cerrados (nunca cajas a 90°) y bokeh suelto. Aire a la izquierda
+ * para el titular; la constelación vive a la derecha y abajo.
  */
 export function buildSparseMesh(): MeshGraph {
-  const cols = 5;
-  const rows = 3;
-  const nodes: MeshNode[] = [];
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const jitter = ((c * 13 + r * 29) % 7) / 220;
-      nodes.push({
-        x: 0.1 + (c / Math.max(1, cols - 1)) * 0.8 + (r % 2 ? 0.03 : -0.02) + jitter,
-        y: 0.14 + (r / Math.max(1, rows - 1)) * 0.7 + jitter * 0.6,
-        phase: ((c * 17 + r * 31) % 100) / 100,
-        hue: (c + r) % 5,
-      });
-    }
-  }
-  const edges: [number, number][] = [];
-  const idx = (c: number, r: number) => r * cols + c;
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      if (c + 1 < cols && (c + r) % 2 === 0) edges.push([idx(c, r), idx(c + 1, r)]);
-      if (r + 1 < rows && (c + r) % 2 === 1) edges.push([idx(c, r), idx(c, r + 1)]);
-    }
-  }
-  return { nodes, edges, cols, rows };
+  return constellation(
+    [
+      { x: 0.40, y: 0.30, hue: 0 },
+      { x: 0.52, y: 0.18, hue: 1 },
+      { x: 0.64, y: 0.28, hue: 0 },
+      { x: 0.76, y: 0.16, hue: 2 },
+      { x: 0.87, y: 0.26, hue: 1 },
+      { x: 0.97, y: 0.20, hue: 0 },
+      { x: 0.34, y: 0.48, hue: 2 },
+      { x: 0.47, y: 0.40, hue: 1 },
+      { x: 0.59, y: 0.52, hue: 0 },
+      { x: 0.71, y: 0.38, hue: 3 },
+      { x: 0.83, y: 0.48, hue: 1 },
+      { x: 0.95, y: 0.42, hue: 2 },
+      { x: 0.30, y: 0.70, hue: 1 },
+      { x: 0.43, y: 0.62, hue: 0 },
+      { x: 0.55, y: 0.76, hue: 2 },
+      { x: 0.68, y: 0.64, hue: 1 },
+      { x: 0.80, y: 0.78, hue: 0 },
+      { x: 0.92, y: 0.66, hue: 3 },
+      { x: 0.38, y: 0.88, hue: 0 },
+      { x: 0.62, y: 0.90, hue: 2 },
+      { x: 0.86, y: 0.92, hue: 1 },
+      { x: 0.98, y: 0.82, hue: 0 },
+    ],
+    [
+      [0, 1, 7],
+      [1, 2, 7],
+      [2, 7, 8],
+      [2, 3, 9],
+      [2, 8, 9],
+      [3, 4, 9],
+      [4, 9, 10],
+      [4, 5, 10],
+      [5, 10, 11],
+      [0, 6, 7],
+      [6, 7, 13],
+      [7, 8, 13],
+      [8, 13, 14],
+      [8, 9, 15],
+      [8, 14, 15],
+      [9, 10, 15],
+      [10, 15, 16],
+      [10, 11, 17],
+      [11, 16, 17],
+      [6, 12, 13],
+      [12, 13, 18],
+      [13, 14, 18],
+      [14, 18, 19],
+      [14, 15, 19],
+      [15, 16, 19],
+      [16, 19, 20],
+      [16, 17, 21],
+      [17, 20, 21],
+    ],
+    [
+      { x: 0.49, y: 0.30, r: 6.2, hue: 0 },
+      { x: 0.70, y: 0.26, r: 5.1, hue: 1 },
+      { x: 0.88, y: 0.36, r: 7.4, hue: 0 },
+      { x: 0.41, y: 0.54, r: 4.8, hue: 1 },
+      { x: 0.63, y: 0.46, r: 6.8, hue: 0 },
+      { x: 0.78, y: 0.58, r: 5.6, hue: 1 },
+      { x: 0.36, y: 0.78, r: 7.8, hue: 0 },
+      { x: 0.58, y: 0.68, r: 5.0, hue: 1 },
+      { x: 0.74, y: 0.84, r: 6.4, hue: 0 },
+      { x: 0.91, y: 0.78, r: 4.6, hue: 1 },
+    ],
+    6,
+    4,
+  );
 }
 
 /**
- * Constelación para la banda verde de Cómo trabajo: 14 nodos con aire,
- * sesgados a la derecha y abajo para no tapar el titular.
+ * Misma ola triangulada sobre el verde de Cómo trabajo: sesgada a la
+ * derecha para no tapar el titular, con bokeh lavanda suelto.
  */
 export function buildFieldMesh(): MeshGraph {
-  const spots: Array<{ x: number; y: number; hue: number }> = [
-    { x: 0.44, y: 0.18, hue: 0 },
-    { x: 0.62, y: 0.14, hue: 1 },
-    { x: 0.80, y: 0.22, hue: 0 },
-    { x: 0.38, y: 0.40, hue: 2 },
-    { x: 0.56, y: 0.36, hue: 1 },
-    { x: 0.74, y: 0.44, hue: 0 },
-    { x: 0.90, y: 0.38, hue: 3 },
-    { x: 0.32, y: 0.64, hue: 1 },
-    { x: 0.50, y: 0.58, hue: 0 },
-    { x: 0.68, y: 0.70, hue: 2 },
-    { x: 0.86, y: 0.62, hue: 1 },
-    { x: 0.46, y: 0.82, hue: 3 },
-    { x: 0.72, y: 0.88, hue: 0 },
-    { x: 0.92, y: 0.80, hue: 2 },
-  ];
-  const nodes: MeshNode[] = spots.map((s, i) => ({
-    x: s.x,
-    y: s.y,
-    phase: ((i * 19) % 100) / 100,
-    hue: s.hue,
-  }));
-  const edges: [number, number][] = [
-    [0, 1],
-    [1, 2],
-    [0, 4],
-    [1, 4],
-    [2, 5],
-    [4, 5],
-    [5, 6],
-    [3, 4],
-    [3, 7],
-    [4, 8],
-    [5, 9],
-    [6, 10],
-    [7, 8],
-    [8, 9],
-    [9, 10],
-    [8, 11],
-    [9, 12],
-    [10, 13],
-    [11, 12],
-    [12, 13],
-  ];
-  return { nodes, edges, cols: 5, rows: 3 };
+  return constellation(
+    [
+      { x: 0.46, y: 0.16, hue: 0 },
+      { x: 0.58, y: 0.10, hue: 1 },
+      { x: 0.70, y: 0.20, hue: 0 },
+      { x: 0.82, y: 0.12, hue: 2 },
+      { x: 0.93, y: 0.22, hue: 1 },
+      { x: 0.40, y: 0.36, hue: 2 },
+      { x: 0.54, y: 0.30, hue: 1 },
+      { x: 0.66, y: 0.40, hue: 0 },
+      { x: 0.78, y: 0.32, hue: 3 },
+      { x: 0.90, y: 0.40, hue: 1 },
+      { x: 0.38, y: 0.56, hue: 1 },
+      { x: 0.52, y: 0.50, hue: 0 },
+      { x: 0.64, y: 0.60, hue: 2 },
+      { x: 0.76, y: 0.52, hue: 1 },
+      { x: 0.88, y: 0.62, hue: 0 },
+      { x: 0.36, y: 0.76, hue: 0 },
+      { x: 0.50, y: 0.70, hue: 2 },
+      { x: 0.62, y: 0.82, hue: 1 },
+      { x: 0.74, y: 0.72, hue: 0 },
+      { x: 0.86, y: 0.84, hue: 3 },
+      { x: 0.48, y: 0.90, hue: 1 },
+      { x: 0.80, y: 0.92, hue: 0 },
+    ],
+    [
+      [0, 1, 6],
+      [1, 2, 6],
+      [2, 6, 7],
+      [2, 3, 8],
+      [2, 7, 8],
+      [3, 4, 8],
+      [4, 8, 9],
+      [0, 5, 6],
+      [5, 6, 11],
+      [6, 7, 11],
+      [7, 11, 12],
+      [7, 8, 13],
+      [7, 12, 13],
+      [8, 9, 13],
+      [9, 13, 14],
+      [5, 10, 11],
+      [10, 11, 16],
+      [11, 12, 16],
+      [12, 16, 17],
+      [12, 13, 18],
+      [12, 17, 18],
+      [13, 14, 18],
+      [14, 18, 19],
+      [10, 15, 16],
+      [15, 16, 20],
+      [16, 17, 20],
+      [17, 18, 21],
+      [18, 19, 21],
+    ],
+    [
+      { x: 0.56, y: 0.20, r: 6.6, hue: 0 },
+      { x: 0.78, y: 0.22, r: 5.2, hue: 1 },
+      { x: 0.48, y: 0.42, r: 7.2, hue: 0 },
+      { x: 0.70, y: 0.36, r: 4.8, hue: 1 },
+      { x: 0.86, y: 0.50, r: 6.0, hue: 0 },
+      { x: 0.44, y: 0.64, r: 5.4, hue: 1 },
+      { x: 0.60, y: 0.58, r: 7.6, hue: 0 },
+      { x: 0.76, y: 0.70, r: 5.0, hue: 1 },
+      { x: 0.52, y: 0.82, r: 6.8, hue: 0 },
+      { x: 0.84, y: 0.88, r: 4.7, hue: 1 },
+    ],
+    5,
+    5,
+  );
 }
 
-/** Pocos nodos arriba, para cabeceras de páginas limpias. */
+/**
+ * Constelación de cabecera (papel bajo el banner modular): ola a la
+ * derecha del titular, sin bajar al tablero de juego.
+ */
 export function buildEdgeMesh(): MeshGraph {
-  const nodes: MeshNode[] = [];
-  for (let i = 0; i < 7; i++) {
-    nodes.push({
-      x: 0.08 + (i / 6) * 0.84,
-      y: 0.1 + ((i % 3) * 0.07),
-      phase: (i * 19) / 100,
-      hue: i % 5,
-    });
-  }
-  const edges: [number, number][] = [
-    [0, 1],
-    [1, 2],
-    [2, 4],
-    [4, 5],
-    [5, 6],
-    [1, 3],
-    [3, 5],
-  ];
-  return { nodes, edges, cols: 7, rows: 1 };
+  return constellation(
+    [
+      { x: 0.42, y: 0.22, hue: 0 },
+      { x: 0.54, y: 0.16, hue: 1 },
+      { x: 0.66, y: 0.24, hue: 0 },
+      { x: 0.78, y: 0.15, hue: 2 },
+      { x: 0.88, y: 0.23, hue: 1 },
+      { x: 0.97, y: 0.18, hue: 0 },
+      { x: 0.38, y: 0.34, hue: 2 },
+      { x: 0.50, y: 0.30, hue: 1 },
+      { x: 0.62, y: 0.38, hue: 0 },
+      { x: 0.74, y: 0.29, hue: 3 },
+      { x: 0.85, y: 0.36, hue: 1 },
+      { x: 0.935, y: 0.33, hue: 2 },
+      { x: 0.44, y: 0.46, hue: 1 },
+      { x: 0.58, y: 0.50, hue: 0 },
+      { x: 0.70, y: 0.44, hue: 2 },
+      { x: 0.82, y: 0.50, hue: 1 },
+      { x: 0.905, y: 0.445, hue: 0 },
+      { x: 0.64, y: 0.58, hue: 3 },
+      { x: 0.86, y: 0.60, hue: 0 },
+      { x: 0.98, y: 0.54, hue: 1 },
+    ],
+    [
+      [0, 1, 7],
+      [1, 2, 7],
+      [2, 7, 8],
+      [2, 3, 9],
+      [2, 8, 9],
+      [3, 4, 9],
+      [4, 9, 10],
+      [4, 5, 10],
+      [5, 10, 11],
+      [0, 6, 7],
+      [6, 7, 12],
+      [7, 8, 12],
+      [8, 12, 13],
+      [8, 9, 14],
+      [8, 13, 14],
+      [9, 10, 14],
+      [10, 14, 15],
+      [10, 11, 16],
+      [11, 15, 16],
+      [13, 14, 17],
+      [14, 15, 17],
+      [15, 16, 18],
+      [15, 17, 18],
+      [16, 18, 19],
+    ],
+    [
+      { x: 0.52, y: 0.24, r: 5.8, hue: 0 },
+      { x: 0.72, y: 0.20, r: 6.4, hue: 1 },
+      { x: 0.90, y: 0.28, r: 4.9, hue: 0 },
+      { x: 0.46, y: 0.38, r: 7.0, hue: 1 },
+      { x: 0.68, y: 0.34, r: 5.3, hue: 0 },
+      { x: 0.84, y: 0.42, r: 6.1, hue: 1 },
+      { x: 0.56, y: 0.48, r: 4.6, hue: 0 },
+      { x: 0.76, y: 0.52, r: 7.4, hue: 1 },
+      { x: 0.92, y: 0.50, r: 5.5, hue: 0 },
+    ],
+    6,
+    4,
+  );
 }
 
 export function nodeDrift(t: number, phase: number, amp: number) {

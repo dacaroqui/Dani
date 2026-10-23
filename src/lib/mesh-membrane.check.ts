@@ -5,10 +5,12 @@ import {
   buildSparseMesh,
   buildTriMesh,
   cursorPush,
+  edgesFromTriangles,
   followActivity,
   gauss,
   nodeDrift,
   smoothstep,
+  type MeshGraph,
 } from "./mesh-membrane.ts";
 
 function assert(cond: boolean, msg: string) {
@@ -53,22 +55,42 @@ const d1 = nodeDrift(2.4, 0.2, 0.04);
 assert(d0.dx !== d1.dx || d0.dy !== d1.dy, "drift moves over time");
 assert(Math.hypot(d0.dx, d0.dy) <= 0.04 + 1e-9, "drift stays in amplitude");
 
+function assertPlexus(graph: MeshGraph, name: string, minNodes: number, maxNodes: number) {
+  assert(
+    graph.nodes.length >= minNodes && graph.nodes.length <= maxNodes,
+    `${name} node count`,
+  );
+  assert(graph.triangles.length >= 10, `${name} has closed triangles`);
+  assert(graph.bokeh.length >= 8 && graph.bokeh.length <= 12, `${name} bokeh count`);
+  assert(
+    graph.nodes.every((n) => n.x >= 0 && n.x <= 1 && n.y >= 0 && n.y <= 1),
+    `${name} nodes in unit square`,
+  );
+  const fromTris = edgesFromTriangles(graph.triangles, graph.nodes.length);
+  assert(fromTris.length === graph.edges.length, `${name} edges come from triangles`);
+  const axis = graph.edges.filter(([i, j]) => {
+    const a = graph.nodes[i];
+    const b = graph.nodes[j];
+    if (!a || !b) return true;
+    return Math.abs(a.x - b.x) < 0.012 || Math.abs(a.y - b.y) < 0.012;
+  });
+  assert(axis.length === 0, `${name} has no 90-degree staircase edges`);
+}
+
 const sparse = buildSparseMesh();
-assert(sparse.nodes.length >= 12 && sparse.nodes.length <= 18, "sparse node count");
-assert(sparse.edges.length < sparse.nodes.length * 2, "sparse stays airy");
-assert(
-  sparse.nodes.every((n) => n.x >= 0 && n.x <= 1 && n.y >= 0 && n.y <= 1),
-  "sparse nodes in unit square",
-);
+assertPlexus(sparse, "sparse", 18, 26);
 const field = buildFieldMesh();
-assert(field.nodes.length >= 12 && field.nodes.length <= 18, "field node count");
-assert(field.edges.length < field.nodes.length * 2, "field stays airy");
+assertPlexus(field, "field", 18, 26);
 assert(
   field.nodes.filter((n) => n.x >= 0.5).length >= 8,
   "field leans right so the headline stays clear",
 );
 const edge = buildEdgeMesh();
-assert(edge.nodes.length <= 8 && edge.edges.length >= 4, "edge mesh is a whisper");
+assertPlexus(edge, "edge", 18, 26);
+assert(
+  edge.nodes.every((n) => n.y <= 0.66),
+  "edge constellation stays in the header, off the board",
+);
 
 const far = cursorPush(0.9, 0.9, 0.1, 0.1, 0.12, 0.05);
 assert(far.w < 0.01, "cursor push falls off far away");

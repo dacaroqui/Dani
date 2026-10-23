@@ -9,6 +9,7 @@ import {
 } from "@/components/home/brand/modular";
 import { ShiftBand } from "@/components/home/brand/shift-band";
 import { CardArt } from "@/components/site/card-art";
+import { SiglaInfo } from "@/components/site/sigla-info";
 import { ToolTile } from "@/components/site/tool-tile";
 import { cn } from "@/lib/utils";
 
@@ -97,43 +98,62 @@ export function Camino({ camino }: { camino: CaminoData }) {
           <ul className="relative mt-16 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {camino.productos.map((p, i) => (
               <li key={p.nombre}>
-                <Link
-                  to={camino.lineTo}
+                <div
                   className={cn(
-                    "grain group relative flex h-[22rem] flex-col overflow-hidden rounded-2xl p-6 outline-none transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] focus-visible:z-10 focus-visible:scale-[1.03] sm:h-[24rem] md:p-7 xl:h-[26rem]",
+                    "grain group relative flex h-[22rem] flex-col rounded-2xl p-6 transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] has-[:focus-visible]:z-10 has-[:focus-visible]:scale-[1.03] sm:h-[24rem] md:p-7 xl:h-[26rem]",
                     (en ? TEXT_EN : TEXT_IX)[i % 4],
                   )}
                 >
-                  {en ? (
-                    <OndaCardTile
-                      family={ONDA_PALETTE[i % 4] ?? "mint"}
-                      className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:translate-x-[7%] group-focus-visible:translate-x-[7%]"
-                    />
-                  ) : (
-                    <ModularCardTile
-                      family={modularCardFamily(i)}
-                      crest={modularCardCrest(i)}
-                      className="absolute inset-0 h-full w-full"
-                    />
-                  )}
+                  <div className="absolute inset-0 overflow-hidden rounded-2xl">
+                    {en ? (
+                      <OndaCardTile
+                        family={ONDA_PALETTE[i % 4] ?? "mint"}
+                        className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:translate-x-[7%] group-has-[:focus-visible]:translate-x-[7%]"
+                      />
+                    ) : (
+                      <ModularCardTile
+                        family={modularCardFamily(i)}
+                        crest={modularCardCrest(i)}
+                        className="absolute inset-0 h-full w-full"
+                      />
+                    )}
+                  </div>
                   <div
                     aria-hidden
-                    className="absolute inset-0 bg-brand-ink/0 transition-colors duration-500 group-hover:bg-brand-ink/15 group-focus-visible:bg-brand-ink/15"
+                    className="absolute inset-0 bg-brand-ink/0 transition-colors duration-500 group-hover:bg-brand-ink/15 group-has-[:focus-visible]:bg-brand-ink/15"
+                  />
+                  <Link
+                    to={camino.lineTo}
+                    aria-label={`Ver más: ${p.nombre}`}
+                    className="absolute inset-0 z-[1] rounded-2xl outline-none"
                   />
                   <span
                     aria-hidden
-                    className="absolute top-5 right-5 z-[2] translate-y-1 bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
+                    className="pointer-events-none absolute top-5 right-5 z-[2] translate-y-1 bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
                   >
                     Ver más →
                   </span>
-                  <div className="relative z-[1] mx-auto mt-10 aspect-square w-[62%] max-w-[11rem] overflow-hidden rounded-xl bg-brand-paper ring-1 ring-brand-ink/12">
+                  <div className="pointer-events-none relative z-[2] mx-auto mt-10 aspect-square w-[62%] max-w-[11rem] overflow-hidden rounded-xl bg-brand-paper ring-1 ring-brand-ink/12">
                     <CardArt src={p.art} />
                   </div>
-                  <div className="relative mt-auto min-h-[6.25rem] w-full">
-                    <h3 className="font-titulo min-h-[3.25rem] text-xl leading-snug">{p.nombre}</h3>
+                  <div className="pointer-events-none relative z-[3] mt-auto min-h-[6.25rem] w-full">
+                    <h3 className="font-titulo flex min-h-[3.25rem] items-center text-xl leading-snug">
+                      <span className="inline-flex items-center gap-2.5">
+                        <span>{p.nombre}</span>
+                        {p.fullTitle ? (
+                          <span className="pointer-events-auto">
+                            <SiglaInfo
+                              sigla={p.nombre}
+                              fullTitle={p.fullTitle}
+                              tone={en ? "green" : "violet"}
+                            />
+                          </span>
+                        ) : null}
+                      </span>
+                    </h3>
                     <p className="mt-2 min-h-[2.5rem] text-sm leading-relaxed opacity-90">{p.lede}</p>
                   </div>
-                </Link>
+                </div>
               </li>
             ))}
           </ul>
