@@ -15,7 +15,7 @@ const lineMeta: Record<
   { kicker: string; title: string; to: "/ingles" | "/interacciones" }
 > = {
   en: { kicker: "English", title: "Inglés", to: "/ingles" },
-  ix: { kicker: "Interacciones", title: "Interacciones", to: "/interacciones" },
+  ix: { kicker: "Interacciones de Máximo Valor", title: "Interacciones de Máximo Valor", to: "/interacciones" },
 };
 
 // Tinta legible por tesela (AA), la misma regla que en la home: papel
@@ -48,6 +48,49 @@ function ProductTile({
   const ref = useRef<HTMLButtonElement>(null);
   useKeepInView(ref, open);
   const en = product.line === "en";
+  const tileClass = cn(
+    "grain group relative flex h-44 w-full flex-col justify-end overflow-hidden rounded-2xl p-6 text-left outline-none transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] focus-visible:z-10 focus-visible:scale-[1.03] sm:h-60 md:p-7 xl:h-72",
+    (en ? TEXT_EN : TEXT_IX)[index % 4],
+  );
+  const cue = product.to ? "Hacer el test" : open ? "Cerrar" : "Ver más";
+  const inner = (
+    <>
+      {en ? (
+        <OndaCardTile
+          family={ONDA_PALETTE[index % 4] ?? "mint"}
+          className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:translate-x-[7%] group-focus-visible:translate-x-[7%]"
+        />
+      ) : (
+        <ModularCardTile
+          family={modularCardFamily(index)}
+          crest={modularCardCrest(index)}
+          className="absolute inset-0 h-full w-full"
+        />
+      )}
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-brand-ink/0 transition-colors duration-500 group-hover:bg-brand-ink/15 group-focus-visible:bg-brand-ink/15"
+      />
+      <span
+        aria-hidden
+        className="absolute top-5 right-5 translate-y-1 bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
+      >
+        {cue} →
+      </span>
+      <div className="relative mt-auto min-h-[6.25rem] w-full">
+        <h3 className="font-titulo min-h-[3.25rem] text-xl leading-snug">{product.title}</h3>
+        <p className="mt-2 min-h-[2.5rem] text-sm leading-relaxed opacity-90">{product.lede}</p>
+      </div>
+    </>
+  );
+
+  if (product.to) {
+    return (
+      <Link to={product.to} className={tileClass}>
+        {inner}
+      </Link>
+    );
+  }
 
   return (
     <div>
@@ -56,37 +99,10 @@ function ProductTile({
         type="button"
         aria-expanded={open}
         onClick={onToggle}
-        className={cn(
-          "grain group relative flex h-44 w-full flex-col justify-end overflow-hidden rounded-2xl p-6 text-left transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] sm:h-60 md:p-7 xl:h-72",
-          (en ? TEXT_EN : TEXT_IX)[index % 4],
-        )}
+        className={tileClass}
         style={{ overflowAnchor: open ? "auto" : "none" }}
       >
-        {en ? (
-          <OndaCardTile
-            family={ONDA_PALETTE[index % 4] ?? "mint"}
-            className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:translate-x-[7%]"
-          />
-        ) : (
-          <ModularCardTile
-            family={modularCardFamily(index)}
-            crest={modularCardCrest(index)}
-            className="absolute inset-0 h-full w-full"
-          />
-        )}
-        {/* El degradado se intensifica en hover. */}
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-brand-ink/0 transition-colors duration-500 group-hover:bg-brand-ink/15"
-        />
-        <span
-          aria-hidden
-          className="absolute top-5 right-5 translate-y-1 rounded-full bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
-        >
-          {open ? "Cerrar" : "Ver más"} →
-        </span>
-        <h3 className="font-titulo relative text-xl leading-snug">{product.title}</h3>
-        <p className="relative mt-2 text-sm leading-relaxed opacity-90">{product.lede}</p>
+        {inner}
       </button>
       {open ? (
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">

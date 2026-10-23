@@ -1,41 +1,23 @@
 import { useEffect, useId, useMemo, useRef } from "react";
 import { gsapClient } from "@/lib/gsap";
 import { circlePts, morphPts, ptsToPath, semiPts, type Pt } from "@/lib/shape-morph";
-import { FAMILY } from "@/lib/brand";
 import { GreenGradientDefs } from "@/components/home/brand/modular";
-import {
-  DaniStarHalves,
-  GreenGradientDefs as StarGradientDefs,
-} from "@/components/home/brand/dani-star";
+import { DaniStarHalves } from "@/components/home/brand/dani-star";
+import { GeometricMesh } from "@/components/site/geometric-mesh";
 
 /**
- * Coreografía del hero sobre la composición modular aprobada. Una sola
- * línea de tiempo; cada elemento tiene un papel: la bola verde y el
- * semicírculo violeta se buscan, las columnas siempre suben — nacen
- * desde abajo al entrar y salen hacia arriba cediendo al bloque violeta
- * que engancha con Sin Pelos — y la estrella Dani es la marca del
- * cambio: aparece juntándose justo cuando la bola se transforma.
+ * Hero: columnas, bola verde y la estrella partida visible desde el
+ * primer frame (con silueta blanca), como en e2674e0. Sin semicírculo
+ * morado y sin cápsula suelta. La malla tenue queda detrás.
  *
- * 0. Intro (<2s): las columnas suben escalonadas desde abajo (en móvil
- *    ya asoman desde el primer frame), la bola y el semicírculo entran
- *    por los lados, la cápsula cae y el titular sube línea a línea.
- * 1. La bola se acerca al semicírculo.
- * 2. El semicírculo responde cambiando de orientación.
- * 3. La bola se deforma a semicírculo que le hace frente (momento
- *    aprobado: intacto); las mitades de la estrella se juntan sobre el
- *    fondo liso: el símbolo del cambio.
- * 4. Todo sube y cede: la estrella se parte como se juntó, las columnas
- *    suben escalonadas y se llevan la cápsula, el semicírculo y la bola.
- * 5. El bloque violeta sube desde abajo y engancha con Sin Pelos.
- *
- * Sin reduced-motion el marcado por defecto ya es la composición completa.
+ * 0. Intro: columnas, bola y titular.
+ * 1. La bola se desplaza y se deforma a semicírculo.
+ * 2. Las columnas y la estrella ceden hacia arriba.
+ * 3. El bloque violeta sube y engancha con Sin Pelos.
  */
 const N = 72;
 const BIG = { cx: 50, cy: 50, r: 44 };
 
-/** Semicírculo con el diámetro a la derecha y el arco mirando a la
- * izquierda: la mitad superior de semiPts girada 90° en sentido
- * antihorario. */
 function semiFacingLeftPts(cx: number, cy: number, r: number, n: number): Pt[] {
   return semiPts(cx, cy, r, n).map((p) => ({ x: cx + (p.y - cy), y: cy - (p.x - cx) }));
 }
@@ -45,8 +27,6 @@ export function ScrollStory() {
   const circlePathRef = useRef<SVGPathElement>(null);
   const gradId = useId().replace(/[:]/g, "");
   const starId = useId().replace(/[:]/g, "");
-  const violetGradId = useId().replace(/[:]/g, "");
-  const capsGradId = useId().replace(/[:]/g, "");
 
   const circle = useMemo(() => circlePts(BIG.cx, BIG.cy, BIG.r, N), []);
   const semiLeft = useMemo(() => semiFacingLeftPts(BIG.cx, BIG.cy, BIG.r, N), []);
@@ -64,32 +44,19 @@ export function ScrollStory() {
       };
 
       const offLeft = () => -Math.round(window.innerWidth * 0.8);
-      const offRight = () => Math.round(window.innerWidth * 0.8);
       const starSplit = () => Math.round(window.innerWidth * 0.06) + 56;
       const isMobile = () => window.innerWidth < 768;
 
-      // Estado previo a la intro: la composición final llega sola en < 2s.
-      // En móvil las columnas ya asoman dos tercios desde el primer frame:
-      // nunca una pantalla blanca que parezca carga incompleta.
-      gsap.set(q("[data-col]"), { yPercent: () => (isMobile() ? 30 : 101) });
+      gsap.set(q("[data-col]"), { yPercent: () => (isMobile() ? 18 : 22) });
       gsap.set(q("[data-circle]"), { x: offLeft, rotation: -40 });
-      gsap.set(q("[data-semi]"), { x: offRight, rotation: 28 });
-      gsap.set(q("[data-capsule]"), { y: -Math.round(window.innerHeight * 0.5), rotation: 24 });
       gsap.set(q("[data-word]"), { yPercent: 115 });
       gsap.set(q("[data-sub]"), { opacity: 0, y: 24 });
-      // La estrella espera su momento: aparece cuando la bola se
-      // transforma (es la marca del cambio), no como adorno suspendido.
-      gsap.set(q("[data-star-solid]"), { x: () => starSplit(), rotation: 12, opacity: 0 });
-      gsap.set(q("[data-star-grad]"), { x: () => -starSplit(), rotation: -12, opacity: 0 });
-      gsap.set(q("[data-star-base]"), { opacity: 0 });
+      gsap.set(q("[data-star-solid], [data-star-grad]"), { x: 0, rotation: 0, opacity: 1 });
+      gsap.set(q("[data-star-base]"), { opacity: 1 });
 
-      // Intro: las columnas suben escalonadas, los círculos entran, el
-      // titular y la frase.
       const intro = gsap.timeline({ defaults: { ease: "power1.out" } });
       intro.to(q("[data-col]"), { yPercent: 0, duration: 0.65, stagger: 0.09 }, 0.15);
       intro.to(q("[data-circle]"), { x: 0, rotation: 0, duration: 0.7 }, 0.45);
-      intro.to(q("[data-semi]"), { x: 0, rotation: 0, duration: 0.7 }, 0.6);
-      intro.to(q("[data-capsule]"), { y: 0, rotation: -7, duration: 0.6 }, 0.75);
       intro.to(
         q("[data-word]"),
         { yPercent: 0, duration: 0.5, stagger: 0.11, ease: "power2.out" },
@@ -97,7 +64,6 @@ export function ScrollStory() {
       );
       intro.to(q("[data-sub]"), { opacity: 1, y: 0, duration: 0.45 }, 1.05);
 
-      // Scrub: el progreso 0 es la composición completa. Fases encadenadas.
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
@@ -110,64 +76,42 @@ export function ScrollStory() {
         },
       });
 
-      // 1. La bola verde se acerca al semicírculo violeta.
       tl.fromTo(
         q("[data-circle]"),
         { x: 0 },
         { x: 64, duration: 0.6, ease: "power1.inOut", immediateRender: false },
         0.3,
       );
-      // 2. El semicírculo responde: cambia de orientación y se acerca.
-      tl.fromTo(
-        q("[data-semi]"),
-        { rotation: 0, x: 0 },
-        { rotation: -14, x: -28, duration: 0.7, ease: "power1.inOut", immediateRender: false },
-        0.9,
-      );
-      // 3. La bola se deforma a semicírculo que le hace frente — y ahí
-      // aparece la estrella: sus mitades se juntan como marca del cambio.
-      tl.to(morph, { t: 1, duration: 0.8, onUpdate: applyMorph }, 1.6);
-      tl.to(
-        q("[data-star-solid], [data-star-grad]"),
-        { x: 0, rotation: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
-        1.7,
-      );
-      tl.to(q("[data-star-base]"), { opacity: 1, duration: 0.45, ease: "power2.out" }, 1.7);
+      tl.to(morph, { t: 1, duration: 0.8, onUpdate: applyMorph }, 1.2);
 
-      // 4. Todo sube y cede: la estrella se parte como entró, las columnas
-      // suben escalonadas (su movimiento de siempre) y se llevan la
-      // cápsula, el semicírculo y la bola. El titular cede.
-      tl.to(q("[data-headline]"), { yPercent: -24, opacity: 0, duration: 0.7 }, 2.5);
-      tl.to(q("[data-star-base]"), { opacity: 0, duration: 0.4 }, 2.5);
-      tl.to(q("[data-star-solid]"), { x: () => starSplit(), opacity: 0, duration: 0.5 }, 2.5);
-      tl.to(q("[data-star-grad]"), { x: () => -starSplit(), opacity: 0, duration: 0.5 }, 2.55);
+      tl.to(q("[data-headline]"), { yPercent: -24, opacity: 0, duration: 0.7 }, 2.2);
+      tl.to(q("[data-star-base]"), { opacity: 0, duration: 0.4 }, 2.2);
+      tl.to(q("[data-star-solid]"), { x: () => starSplit(), opacity: 0, duration: 0.5 }, 2.2);
+      tl.to(q("[data-star-grad]"), { x: () => -starSplit(), opacity: 0, duration: 0.5 }, 2.25);
       tl.fromTo(
         q("[data-col='0']"),
         { yPercent: 0 },
         { yPercent: -110, duration: 0.9, immediateRender: false },
-        2.5,
+        2.2,
       );
       tl.fromTo(
         q("[data-col='1']"),
         { yPercent: 0 },
         { yPercent: -110, duration: 0.9, immediateRender: false },
-        2.62,
+        2.32,
       );
       tl.fromTo(
         q("[data-col='2']"),
         { yPercent: 0 },
         { yPercent: -110, duration: 0.9, immediateRender: false },
-        2.74,
+        2.44,
       );
-      tl.to(q("[data-capsule]"), { y: () => -window.innerHeight * 0.8, duration: 0.9 }, 2.6);
-      tl.to(q("[data-semi]"), { y: () => -window.innerHeight * 0.8, duration: 0.9 }, 2.7);
       tl.to(
         q("[data-circle]"),
         { y: () => -window.innerHeight * 0.8, duration: 0.9, ease: "power1.in" },
-        2.75,
+        2.4,
       );
 
-      // 5. El bloque violeta sube desde abajo y lo cubre todo.
       tl.fromTo(
         q("[data-bloque]"),
         { clipPath: "inset(100% 0% 0% 0%)" },
@@ -177,9 +121,9 @@ export function ScrollStory() {
           ease: "power2.inOut",
           immediateRender: false,
         },
-        3.6,
+        3.3,
       );
-      tl.to({}, { duration: 0.2 }, 4.5);
+      tl.to({}, { duration: 0.2 }, 4.2);
 
       return () => {
         intro.kill();
@@ -193,8 +137,8 @@ export function ScrollStory() {
   return (
     <section ref={rootRef} aria-label="Moldear Interacciones Conscientes">
       <div className="grain relative h-svh overflow-hidden bg-brand-paper">
-        {/* Retícula modular: tres columnas verticales de color, con su
-            degradado suave y el grano del sistema. */}
+        <GeometricMesh variant="hero" className="z-[5]" />
+
         <div aria-hidden className="absolute inset-0 z-10">
           <div
             data-col="0"
@@ -209,17 +153,16 @@ export function ScrollStory() {
             className="surface-green absolute inset-y-0 left-[85%] w-[15%] md:left-[84%] md:w-[16%]"
           />
 
-          {/* Estrella partida con silueta blanca, sobre el fondo liso.
-              En móvil va mayor y sobre las columnas, para que contraste. */}
           <div className="pointer-events-none absolute top-[13%] left-[56%] z-20 w-[26vw] md:top-[8%] md:left-[36%] md:w-[9vw] md:max-w-[120px]">
             <svg viewBox="-50 -50 100 100" className="h-full w-full overflow-visible" aria-hidden>
-              <StarGradientDefs id={starId} />
-              <DaniStarHalves gradId={starId} solidFill="#F2F2F2" baseFill="#FFFFFF" />
+              <linearGradient id={starId} x1="-46" y1="46" x2="40" y2="-28" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#347356" />
+                <stop offset="1" stopColor="#D1F1AE" />
+              </linearGradient>
+              <DaniStarHalves gradId={starId} solidFill="#60568B" baseFill="#FFFFFF" />
             </svg>
           </div>
 
-          {/* La bola: entra, se acerca y se deforma a semicírculo frente al
-              violeta (momento aprobado). */}
           <div
             data-circle
             className="absolute top-[6%] left-[-6%] aspect-square w-[40vw] max-w-[220px] md:top-[7%] md:left-[-2%] md:w-[30vw] md:max-w-[400px]"
@@ -229,38 +172,8 @@ export function ScrollStory() {
               <path ref={circlePathRef} d={ptsToPath(circle)} fill={`url(#${gradId})`} />
             </svg>
           </div>
-
-          {/* Semicírculo violeta: responde cambiando de orientación. */}
-          <div
-            data-semi
-            className="absolute top-[12%] left-[46%] aspect-square w-[32vw] max-w-[180px] md:top-[15%] md:left-[41%] md:w-[24vw] md:max-w-[330px]"
-          >
-            <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden>
-              <defs>
-                <linearGradient id={violetGradId} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor={FAMILY.violet.light} />
-                  <stop offset="0.5" stopColor={FAMILY.violet.base} />
-                  <stop offset="1" stopColor={FAMILY.violet.deep} />
-                </linearGradient>
-              </defs>
-              <path d="M 50 6 A 44 44 0 0 1 50 94 Z" fill={`url(#${violetGradId})`} />
-            </svg>
-          </div>
-
-          {/* Cápsula en degradado sobre la columna verde. */}
-          <div
-            data-capsule
-            className="absolute top-[5%] left-[80%] w-[11vw] max-w-[60px] md:top-[8%] md:w-[5.5vw] md:max-w-[84px]"
-            style={{ transform: "rotate(-7deg)" }}
-          >
-            <svg viewBox="0 0 40 100" className="h-full w-full" aria-hidden>
-              <GreenGradientDefs id={capsGradId} />
-              <rect x="4" y="4" width="32" height="92" rx="16" fill={`url(#${capsGradId})`} />
-            </svg>
-          </div>
         </div>
 
-        {/* Titular protagonista, sobre la zona de papel. */}
         <div
           data-headline
           className="absolute inset-x-5 bottom-[6%] z-20 md:left-[6%] md:max-w-[52%]"
@@ -287,7 +200,6 @@ export function ScrollStory() {
           </p>
         </div>
 
-        {/* El bloque que lo cubre todo: engancha con la sección violeta. */}
         <div
           data-bloque
           aria-hidden

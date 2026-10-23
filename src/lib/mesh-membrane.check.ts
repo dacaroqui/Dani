@@ -1,4 +1,12 @@
-import { assignCluster, followActivity, gauss, smoothstep } from "./mesh-membrane.ts";
+import {
+  assignCluster,
+  buildTriMesh,
+  cursorPush,
+  followActivity,
+  gauss,
+  nodeDrift,
+  smoothstep,
+} from "./mesh-membrane.ts";
 
 function assert(cond: boolean, msg: string) {
   if (!cond) throw new Error(msg);
@@ -24,5 +32,27 @@ assert(c.length === 6, "hero cluster size");
 assert(new Set(c).size === c.length, "cluster unique");
 const half = assignCluster(16, 12, 4, 9, true);
 assert(half.length === 4, "incomplete cluster");
+
+const mesh = buildTriMesh(8, 6);
+assert(mesh.nodes.length === 48, "tri mesh node count");
+assert(mesh.edges.length > 80, "tri mesh has triangle edges");
+assert(
+  mesh.edges.every(([i, j]) => i !== j && i >= 0 && j >= 0 && i < 48 && j < 48),
+  "edges in range",
+);
+assert(
+  mesh.nodes.every((n) => n.x >= 0 && n.x <= 1 && n.y >= 0 && n.y <= 1),
+  "nodes in unit square",
+);
+
+const d0 = nodeDrift(0, 0.2, 0.04);
+const d1 = nodeDrift(2.4, 0.2, 0.04);
+assert(d0.dx !== d1.dx || d0.dy !== d1.dy, "drift moves over time");
+assert(Math.hypot(d0.dx, d0.dy) <= 0.04 + 1e-9, "drift stays in amplitude");
+
+const far = cursorPush(0.9, 0.9, 0.1, 0.1, 0.12, 0.05);
+assert(far.w < 0.01, "cursor push falls off far away");
+const near = cursorPush(0.12, 0.1, 0.1, 0.1, 0.12, 0.05);
+assert(near.w > 0.5 && Math.hypot(near.dx, near.dy) > 0, "cursor push near");
 
 console.log("mesh-membrane ok");
