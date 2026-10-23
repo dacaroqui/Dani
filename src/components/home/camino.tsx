@@ -134,7 +134,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
                   >
                     Ver más →
                   </span>
-                  <div className="pointer-events-none relative z-[2] mx-auto mt-10 aspect-square w-[62%] max-w-[11rem] overflow-hidden rounded-xl bg-brand-paper ring-1 ring-brand-ink/12">
+                  <div className="pointer-events-none relative z-[2] mx-auto mt-8 flex aspect-square w-[48%] max-w-[8.25rem] items-center justify-center">
                     <CardArt src={p.art} />
                   </div>
                   <div className="pointer-events-none relative z-[3] mt-auto min-h-[6.25rem] w-full">

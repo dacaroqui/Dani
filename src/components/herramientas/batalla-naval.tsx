@@ -81,6 +81,10 @@ const CTA_PRINCIPAL =
   "group inline-flex items-center gap-3 rounded-xl bg-brand-mint px-8 py-4 text-sm font-bold tracking-[0.12em] text-brand-ink uppercase transition-transform duration-200 hover:-translate-y-1 hover:rotate-1 md:text-base";
 const CTA_SECUNDARIO =
   "inline-flex items-center rounded-xl border border-primary px-7 py-3.5 text-sm font-bold tracking-[0.12em] text-primary uppercase transition-colors hover:bg-primary/10 md:text-base";
+const CTA_BARRA =
+  "group inline-flex items-center gap-2 rounded-xl bg-brand-mint px-5 py-2.5 text-xs font-bold tracking-[0.12em] text-brand-ink uppercase transition-transform duration-200 hover:-translate-y-0.5 hover:rotate-1 md:text-sm";
+const CTA_BARRA_SEC =
+  "inline-flex items-center rounded-xl border border-primary px-4 py-2.5 text-xs font-bold tracking-[0.12em] text-primary uppercase transition-colors hover:bg-primary/10 md:text-sm";
 
 const MUESTRA =
   "flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] border md:h-8 md:w-8";
@@ -281,8 +285,8 @@ export function BatallaNaval() {
   return (
     <div className="relative z-20">
       {/* Controles de partida. */}
-      <div className="flex flex-wrap items-center gap-4">
-        <label className="flex items-center gap-3 text-base font-semibold md:text-lg">
+      <div className="flex flex-wrap items-center gap-3">
+        <label className="flex items-center gap-2 text-sm font-semibold md:text-base">
           Disparos por iteración:
           <input
             type="number"
@@ -293,10 +297,10 @@ export function BatallaNaval() {
               const v = Math.round(Number(e.target.value));
               if (Number.isFinite(v)) cambiarPorIteracion(v);
             }}
-            className="w-24 rounded-lg border border-primary/35 bg-brand-paper px-3 py-2.5 text-center font-titulo text-lg tabular-nums"
+            className="w-16 rounded-lg border border-primary/35 bg-brand-paper px-2 py-1.5 text-center font-titulo text-base tabular-nums"
           />
         </label>
-        <button type="button" onClick={pedirNuevoJuego} className={CTA_PRINCIPAL}>
+        <button type="button" onClick={pedirNuevoJuego} className={CTA_BARRA}>
           Empezar un juego nuevo
           <span
             aria-hidden
@@ -305,7 +309,7 @@ export function BatallaNaval() {
             →
           </span>
         </button>
-        <button type="button" onClick={() => setInstrucciones(true)} className={CTA_SECUNDARIO}>
+        <button type="button" onClick={() => setInstrucciones(true)} className={CTA_BARRA_SEC}>
           Instrucciones
         </button>
       </div>
@@ -326,7 +330,7 @@ export function BatallaNaval() {
         </div>
       ) : null}
 
-      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] items-start gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+      <div className="mt-4 grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
         {/* Panel: estadísticas y gráfica. */}
         <div className="order-2 min-w-0 lg:order-1">
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
@@ -374,47 +378,36 @@ export function BatallaNaval() {
 
         {/* Tablero. */}
         <div className="order-1 min-w-0 lg:order-2">
-          <div className="card-marca grain rounded-2xl p-3 md:p-5">
-            <div className="relative">
-              <div className="overflow-x-auto md:overflow-x-visible">
-                <div
-                  className="grid min-w-[500px] gap-1 md:min-w-0"
-                  style={{
-                    gridTemplateColumns: `auto repeat(${BATALLA_CONFIG.columnas}, 1fr)`,
-                  }}
+          <div className="card-marca grain rounded-2xl p-3 md:p-4">
+            <div
+              className="mx-auto grid w-full max-w-[380px] gap-1 sm:max-w-[420px] lg:mx-0 xl:max-w-[440px]"
+              style={{
+                gridTemplateColumns: `auto repeat(${BATALLA_CONFIG.columnas}, minmax(0, 1fr))`,
+              }}
+            >
+              <span aria-hidden />
+              {COLUMNAS_LETRAS.map((l) => (
+                <span
+                  key={l}
+                  aria-hidden
+                  className="flex items-center justify-center text-sm font-bold text-brand-violet md:text-base"
                 >
-                  <span aria-hidden />
-                  {COLUMNAS_LETRAS.map((l) => (
-                    <span
-                      key={l}
-                      aria-hidden
-                      className="flex items-center justify-center text-sm font-bold text-brand-violet md:text-base"
-                    >
-                      {l}
-                    </span>
-                  ))}
-                  {Array.from({ length: BATALLA_CONFIG.filas }, (_, f) => (
-                    <FilaTablero
-                      key={f}
-                      fila={f}
-                      disparos={disparos}
-                      cola={cola}
-                      barcoEn={barcoEn}
-                      hundidos={hundidos}
-                      finJuego={finJuego}
-                      onDisparar={disparar}
-                    />
-                  ))}
-                </div>
-              </div>
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#eae6f6] to-transparent md:hidden"
-              />
+                  {l}
+                </span>
+              ))}
+              {Array.from({ length: BATALLA_CONFIG.filas }, (_, f) => (
+                <FilaTablero
+                  key={f}
+                  fila={f}
+                  disparos={disparos}
+                  cola={cola}
+                  barcoEn={barcoEn}
+                  hundidos={hundidos}
+                  finJuego={finJuego}
+                  onDisparar={disparar}
+                />
+              ))}
             </div>
-            <p className="mt-2 text-xs font-semibold text-muted-foreground md:hidden">
-              Desliza el tablero para ver todas las columnas.
-            </p>
           </div>
           <p
             aria-live="polite"
@@ -425,7 +418,7 @@ export function BatallaNaval() {
           </p>
 
           {/* Leyenda: estados y flota, en módulo de marca. */}
-          <div className="card-marca grain mt-5 rounded-2xl p-5 md:p-6">
+          <div className="card-marca grain mt-4 rounded-2xl p-4 md:p-5">
             <p className="eyebrow">Estados</p>
             <LeyendaEstados />
             <p className="eyebrow mt-6">Flota</p>

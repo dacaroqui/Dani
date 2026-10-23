@@ -1,8 +1,8 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Ilustración oficial de card: webp con png de respaldo, recorte
- * cuadrado y marco suave sobre el papel #F2F2F2.
+ * Ilustración oficial de card: webp con png de respaldo. `object-contain`
+ * para que la pieza transparente flote sin recortarse ni recuadro.
  */
 export function CardArt({
   src,
@@ -15,7 +15,7 @@ export function CardArt({
   return (
     <picture>
       <source type="image/webp" srcSet={src} />
-      <img alt="" src={png} className={cn("h-full w-full object-cover", className)} />
+      <img alt="" src={png} className={cn("h-full w-full object-contain", className)} />
     </picture>
   );
 }

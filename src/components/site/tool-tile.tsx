@@ -38,7 +38,7 @@ export function ToolTile({
     >
       <ModularCardTile family="green" crest="violet" className="absolute inset-0 h-full w-full" />
       {art ? (
-        <div className="pointer-events-none absolute top-4 right-4 z-[1] size-28 overflow-hidden rounded-2xl bg-brand-paper ring-1 ring-brand-ink/10 md:top-2 md:right-5 md:size-auto md:aspect-square md:h-[84%] md:w-auto md:max-w-[38%]">
+        <div className="pointer-events-none absolute top-4 right-4 z-[1] size-24 md:top-2 md:right-5 md:size-auto md:h-[74%] md:max-w-[30%]">
           <CardArt src={art} />
         </div>
       ) : null}
@@ -56,7 +56,7 @@ export function ToolTile({
       >
         {cue} →
       </span>
-      <div className={cn("relative z-[1]", art && "pr-[8.25rem] md:pr-[30%] md:max-w-none lg:max-w-xl")}>
+      <div className={cn("relative z-[1]", art && "pr-28 md:pr-[28%] md:max-w-none lg:max-w-xl")}>
         <p className="text-[13px] font-bold tracking-[0.28em] text-brand-mint uppercase">{kicker}</p>
         <h2 className="font-titulo mt-2 text-2xl md:text-3xl">{title}</h2>
         <p className="mt-2 text-sm leading-relaxed opacity-90 md:text-base">{lede}</p>
