@@ -29,7 +29,7 @@ export function ScrollStory() {
       const starSplit = () => Math.round(window.innerWidth * 0.06) + 56;
       const isMobile = () => window.innerWidth < 768;
 
-      gsap.set(q("[data-col]"), { yPercent: () => (isMobile() ? 30 : 101) });
+      gsap.set(q("[data-col]"), { yPercent: () => (isMobile() ? 18 : 22) });
       gsap.set(q("[data-word]"), { yPercent: 115 });
       gsap.set(q("[data-sub]"), { opacity: 0, y: 24 });
       gsap.set(q("[data-star-solid]"), { x: () => starSplit(), rotation: 12, opacity: 0 });

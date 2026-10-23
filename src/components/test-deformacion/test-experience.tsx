@@ -142,7 +142,7 @@ export function TestExperience() {
 
   return (
     <div className="relative">
-      <GeometricMesh variant="thread" className="opacity-50" />
+      <GeometricMesh variant="thread" className="opacity-30" />
       {paso === "portada" ? <Portada onStart={empezar} /> : null}
       {paso === "pregunta" ? (
         <Pregunta
@@ -173,7 +173,7 @@ export function TestExperience() {
 
 function Portada({ onStart }: { onStart: () => void }) {
   return (
-    <section className="relative mx-auto max-w-[860px] px-5 pb-28 md:px-10">
+    <section className="relative mx-auto min-h-[70svh] max-w-[860px] px-5 pt-10 pb-28 md:px-10">
       <p className="eyebrow text-brand-green">{TEXTOS_PORTADA.kicker}</p>
       <h1 className="font-titulo mt-5 text-[clamp(2.6rem,10vw,5.2rem)] leading-[0.94]">
         {TEXTOS_PORTADA.titulo}
@@ -209,7 +209,7 @@ function Pregunta({
   const total = PREGUNTAS.length;
   const numero = indice + 1;
   return (
-    <section className="relative mx-auto max-w-[860px] px-5 pb-28 md:px-10" aria-live="polite">
+    <section className="relative mx-auto min-h-[70svh] max-w-[860px] px-5 pb-28 md:px-10" aria-live="polite">
       <div className="flex items-end justify-between gap-4">
         <p className="font-titulo text-3xl tabular-nums text-brand-violet md:text-4xl">
           {String(numero).padStart(2, "0")} / {String(total).padStart(2, "0")}
