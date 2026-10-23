@@ -401,3 +401,161 @@ export function cursorPush(
   if (d < 1e-6) return { dx: 0, dy: 0, w };
   return { dx: (dx / d) * w * strength, dy: (dy / d) * w * strength, w };
 }
+
+export const LINK_DIST = 150;
+export const CURSOR_LINK = 185;
+export const CURSOR_BOOST = 165;
+export const CURSOR_PUSH_R = 130;
+
+export type LiveParticle = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  baseVx: number;
+  baseVy: number;
+  r: number;
+  alpha: number;
+  hue: number;
+  bokeh: boolean;
+  bokehR: number;
+};
+
+export type SwarmMouse = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  active: boolean;
+  pulse: number;
+};
+
+export function swarmCount(width: number) {
+  return width < 768 ? { dots: 48, bokeh: 8 } : { dots: 82, bokeh: 10 };
+}
+
+export function createSwarm(
+  width: number,
+  height: number,
+  rng: () => number = Math.random,
+): LiveParticle[] {
+  const { dots, bokeh } = swarmCount(width);
+  const w = Math.max(1, width);
+  const h = Math.max(1, height);
+  const out: LiveParticle[] = [];
+  for (let i = 0; i < dots + bokeh; i++) {
+    const isBokeh = i >= dots;
+    const angle = rng() * Math.PI * 2;
+    const speed = 0.35 + rng() * 0.3;
+    out.push({
+      x: rng() * w,
+      y: rng() * h,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      baseVx: Math.cos(angle) * speed,
+      baseVy: Math.sin(angle) * speed,
+      r: 1.3 + rng() * 1.9,
+      alpha: 0.28 + rng() * 0.4,
+      hue: i % 4,
+      bokeh: isBokeh,
+      bokehR: 4.5 + rng() * 2.5,
+    });
+  }
+  return out;
+}
+
+export function stepSwarm(
+  particles: LiveParticle[],
+  width: number,
+  height: number,
+  mouse: SwarmMouse,
+) {
+  const w = Math.max(1, width);
+  const h = Math.max(1, height);
+  for (const p of particles) {
+    if (mouse.active) {
+      const dx = p.x - mouse.x;
+      const dy = p.y - mouse.y;
+      const d = Math.hypot(dx, dy);
+      if (d < CURSOR_PUSH_R && d > 1e-3) {
+        const force = (1 - d / CURSOR_PUSH_R) * 0.18;
+        p.vx += (-dy / d) * force * 0.35 + (dx / d) * force + mouse.vx * 0.06;
+        p.vy += (dx / d) * force * 0.35 + (dy / d) * force + mouse.vy * 0.06;
+      }
+      if (mouse.pulse > 0 && d < 220 && d > 1e-3) {
+        p.vx += (dx / d) * mouse.pulse * 1.8;
+        p.vy += (dy / d) * mouse.pulse * 1.8;
+      }
+    }
+    p.vx += (p.baseVx - p.vx) * 0.04;
+    p.vy += (p.baseVy - p.vy) * 0.04;
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.x < 0) {
+      p.x = 0;
+      p.vx = Math.abs(p.vx);
+      p.baseVx = Math.abs(p.baseVx);
+    } else if (p.x > w) {
+      p.x = w;
+      p.vx = -Math.abs(p.vx);
+      p.baseVx = -Math.abs(p.baseVx);
+    }
+    if (p.y < 0) {
+      p.y = 0;
+      p.vy = Math.abs(p.vy);
+      p.baseVy = Math.abs(p.baseVy);
+    } else if (p.y > h) {
+      p.y = h;
+      p.vy = -Math.abs(p.vy);
+      p.baseVy = -Math.abs(p.baseVy);
+    }
+  }
+  if (mouse.pulse > 0) mouse.pulse *= 0.88;
+}
+
+export function nearbyPairs(
+  particles: LiveParticle[],
+  maxDist: number,
+): Array<[number, number, number]> {
+  const pairs: Array<[number, number, number]> = [];
+  for (let i = 0; i < particles.length; i++) {
+    const a = particles[i];
+    if (!a || a.bokeh) continue;
+    for (let j = i + 1; j < particles.length; j++) {
+      const b = particles[j];
+      if (!b || b.bokeh) continue;
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < maxDist) pairs.push([i, j, d]);
+    }
+  }
+  return pairs;
+}
+
+export type MeshSurface = "paper" | "lavender" | "mint" | "green" | "field";
+
+export function particleHex(hue: number, surface: MeshSurface): string {
+  if (surface === "field" || surface === "green") {
+    switch (hue % 4) {
+      case 0:
+        return "#9084DA";
+      case 1:
+        return "#B8AEE8";
+      case 2:
+        return "#D1F1AE";
+      default:
+        return "#9084DA";
+    }
+  }
+  switch (hue % 4) {
+    case 0:
+      return "#60568B";
+    case 1:
+      return "#9084DA";
+    case 2:
+      return "#347356";
+    default:
+      return surface === "paper" || surface === "lavender" || surface === "mint"
+        ? "#74B464"
+        : "#D1F1AE";
+  }
+}

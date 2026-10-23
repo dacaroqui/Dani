@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { gsapClient } from "@/lib/gsap";
 import { ModularScene } from "@/components/home/brand/modular";
-import { GeometricMesh } from "@/components/site/geometric-mesh";
 import { cn } from "@/lib/utils";
 
 /**
@@ -51,7 +50,6 @@ export function ShiftBand({
       <div data-shift-to className="absolute inset-0">
         <ModularScene palette={to} animate={false} className="h-full w-full" />
       </div>
-      <GeometricMesh variant="band" className="z-[2] opacity-70" />
     </div>
   );
 }

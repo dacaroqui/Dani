@@ -26,7 +26,7 @@ function itemActivo(pathname: string, hash: string, link: NavItem): boolean {
       case "hablemos":
         return pathname.startsWith("/contacto");
       default: {
-        const _n: never = link.hash as never;
+        const _n: never = link;
         return _n;
       }
     }

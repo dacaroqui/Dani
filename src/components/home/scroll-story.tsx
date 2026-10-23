@@ -3,7 +3,6 @@ import { gsapClient } from "@/lib/gsap";
 import { circlePts, morphPts, ptsToPath, semiPts, type Pt } from "@/lib/shape-morph";
 import { GreenGradientDefs } from "@/components/home/brand/modular";
 import { DaniStarHalves } from "@/components/home/brand/dani-star";
-import { GeometricMesh } from "@/components/site/geometric-mesh";
 
 /**
  * Hero: columnas, bola verde y la estrella partida visible desde el
@@ -175,8 +174,6 @@ export function ScrollStory() {
             </svg>
           </div>
         </div>
-
-        <GeometricMesh variant="hero" className="z-[31]" />
 
         <div
           data-headline

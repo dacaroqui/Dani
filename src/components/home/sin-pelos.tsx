@@ -75,6 +75,7 @@ export function SinPelos() {
     <section
       ref={ref}
       aria-label="Sin pelos en la lengua"
+      data-mesh-surface="field"
       className="surface-violet relative overflow-hidden text-brand-paper"
     >
       {/* Cabecera-divisoria: la composición modular, plana y a sangre. */}
@@ -83,7 +84,7 @@ export function SinPelos() {
       </div>
 
       <div className="grain relative">
-        <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-28 md:px-10 md:py-44">
+        <div className="relative z-20 mx-auto max-w-[1400px] px-5 py-28 md:px-10 md:py-44">
           <p className="text-[13px] font-semibold tracking-[0.28em] text-brand-mint uppercase">
             Sin pelos en la lengua
           </p>

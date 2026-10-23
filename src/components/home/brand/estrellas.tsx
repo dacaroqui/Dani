@@ -1,12 +1,11 @@
 import { useId } from "react";
 import { FamilyGradientDefs, familyFill } from "@/components/home/brand/ondas";
-import { GeometricMesh } from "@/components/site/geometric-mesh";
 import { cn } from "@/lib/utils";
 import type { FamilyName } from "@/lib/brand";
 
 /**
- * Banda de Interactions in English: planos y columnas de la paleta, con
- * la malla tenue encima. Sin teselado de la estrella.
+ * Banda de Interactions in English: planos y columnas de la paleta.
+ * La constelación viva es global (HomeLayout); aquí no se duplica.
  */
 
 const COLS: { x: number; w: number; family: FamilyName }[] = [
@@ -39,7 +38,6 @@ export function EstrellasPanel({ className }: { className?: string | undefined }
           />
         ))}
       </svg>
-      <GeometricMesh variant="band" className="opacity-80" />
     </div>
   );
 }

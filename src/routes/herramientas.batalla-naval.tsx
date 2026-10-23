@@ -27,7 +27,7 @@ function BatallaNavalPage() {
           title="Batalla Naval Ágil"
           lede="40 disparos, US$ 400.000 y cinco barcos escondidos. Cada decisión cuesta; hundir paga."
         />
-        <div className="mx-auto max-w-[1600px] px-5 pb-24 md:px-10 md:pb-32">
+        <div className="relative z-20 mx-auto max-w-[1600px] px-5 pb-24 md:px-10 md:pb-32">
           <BatallaNaval />
         </div>
       </main>

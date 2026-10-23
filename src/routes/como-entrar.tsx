@@ -87,7 +87,7 @@ function ComoEntrarPage() {
           title="Elige desde dónde llegas."
           lede="Tres audiencias, las mismas puertas: test, conversación o un escrito. Sin /programas sueltos."
         />
-        <div className="mx-auto max-w-[1400px] px-5 pb-28 md:px-10">
+        <div className="relative z-20 mx-auto max-w-[1400px] px-5 pb-28 md:px-10">
           <ul className="grid gap-4 md:grid-cols-3">
             {audiences.map((a, i) => (
               <li key={a.id}>

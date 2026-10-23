@@ -32,6 +32,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
     <section
       id={en ? "linea-ingles" : "linea-imv"}
       aria-label={camino.nombre}
+      data-mesh-surface={en ? "mint" : "field"}
       className={en ? "surface-mint text-brand-ink" : "surface-violet text-brand-paper"}
     >
       {en ? (
@@ -46,7 +47,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
       )}
 
       <div className="grain relative">
-        <div className="relative z-10 mx-auto max-w-[1400px] px-5 pt-10 pb-24 md:px-10 md:pt-14 md:pb-32">
+        <div className="relative z-20 mx-auto max-w-[1400px] px-5 pt-10 pb-24 md:px-10 md:pt-14 md:pb-32">
           <div className="flex flex-wrap items-end justify-between gap-8">
             <div className="max-w-3xl">
               <p
@@ -100,7 +101,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
               <li key={p.nombre}>
                 <div
                   className={cn(
-                    "grain group relative flex h-[22rem] flex-col rounded-2xl p-6 transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] has-[:focus-visible]:z-10 has-[:focus-visible]:scale-[1.03] sm:h-[24rem] md:p-7 xl:h-[26rem]",
+                    "grain group relative z-20 flex h-[22rem] flex-col rounded-2xl p-6 transition-transform duration-500 ease-out hover:z-30 hover:scale-[1.03] has-[:focus-visible]:z-30 has-[:focus-visible]:scale-[1.03] sm:h-[24rem] md:p-7 xl:h-[26rem]",
                     (en ? TEXT_EN : TEXT_IX)[i % 4],
                   )}
                 >

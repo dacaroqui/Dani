@@ -1,24 +1,27 @@
-import { useEffect, useRef } from "react";
-import { BRAND } from "@/lib/brand";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
-  buildEdgeMesh,
-  buildFieldMesh,
-  buildSparseMesh,
-  cursorPush,
-  followActivity,
-  nodeDrift,
+  createSwarm,
+  CURSOR_BOOST,
+  CURSOR_LINK,
+  LINK_DIST,
+  nearbyPairs,
+  particleHex,
+  stepSwarm,
+  swarmCount,
+  type LiveParticle,
+  type MeshSurface,
+  type SwarmMouse,
 } from "@/lib/mesh-membrane";
 import { cn } from "@/lib/utils";
 
 type Variant = "hero" | "thread" | "band" | "edge";
 type Tone = "paper" | "green" | "gradient";
-type Surface = "paper" | "lavender" | "mint" | "green" | "field";
-
-const HALO_PX = 160;
 
 /**
- * Constelación whisper: 12–16 punticos y líneas de pelo. Nunca rellena
- * polígonos. El color se lee de la superficie bajo cada nodo.
+ * Constelación viva a pantalla completa: partículas que flotan, se
+ * conectan por cercanía y reaccionan al cursor. El loop nunca se apaga
+ * por prefers-reduced-motion — en Windows 11 eso congelaba el canvas.
  */
 export function GeometricMesh({
   className,
@@ -31,230 +34,193 @@ export function GeometricMesh({
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
     if (!wrap || !canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const graph =
-      variant === "edge"
-        ? buildEdgeMesh()
-        : tone === "green"
-          ? buildFieldMesh()
-          : buildSparseMesh();
-    const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, activity: 0, last: 0 };
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let particles = createSwarm(width, height);
+    const mouse: SwarmMouse = { x: width / 2, y: height / 2, vx: 0, vy: 0, active: false, pulse: 0 };
     let raf = 0;
     let running = true;
 
     const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = wrap.clientWidth;
-      const h = wrap.clientHeight;
-      canvas.width = Math.max(1, Math.round(w * dpr));
-      canvas.height = Math.max(1, Math.round(h * dpr));
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
+      canvas.width = Math.max(1, Math.round(width * dpr));
+      canvas.height = Math.max(1, Math.round(height * dpr));
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const want = swarmCount(width);
+      const dots = particles.filter((p) => !p.bokeh).length;
+      if (dots !== want.dots) particles = createSwarm(width, height);
+      else {
+        for (const p of particles) {
+          p.x = Math.min(width, Math.max(0, p.x));
+          p.y = Math.min(height, Math.max(0, p.y));
+        }
+      }
     };
 
     const onMove = (e: PointerEvent) => {
-      const r = wrap.getBoundingClientRect();
-      if (r.width < 1 || r.height < 1) return;
-      mouse.tx = (e.clientX - r.left) / r.width;
-      mouse.ty = (e.clientY - r.top) / r.height;
+      mouse.vx = e.clientX - mouse.x;
+      mouse.vy = e.clientY - mouse.y;
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
+    };
+    const onDown = (e: PointerEvent) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
+      mouse.pulse = 1;
+    };
+    const onLeave = () => {
+      mouse.active = false;
+      mouse.vx = 0;
+      mouse.vy = 0;
     };
 
-    const paint = (now: number) => {
+    const paint = () => {
       if (!running) return;
-      const w = wrap.clientWidth;
-      const h = wrap.clientHeight;
-      const t = now / 1000;
-      const dt = mouse.last ? Math.min(0.05, (now - mouse.last) / 1000) : 0.016;
-      mouse.last = now;
-      const speed = Math.hypot(mouse.tx - mouse.x, mouse.ty - mouse.y);
-      mouse.activity = followActivity(mouse.activity, speed, dt);
-      mouse.x += (mouse.tx - mouse.x) * 0.12;
-      mouse.y += (mouse.ty - mouse.y) * 0.12;
-      ctx.clearRect(0, 0, w, h);
-
-      const surfaces = readSurfaces(wrap);
-      const pts = graph.nodes.map((n) => {
-        const drift = reduced ? { dx: 0, dy: 0 } : nodeDrift(t, n.phase, 0.008);
-        const push = reduced
-          ? { dx: 0, dy: 0, w: 0 }
-          : cursorPush(n.x, n.y, mouse.x, mouse.y, 0.12, 0.02 + mouse.activity * 0.012);
-        const x = (n.x + drift.dx + push.dx) * w;
-        const y = (n.y + drift.dy + push.dy) * h;
-        const distPx = Math.hypot(x - mouse.x * w, y - mouse.y * h);
-        const surface = hitSurface(surfaces, wrap, x, y, tone, x / w);
-        return { x, y, hue: n.hue, near: distPx < HALO_PX, surface };
-      });
+      stepSwarm(particles, width, height, mouse);
+      ctx.clearRect(0, 0, width, height);
+      const surfaces = readSurfaces();
 
       ctx.lineCap = "round";
-      for (const b of graph.bokeh) {
-        const drift = reduced ? { dx: 0, dy: 0 } : nodeDrift(t, b.phase, 0.012);
-        const x = (b.x + drift.dx) * w;
-        const y = (b.y + drift.dy) * h;
-        const surface = hitSurface(surfaces, wrap, x, y, tone, x / w);
-        const fill = bokehFill(surface, b.hue);
-        const grd = ctx.createRadialGradient(x, y, 0, x, y, b.r);
-        grd.addColorStop(0, hexAlpha(fill, 0.45));
-        grd.addColorStop(0.55, hexAlpha(fill, 0.16));
-        grd.addColorStop(1, hexAlpha(fill, 0));
-        ctx.fillStyle = grd;
-        ctx.beginPath();
-        ctx.arc(x, y, b.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.lineCap = "round";
-      for (const [ia, ib] of graph.edges) {
-        const a = pts[ia];
-        const b = pts[ib];
+      ctx.lineWidth = 1;
+      const pairs = nearbyPairs(particles, LINK_DIST);
+      for (const [ia, ib, dist] of pairs) {
+        const a = particles[ia];
+        const b = particles[ib];
         if (!a || !b) continue;
-        const mid = hitSurface(surfaces, wrap, (a.x + b.x) / 2, (a.y + b.y) / 2, tone, (a.x + b.x) / (2 * w));
-        const ink = surfaceInk(mid, a.near || b.near);
-        ctx.lineWidth = ink.lineW;
-        ctx.strokeStyle = hexAlpha(ink.stroke, ink.lineA);
+        const mid = hitSurface(surfaces, (a.x + b.x) / 2, (a.y + b.y) / 2, tone, (a.x + b.x) / (2 * width));
+        const nearCursor =
+          mouse.active &&
+          (Math.hypot(a.x - mouse.x, a.y - mouse.y) < CURSOR_LINK ||
+            Math.hypot(b.x - mouse.x, b.y - mouse.y) < CURSOR_LINK);
+        const base = mid === "field" || mid === "green" ? 0.38 : 0.24;
+        const alpha = nearCursor
+          ? (1 - dist / CURSOR_BOOST) * 0.38
+          : (1 - dist / LINK_DIST) * base;
+        if (alpha <= 0) continue;
+        ctx.strokeStyle = hexAlpha(particleHex(a.hue, mid), Math.max(0, alpha));
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
         ctx.stroke();
       }
 
-      for (const p of pts) {
-        const ink = surfaceInk(p.surface, p.near);
-        ctx.fillStyle = hexAlpha(p.near && ink.hi ? ink.hi : ink.fill, ink.nodeA);
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, ink.nodeR, 0, Math.PI * 2);
-        ctx.fill();
+      if (mouse.active) {
+        for (const p of particles) {
+          if (p.bokeh) continue;
+          const d = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+          if (d >= CURSOR_LINK) continue;
+          const surface = hitSurface(surfaces, (p.x + mouse.x) / 2, (p.y + mouse.y) / 2, tone, p.x / width);
+          ctx.strokeStyle = hexAlpha(particleHex(p.hue, surface), (1 - d / CURSOR_LINK) * 0.42);
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+        }
       }
 
-      if (!reduced) raf = requestAnimationFrame(paint);
+      for (const p of particles) {
+        drawParticle(ctx, p, surfaces, tone, width, mouse);
+      }
+
+      raf = requestAnimationFrame(paint);
     };
 
     resize();
-    paint(performance.now());
-    const ro = new ResizeObserver(resize);
-    ro.observe(wrap);
+    raf = requestAnimationFrame(paint);
+    window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerdown", onDown, { passive: true });
+    window.addEventListener("pointerleave", onLeave);
+    document.addEventListener("pointerleave", onLeave);
     return () => {
       running = false;
       cancelAnimationFrame(raf);
-      ro.disconnect();
+      window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointerleave", onLeave);
+      document.removeEventListener("pointerleave", onLeave);
     };
-  }, [variant, tone]);
+  }, [mounted, tone]);
 
-  return (
+  if (!mounted || typeof document === "undefined") return null;
+
+  return createPortal(
     <div
       ref={wrapRef}
-      className={cn("pointer-events-none absolute inset-0", className)}
+      className={cn("pointer-events-none fixed inset-0 z-[15]", className)}
       aria-hidden
       data-mesh={variant}
     >
       <canvas ref={canvasRef} className="h-full w-full" />
-    </div>
+    </div>,
+    document.body,
   );
 }
 
-function bokehFill(surface: Surface, hue: number) {
-  switch (surface) {
-    case "paper":
-      return hue % 2 === 0 ? BRAND.lavender : BRAND.green;
-    case "lavender":
-      return hue % 2 === 0 ? "#4A3F78" : BRAND.paper;
-    case "mint":
-      return BRAND.green;
-    case "green":
-      return BRAND.mint;
-    case "field":
-      return hue % 2 === 0 ? BRAND.lavender : "#B5ACE8";
-    default: {
-      const _n: never = surface;
-      return _n;
-    }
+function drawParticle(
+  ctx: CanvasRenderingContext2D,
+  p: LiveParticle,
+  surfaces: SurfaceHit[],
+  tone: Tone,
+  width: number,
+  mouse: SwarmMouse,
+) {
+  const surface = hitSurface(surfaces, p.x, p.y, tone, p.x / width);
+  const hex = particleHex(p.hue, surface);
+  const near =
+    mouse.active && Math.hypot(p.x - mouse.x, p.y - mouse.y) < CURSOR_LINK;
+  if (p.bokeh) {
+    const r = p.bokehR * (near ? 1.15 : 1);
+    const grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+    grd.addColorStop(0, hexAlpha(hex, 0.22));
+    grd.addColorStop(1, hexAlpha(hex, 0));
+    ctx.fillStyle = grd;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+    ctx.fill();
+    return;
   }
+  const boost = surface === "field" || surface === "green" ? 0.72 : p.alpha;
+  ctx.fillStyle = hexAlpha(hex, near ? Math.min(0.92, boost * 1.25) : boost);
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, p.r * (near ? 1.25 : 1), 0, Math.PI * 2);
+  ctx.fill();
 }
 
-function surfaceInk(surface: Surface, near: boolean) {
-  switch (surface) {
-    case "paper":
-      return {
-        stroke: BRAND.violet,
-        fill: BRAND.violet,
-        hi: near ? BRAND.green : null,
-        lineA: near ? 0.62 : 0.36,
-        nodeA: near ? 0.82 : 0.58,
-        lineW: 1,
-        nodeR: near ? 3.4 : 2.8,
-      };
-    case "lavender":
-      return {
-        stroke: "#4A3F78",
-        fill: "#4A3F78",
-        hi: near ? BRAND.mint : BRAND.paper,
-        lineA: near ? 0.62 : 0.5,
-        nodeA: near ? 0.78 : 0.58,
-        lineW: 1,
-        nodeR: near ? 3.4 : 2.8,
-      };
-    case "mint":
-      return {
-        stroke: BRAND.green,
-        fill: BRAND.green,
-        hi: null,
-        lineA: near ? 0.58 : 0.42,
-        nodeA: near ? 0.7 : 0.52,
-        lineW: 1,
-        nodeR: near ? 3.2 : 2.6,
-      };
-    case "green":
-      return {
-        stroke: BRAND.mint,
-        fill: BRAND.mint,
-        hi: BRAND.paper,
-        lineA: near ? 0.62 : 0.5,
-        nodeA: near ? 0.72 : 0.56,
-        lineW: 1,
-        nodeR: near ? 3.3 : 2.7,
-      };
-    case "field":
-      return {
-        stroke: near ? "#B5ACE8" : BRAND.lavender,
-        fill: near ? "#B5ACE8" : BRAND.lavender,
-        hi: BRAND.paper,
-        lineA: near ? 0.78 : 0.48,
-        nodeA: near ? 0.78 : 0.65,
-        lineW: 1,
-        nodeR: near ? 3.4 : 2.8,
-      };
-    default: {
-      const _n: never = surface;
-      return _n;
-    }
-  }
-}
+type SurfaceHit = { r: DOMRect; name: MeshSurface };
 
-type SurfaceHit = { r: DOMRect; name: Surface };
-
-function readSurfaces(wrap: HTMLElement): SurfaceHit[] {
-  const host = wrap.parentElement ?? wrap;
+function readSurfaces(): SurfaceHit[] {
   const hits: SurfaceHit[] = [];
-  for (const el of host.querySelectorAll("[data-mesh-surface]")) {
-    const raw = el.getAttribute("data-mesh-surface");
-    const name = asSurface(raw);
+  for (const el of document.querySelectorAll("[data-mesh-surface]")) {
+    const name = asSurface(el.getAttribute("data-mesh-surface"));
     if (!name) continue;
     hits.push({ r: el.getBoundingClientRect(), name });
   }
   return hits;
 }
 
-function asSurface(raw: string | null): Surface | null {
+function asSurface(raw: string | null): MeshSurface | null {
   switch (raw) {
     case "paper":
     case "lavender":
@@ -271,17 +237,13 @@ function asSurface(raw: string | null): Surface | null {
 
 function hitSurface(
   hits: SurfaceHit[],
-  wrap: HTMLElement,
   x: number,
   y: number,
   tone: Tone,
   nx: number,
-): Surface {
-  const wr = wrap.getBoundingClientRect();
-  const px = wr.left + x;
-  const py = wr.top + y;
+): MeshSurface {
   for (const hit of hits) {
-    if (px < hit.r.left || px > hit.r.right || py < hit.r.top || py > hit.r.bottom) continue;
+    if (x < hit.r.left || x > hit.r.right || y < hit.r.top || y > hit.r.bottom) continue;
     return hit.name;
   }
   switch (tone) {

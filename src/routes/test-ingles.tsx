@@ -36,7 +36,7 @@ function TestInglesPage() {
           title="¿Desde dónde hablas inglés?"
           lede="Cinco situaciones. No es un examen de gramática: es una lectura de lo que haces cuando el trabajo aprieta."
         />
-        <div className="mx-auto max-w-[720px] px-5 pb-28 md:px-10">
+        <div className="relative z-20 mx-auto max-w-[720px] px-5 pb-28 md:px-10">
           {!done && q ? (
             <div>
               <p className="eyebrow">

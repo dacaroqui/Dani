@@ -25,7 +25,7 @@ function DeformacionPage() {
           title="Deformación auténtica."
           lede="No es el producto estrella. Es la anotación que recorre el trabajo: cómo una práctica viva se tuerce para seguir siendo fiel."
         />
-        <article className="mx-auto max-w-[1400px] space-y-10 px-5 pb-28 md:px-10">
+        <article className="relative z-20 mx-auto max-w-[1400px] space-y-10 px-5 pb-28 md:px-10">
           <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
             El octaedro es geométrico por fuera y orgánico por dentro. Deformación nombra ese
             adentro: lo que cambia cuando una interacción real empuja el plan.

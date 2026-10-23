@@ -29,7 +29,7 @@ function InteraccionesPage() {
           lede="Deformación es el hilo. Los productos son puertas para diagnosticar, practicar y desarrollar criterio."
         />
         <ProductList line="ix" />
-        <div className="mx-auto -mt-12 max-w-[1400px] px-5 pb-24 md:px-10">
+        <div className="relative z-20 mx-auto -mt-12 max-w-[1400px] px-5 pb-24 md:px-10">
           <ToolTile
             to="/herramientas/batalla-naval"
             kicker="Juego jugable"

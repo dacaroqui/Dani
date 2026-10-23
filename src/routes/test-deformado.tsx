@@ -21,7 +21,7 @@ export const Route = createFileRoute("/test-deformado")({
 function TestDeformadoPage() {
   return (
     <SiteLayout closingBand={false} mesh="edge">
-      <main className="min-h-[calc(100svh-3.5rem)] md:min-h-[calc(100svh-5rem)]">
+      <main className="relative z-20 min-h-[calc(100svh-3.5rem)] md:min-h-[calc(100svh-5rem)]">
         <div className="h-14 md:h-20" />
         <TestExperience />
       </main>
