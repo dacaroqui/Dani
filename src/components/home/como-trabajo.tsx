@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { gsapClient } from "@/lib/gsap";
 import { ModularScene } from "@/components/home/brand/modular";
+import { GeometricMesh } from "@/components/site/geometric-mesh";
 
 /**
  * La banda modular abre la sección como cabecera-divisoria plana (el
@@ -61,13 +62,14 @@ export function ComoTrabajo() {
       className="surface-green relative overflow-hidden text-brand-paper"
     >
       {/* Cabecera-divisoria: la composición modular plana, a sangre, en la
-          familia verde que continúa desde Inglés. */}
+          familia verde que continúa desde Inglés. El fondo verde no se toca. */}
       <div className="grain relative h-[160px] md:h-[220px]" aria-hidden>
         <ModularScene palette="greens" className="absolute inset-0 h-full w-full" />
       </div>
 
       <div className="grain relative">
-        <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-28 md:px-10 md:py-44">
+        <GeometricMesh variant="thread" tone="green" className="z-[31]" />
+        <div className="relative z-[32] mx-auto max-w-[1400px] px-5 py-28 md:px-10 md:py-44">
           <p className="text-[13px] font-semibold tracking-[0.28em] text-brand-mint uppercase">
             Cómo trabajo
           </p>

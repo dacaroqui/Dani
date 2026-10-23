@@ -137,19 +137,20 @@ export function ScrollStory() {
   return (
     <section ref={rootRef} aria-label="Moldear Interacciones Conscientes">
       <div className="grain relative h-svh overflow-hidden bg-brand-paper">
-        <GeometricMesh variant="hero" className="z-[5]" />
-
         <div aria-hidden className="absolute inset-0 z-10">
           <div
             data-col="0"
+            data-mesh-surface="lavender"
             className="surface-lavender absolute inset-y-0 left-[60%] w-[15%] md:left-[56%] md:w-[17%]"
           />
           <div
             data-col="1"
+            data-mesh-surface="mint"
             className="surface-mint absolute inset-y-0 left-[75%] w-[10%] md:left-[73%] md:w-[11%]"
           />
           <div
             data-col="2"
+            data-mesh-surface="green"
             className="surface-green absolute inset-y-0 left-[85%] w-[15%] md:left-[84%] md:w-[16%]"
           />
 
@@ -165,6 +166,7 @@ export function ScrollStory() {
 
           <div
             data-circle
+            data-mesh-surface="green"
             className="absolute top-[6%] left-[-6%] aspect-square w-[40vw] max-w-[220px] md:top-[7%] md:left-[-2%] md:w-[30vw] md:max-w-[400px]"
           >
             <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden>
@@ -174,9 +176,11 @@ export function ScrollStory() {
           </div>
         </div>
 
+        <GeometricMesh variant="hero" className="z-[31]" />
+
         <div
           data-headline
-          className="absolute inset-x-5 bottom-[6%] z-20 md:left-[6%] md:max-w-[52%]"
+          className="absolute inset-x-5 bottom-[6%] z-[32] md:left-[6%] md:max-w-[52%]"
         >
           <h1 className="font-titulo text-brand-ink text-[clamp(2.9rem,13.5vw,6rem)] leading-[0.94]">
             <span className="block overflow-hidden">
@@ -203,7 +207,7 @@ export function ScrollStory() {
         <div
           data-bloque
           aria-hidden
-          className="surface-violet absolute inset-0 z-30"
+          className="surface-violet absolute inset-0 z-[40]"
           style={{ clipPath: "inset(100% 0% 0% 0%)" }}
         />
       </div>

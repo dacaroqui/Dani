@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { DANI_STAR_D } from "@/components/home/brand/dani-star";
-import { colocarBarcos } from "@/lib/batalla-naval";
+import { colocarBarcos, resolverIteracion, type ResultadoDisparo } from "@/lib/batalla-naval";
 import { cn } from "@/lib/utils";
 
 /**
@@ -31,7 +31,10 @@ export const BATALLA_CONFIG = {
 };
 type BarcoConfig = (typeof BATALLA_CONFIG.barcos)[number];
 type Barco = BarcoConfig & { posiciones: number[] };
-type Resultado = "agua" | "impacto";
+type Resultado = ResultadoDisparo;
+
+/** Ámbar neutro: no coincide con ningún color de barco. */
+const IMPACTO_FONDO = "#C46A2B";
 
 const COLUMNAS_LETRAS = "ABCDEFGHIJ".slice(0, BATALLA_CONFIG.columnas).split("");
 const nf = new Intl.NumberFormat("es-CO");
@@ -99,13 +102,13 @@ function LeyendaEstados() {
       ),
     },
     {
-      nombre: "Impacto",
+      nombre: "Impacto 🔥",
       muestra: (
         <span
-          className={MUESTRA}
-          style={{ backgroundColor: "#60568B", borderColor: "rgb(46 41 78 / 0.25)" }}
+          className={cn(MUESTRA, "text-sm")}
+          style={{ backgroundColor: IMPACTO_FONDO, borderColor: "rgb(46 41 78 / 0.25)" }}
         >
-          <CeldaMarca tinta="#F2F2F2" rellena={false} />
+          🔥
         </span>
       ),
     },
@@ -117,6 +120,14 @@ function LeyendaEstados() {
           style={{ backgroundColor: "#347356" }}
         >
           <CeldaMarca tinta="#F2F2F2" rellena />
+        </span>
+      ),
+    },
+    {
+      nombre: "Seleccionado",
+      muestra: (
+        <span className={cn(MUESTRA, "border-brand-violet/40 bg-brand-mint")}>
+          <span className="h-2 w-2 rounded-full bg-brand-ink" />
         </span>
       ),
     },
@@ -149,7 +160,7 @@ function LeyendaEstados() {
 export function BatallaNaval() {
   const [barcos, setBarcos] = useState<Barco[] | null>(null);
   const [disparos, setDisparos] = useState<Map<number, Resultado>>(new Map());
-  const [restantes, setRestantes] = useState(BATALLA_CONFIG.disparosTotales);
+  const [cola, setCola] = useState<number[]>([]);
   const [balance, setBalance] = useState(BATALLA_CONFIG.balanceInicial);
   const [historial, setHistorial] = useState<number[]>([BATALLA_CONFIG.balanceInicial]);
   const [porIteracion, setPorIteracion] = useState(BATALLA_CONFIG.disparosPorIteracionInicial);
@@ -172,10 +183,11 @@ export function BatallaNaval() {
     return () => window.removeEventListener("keydown", onKey);
   }, [instrucciones, confirmarReinicio]);
 
-  const disparados = BATALLA_CONFIG.disparosTotales - restantes;
-  const finJuego = restantes === 0;
-  const restoIteracion =
-    disparados % porIteracion === 0 ? porIteracion : porIteracion - (disparados % porIteracion);
+  const disparados = disparos.size;
+  const restantes = BATALLA_CONFIG.disparosTotales - disparados - cola.length;
+  const finJuego = disparados >= BATALLA_CONFIG.disparosTotales && cola.length === 0;
+  const cupoIteracion = Math.min(porIteracion, BATALLA_CONFIG.disparosTotales - disparados);
+  const restoIteracion = Math.max(0, cupoIteracion - cola.length);
 
   const barcoEn = useMemo(() => {
     const mapa = new Map<number, Barco>();
@@ -196,7 +208,7 @@ export function BatallaNaval() {
   const nuevoJuego = () => {
     setBarcos(flotaAlAzar());
     setDisparos(new Map());
-    setRestantes(BATALLA_CONFIG.disparosTotales);
+    setCola([]);
     setBalance(BATALLA_CONFIG.balanceInicial);
     setHistorial([BATALLA_CONFIG.balanceInicial]);
     setEvento(null);
@@ -205,32 +217,41 @@ export function BatallaNaval() {
 
   /** Con partida en curso pide confirmación; al inicio o al final reinicia directo. */
   const pedirNuevoJuego = () => {
-    if (disparados > 0 && !finJuego) setConfirmarReinicio(true);
+    if ((disparados > 0 || cola.length > 0) && !finJuego) setConfirmarReinicio(true);
     else nuevoJuego();
   };
 
+  const cerrarIteracion = (lote: number[]) => {
+    if (!barcos || lote.length === 0) return;
+    const res = resolverIteracion({
+      cola: lote,
+      barcos,
+      disparos,
+      balance,
+      costo: BATALLA_CONFIG.costoDisparo,
+      recompensas: BATALLA_CONFIG.recompensas,
+      premio: dinero,
+    });
+    setDisparos(res.disparos);
+    setCola([]);
+    setBalance(res.balance);
+    setHistorial((h) => [...h, ...res.historial]);
+    setEvento(res.texto);
+  };
+
   const disparar = (idx: number) => {
-    if (finJuego || disparos.has(idx) || !barcos) return;
-    const barco = barcoEn.get(idx);
-    const resultado: Resultado = barco ? "impacto" : "agua";
-    const nuevos = new Map(disparos).set(idx, resultado);
-    let nuevoBalance = balance - BATALLA_CONFIG.costoDisparo;
-    let texto = barco ? `Impacto en ${coord(idx)}.` : `Agua en ${coord(idx)}.`;
+    if (finJuego || disparos.has(idx) || cola.includes(idx) || !barcos) return;
+    const siguiente = [...cola, idx];
+    const cupo = Math.min(porIteracion, BATALLA_CONFIG.disparosTotales - disparos.size);
+    if (siguiente.length >= cupo) cerrarIteracion(siguiente);
+    else setCola(siguiente);
+  };
 
-    if (barco) {
-      const completo = barco.posiciones.every((p) => nuevos.get(p) === "impacto");
-      if (completo) {
-        const premio = BATALLA_CONFIG.recompensas[barco.celdas] ?? 0;
-        nuevoBalance += premio;
-        texto = `¡${barco.nombre} hundido! +${dinero(premio)}`;
-      }
-    }
-
-    setDisparos(nuevos);
-    setRestantes((r) => r - 1);
-    setBalance(nuevoBalance);
-    setHistorial((h) => [...h, nuevoBalance]);
-    setEvento(texto);
+  const cambiarPorIteracion = (crudo: number) => {
+    const v = Math.min(BATALLA_CONFIG.disparosPorIteracionMax, Math.max(1, Math.round(crudo)));
+    setPorIteracion(v);
+    const cupo = Math.min(v, BATALLA_CONFIG.disparosTotales - disparos.size);
+    if (cola.length > 0 && cola.length >= cupo) cerrarIteracion(cola);
   };
 
   const delta = balance - BATALLA_CONFIG.balanceInicial;
@@ -270,9 +291,7 @@ export function BatallaNaval() {
             value={porIteracion}
             onChange={(e) => {
               const v = Math.round(Number(e.target.value));
-              if (Number.isFinite(v)) {
-                setPorIteracion(Math.min(BATALLA_CONFIG.disparosPorIteracionMax, Math.max(1, v)));
-              }
+              if (Number.isFinite(v)) cambiarPorIteracion(v);
             }}
             className="w-24 rounded-lg border border-primary/35 bg-brand-paper px-3 py-2.5 text-center font-titulo text-lg tabular-nums"
           />
@@ -379,6 +398,7 @@ export function BatallaNaval() {
                       key={f}
                       fila={f}
                       disparos={disparos}
+                      cola={cola}
                       barcoEn={barcoEn}
                       hundidos={hundidos}
                       finJuego={finJuego}
@@ -400,7 +420,8 @@ export function BatallaNaval() {
             aria-live="polite"
             className="mt-4 min-h-7 text-base font-semibold text-brand-violet md:text-lg"
           >
-            {evento ?? "Toca una celda para disparar. Cada disparo cuesta US$ 10.000."}
+            {evento ??
+              "Toca celdas para armar la iteración. El resultado se revela al completarla."}
           </p>
 
           {/* Leyenda: estados y flota, en módulo de marca. */}
@@ -454,12 +475,14 @@ export function BatallaNaval() {
                 {dinero(150_000)}, 4 celdas {dinero(240_000)}, 5 celdas {dinero(350_000)}.
               </li>
               <li>
-                El agua se marca con X. El impacto muestra la estrella. Al hundirse, la estrella se
-                rellena y la celda toma el color completo del barco.
+                Eliges cuántos disparos van en cada iteración. Mientras eliges, las celdas quedan
+                marcadas y no se revela agua, impacto ni hundido. Al completar la iteración se
+                resuelven todos juntos: el balance y la gráfica también.
               </li>
               <li>
-                Los disparos por iteración son solo informativos: el contador se reinicia solo y
-                marca la gráfica.
+                El agua se marca con X. El impacto muestra un fueguito 🔥, igual en todos los
+                barcos. Solo al hundirse — al cierre de esa iteración — la celda toma el color del
+                barco.
               </li>
               <li>Al quedarte sin disparos se revelan los barcos que quedaron a flote.</li>
             </ul>
@@ -511,6 +534,7 @@ export function BatallaNaval() {
 function FilaTablero({
   fila,
   disparos,
+  cola,
   barcoEn,
   hundidos,
   finJuego,
@@ -518,6 +542,7 @@ function FilaTablero({
 }: {
   fila: number;
   disparos: Map<number, Resultado>;
+  cola: number[];
   barcoEn: Map<number, Barco>;
   hundidos: Set<string>;
   finJuego: boolean;
@@ -534,6 +559,7 @@ function FilaTablero({
       {Array.from({ length: BATALLA_CONFIG.columnas }, (_, c) => {
         const idx = fila * BATALLA_CONFIG.columnas + c;
         const resultado = disparos.get(idx);
+        const enCola = cola.includes(idx);
         const barco = barcoEn.get(idx);
         const hundido = barco ? hundidos.has(barco.id) : false;
         const revelado = finJuego && !resultado && barco;
@@ -543,19 +569,32 @@ function FilaTablero({
         let clase =
           "flex aspect-square items-center justify-center rounded-[2px] border transition-colors duration-200";
 
-        if (resultado === "agua") {
+        let aria = `Disparar en ${coord(idx)}`;
+        if (enCola && !resultado) {
+          clase += " border-brand-violet/40 bg-brand-mint";
+          contenido = <span aria-hidden className="h-2 w-2 rounded-full bg-brand-ink" />;
+          aria = `Seleccionado en ${coord(idx)}`;
+        } else if (resultado === "agua") {
           clase += " border-brand-violet/10 bg-brand-lavender/20 text-brand-violet/70";
           contenido = <MarcaAgua />;
-        } else if (barco && (resultado === "impacto" || revelado)) {
-          // Impacto: estrella de contorno. Hundido: estrella rellena, borde
-          // tinta y grano, como las superficies de marca.
+          aria = `Agua en ${coord(idx)}`;
+        } else if (barco && resultado === "impacto" && !hundido) {
+          estilo = { backgroundColor: IMPACTO_FONDO, borderColor: "rgb(46 41 78 / 0.25)" };
+          contenido = (
+            <span aria-hidden className="text-[clamp(0.85rem,2.4vw,1.15rem)] leading-none">
+              🔥
+            </span>
+          );
+          aria = `Impacto en ${coord(idx)}`;
+        } else if (barco && (hundido || revelado)) {
           estilo = hundido
             ? { backgroundColor: barco.color, borderColor: "#2E294E", borderWidth: 2 }
             : { backgroundColor: barco.color, borderColor: "rgb(46 41 78 / 0.25)" };
-          if (resultado === "impacto") {
-            contenido = <CeldaMarca tinta={barco.tinta} rellena={hundido} />;
+          if (hundido) {
+            contenido = <CeldaMarca tinta={barco.tinta} rellena />;
+            clase += " grain";
+            aria = `${barco.nombre} hundido en ${coord(idx)}`;
           }
-          if (hundido) clase += " grain";
         } else {
           clase += finJuego
             ? " border-brand-violet/10 bg-brand-paper/50"
@@ -566,8 +605,8 @@ function FilaTablero({
           <button
             key={idx}
             type="button"
-            aria-label={`Disparar en ${coord(idx)}`}
-            disabled={Boolean(resultado) || finJuego}
+            aria-label={aria}
+            disabled={Boolean(resultado) || enCola || finJuego}
             onClick={() => onDisparar(idx)}
             className={clase}
             style={estilo}

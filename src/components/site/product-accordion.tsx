@@ -6,6 +6,7 @@ import {
   modularCardCrest,
   modularCardFamily,
 } from "@/components/home/brand/modular";
+import { CardArt } from "@/components/site/card-art";
 import { englishProducts, interaccionProducts, type Product, type ProductLine } from "@/content";
 import { useKeepInView } from "@/hooks/use-keep-in-view";
 import { cn } from "@/lib/utils";
@@ -49,7 +50,10 @@ function ProductTile({
   useKeepInView(ref, open);
   const en = product.line === "en";
   const tileClass = cn(
-    "grain group relative flex h-44 w-full flex-col justify-end overflow-hidden rounded-2xl p-6 text-left outline-none transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] focus-visible:z-10 focus-visible:scale-[1.03] sm:h-60 md:p-7 xl:h-72",
+    "grain group relative flex w-full flex-col overflow-hidden rounded-2xl p-6 text-left outline-none transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] focus-visible:z-10 focus-visible:scale-[1.03] md:p-7",
+    product.art
+      ? "h-[22rem] sm:h-[24rem] xl:h-[26rem]"
+      : "h-44 justify-end sm:h-60 xl:h-72",
     (en ? TEXT_EN : TEXT_IX)[index % 4],
   );
   const cue = product.to ? "Hacer el test" : open ? "Cerrar" : "Ver más";
@@ -73,10 +77,15 @@ function ProductTile({
       />
       <span
         aria-hidden
-        className="absolute top-5 right-5 translate-y-1 bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
+        className="absolute top-5 right-5 z-[2] translate-y-1 bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
       >
         {cue} →
       </span>
+      {product.art ? (
+        <div className="relative z-[1] mx-auto mt-10 aspect-square w-[62%] max-w-[11rem] overflow-hidden rounded-xl bg-brand-paper ring-1 ring-brand-ink/12">
+          <CardArt src={product.art} />
+        </div>
+      ) : null}
       <div className="relative mt-auto min-h-[6.25rem] w-full">
         <h3 className="font-titulo min-h-[3.25rem] text-xl leading-snug">{product.title}</h3>
         <p className="mt-2 min-h-[2.5rem] text-sm leading-relaxed opacity-90">{product.lede}</p>

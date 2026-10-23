@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { GeometricMesh } from "@/components/site/geometric-mesh";
 import { ArquetipoIlustracion } from "@/components/test-deformacion/arquetipo-ilustracion";
 import {
   CIERRE,
@@ -142,7 +141,6 @@ export function TestExperience() {
 
   return (
     <div className="relative">
-      <GeometricMesh variant="thread" className="opacity-12" />
       {paso === "portada" ? <Portada onStart={empezar} /> : null}
       {paso === "pregunta" ? (
         <Pregunta

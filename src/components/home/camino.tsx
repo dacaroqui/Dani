@@ -8,6 +8,8 @@ import {
   modularCardFamily,
 } from "@/components/home/brand/modular";
 import { ShiftBand } from "@/components/home/brand/shift-band";
+import { CardArt } from "@/components/site/card-art";
+import { ToolTile } from "@/components/site/tool-tile";
 import { cn } from "@/lib/utils";
 
 /**
@@ -98,7 +100,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
                 <Link
                   to={camino.lineTo}
                   className={cn(
-                    "grain group relative flex h-44 flex-col justify-end overflow-hidden rounded-2xl p-6 outline-none transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] focus-visible:z-10 focus-visible:scale-[1.03] sm:h-60 md:p-7 xl:h-72",
+                    "grain group relative flex h-[22rem] flex-col overflow-hidden rounded-2xl p-6 outline-none transition-transform duration-500 ease-out hover:z-10 hover:scale-[1.03] focus-visible:z-10 focus-visible:scale-[1.03] sm:h-[24rem] md:p-7 xl:h-[26rem]",
                     (en ? TEXT_EN : TEXT_IX)[i % 4],
                   )}
                 >
@@ -120,10 +122,13 @@ export function Camino({ camino }: { camino: CaminoData }) {
                   />
                   <span
                     aria-hidden
-                    className="absolute top-5 right-5 translate-y-1 bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
+                    className="absolute top-5 right-5 z-[2] translate-y-1 bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
                   >
                     Ver más →
                   </span>
+                  <div className="relative z-[1] mx-auto mt-10 aspect-square w-[62%] max-w-[11rem] overflow-hidden rounded-xl bg-brand-paper ring-1 ring-brand-ink/12">
+                    <CardArt src={p.art} />
+                  </div>
                   <div className="relative mt-auto min-h-[6.25rem] w-full">
                     <h3 className="font-titulo min-h-[3.25rem] text-xl leading-snug">{p.nombre}</h3>
                     <p className="mt-2 min-h-[2.5rem] text-sm leading-relaxed opacity-90">{p.lede}</p>
@@ -132,6 +137,17 @@ export function Camino({ camino }: { camino: CaminoData }) {
               </li>
             ))}
           </ul>
+          {!en ? (
+            <ToolTile
+              to="/herramientas/batalla-naval"
+              kicker="Juego jugable"
+              art="/cards/ilustracion_barquito.webp"
+              title="Batalla Naval Ágil"
+              lede="40 disparos, US$ 400.000 y cinco barcos escondidos. La decisión con recursos limitados, en tablero."
+              cue="Jugar"
+              className="mt-8"
+            />
+          ) : null}
         </div>
       </div>
     </section>

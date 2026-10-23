@@ -20,7 +20,7 @@ export const Route = createFileRoute("/herramientas/batalla-naval")({
 
 function BatallaNavalPage() {
   return (
-    <SiteLayout>
+    <SiteLayout mesh="edge">
       <main>
         <PageIntro
           eyebrow="Interacciones · Herramienta de taller"
