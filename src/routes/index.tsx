@@ -5,7 +5,6 @@ import { SinPelos } from "@/components/home/sin-pelos";
 import { Camino } from "@/components/home/camino";
 import { ComoTrabajo } from "@/components/home/como-trabajo";
 import { DaniSection } from "@/components/home/dani-section";
-import { MeshSeam } from "@/components/home/mesh-seam";
 import { Cta } from "@/components/home/cta";
 import { caminos } from "@/content";
 
@@ -44,7 +43,6 @@ function Index() {
         ))}
         <ComoTrabajo />
         <DaniSection />
-        <MeshSeam />
         <Cta />
       </main>
     </HomeLayout>

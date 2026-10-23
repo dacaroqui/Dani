@@ -24,7 +24,7 @@ export function SiteLayout({
 }) {
   return (
     <div className="brand relative min-h-svh overflow-x-clip bg-brand-paper text-brand-ink">
-      <GeometricMesh variant="page" tone="paper" className="fixed inset-0 z-0" />
+      <GeometricMesh variant="thread" className="fixed inset-0 z-0 opacity-10" />
       <Nav />
       {children}
       {closingBand ? <ClosingBand /> : null}
@@ -41,7 +41,6 @@ function ClosingBand() {
       aria-label="Hablemos"
       className="grain gradient-estado relative overflow-hidden text-brand-paper"
     >
-      <GeometricMesh variant="converge" tone="gradient" className="z-[1]" />
       <div className="relative z-10 mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-10 px-5 py-16 md:px-10 md:py-24">
         <div className="flex items-center gap-6 md:gap-8">
           <DaniStar mono="#F2F2F2" className="h-12 w-auto shrink-0 md:h-16" />
@@ -51,7 +50,6 @@ function ClosingBand() {
         </div>
         <Link
           to="/contacto"
-          data-mesh-origin
           className="group inline-flex items-center gap-3 rounded-xl bg-brand-mint px-8 py-4 text-sm font-bold tracking-[0.12em] text-brand-ink uppercase transition-transform duration-200 hover:-translate-y-1 hover:rotate-1"
         >
           Hablemos
@@ -85,7 +83,6 @@ export function PageIntro({
           ella hasta hacer scroll. */}
       <div className="grain relative h-[150px] overflow-hidden md:h-[220px]">
         <ModularScene palette="full" className="absolute inset-0 h-full w-full" />
-        <GeometricMesh variant="band" tone="hero" className="z-[2]" />
       </div>
       <div className="mx-auto max-w-[1400px] px-5 pt-12 pb-12 md:px-10 md:pt-16 md:pb-16">
         <div className="flex items-center gap-4">
