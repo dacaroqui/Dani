@@ -73,7 +73,7 @@ function layoutMesh(mesh: "page" | "edge" | "none") {
     case "none":
       return null;
     case "edge":
-      return <GeometricMesh variant="edge" className="fixed inset-x-0 top-0 z-0 h-40 md:h-52" />;
+      return <GeometricMesh variant="edge" className="fixed inset-0 z-0" />;
     case "page":
       return <GeometricMesh variant="thread" className="fixed inset-0 z-0" />;
     default: {
@@ -102,7 +102,10 @@ export function PageIntro({
       <div className="grain relative h-[150px] overflow-hidden md:h-[220px]">
         <ModularScene palette="full" className="absolute inset-0 h-full w-full" />
       </div>
-      <div className="mx-auto max-w-[1400px] px-5 pt-12 pb-12 md:px-10 md:pt-16 md:pb-16">
+      <div
+        data-mesh-surface="paper"
+        className="relative mx-auto max-w-[1400px] px-5 pt-12 pb-12 md:px-10 md:pt-16 md:pb-16"
+      >
         <div className="flex items-center gap-4">
           <DaniStar withGrain={false} className="h-8 w-auto" />
           <p className={cn("eyebrow", eyebrowClass)}>{eyebrow}</p>

@@ -95,6 +95,23 @@ export function GeometricMesh({
       });
 
       ctx.lineCap = "round";
+      for (const b of graph.bokeh) {
+        const drift = reduced ? { dx: 0, dy: 0 } : nodeDrift(t, b.phase, 0.012);
+        const x = (b.x + drift.dx) * w;
+        const y = (b.y + drift.dy) * h;
+        const surface = hitSurface(surfaces, wrap, x, y, tone, x / w);
+        const fill = bokehFill(surface, b.hue);
+        const grd = ctx.createRadialGradient(x, y, 0, x, y, b.r);
+        grd.addColorStop(0, hexAlpha(fill, 0.45));
+        grd.addColorStop(0.55, hexAlpha(fill, 0.16));
+        grd.addColorStop(1, hexAlpha(fill, 0));
+        ctx.fillStyle = grd;
+        ctx.beginPath();
+        ctx.arc(x, y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.lineCap = "round";
       for (const [ia, ib] of graph.edges) {
         const a = pts[ia];
         const b = pts[ib];
@@ -111,16 +128,6 @@ export function GeometricMesh({
 
       for (const p of pts) {
         const ink = surfaceInk(p.surface, p.near);
-        if (ink.glow && p.hue % 3 === 0) {
-          ctx.save();
-          ctx.fillStyle = hexAlpha(ink.fill, 0.14);
-          ctx.shadowColor = hexAlpha(ink.fill, 0.4);
-          ctx.shadowBlur = 16;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 7.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
         ctx.fillStyle = hexAlpha(p.near && ink.hi ? ink.hi : ink.fill, ink.nodeA);
         ctx.beginPath();
         ctx.arc(p.x, p.y, ink.nodeR, 0, Math.PI * 2);
@@ -155,6 +162,25 @@ export function GeometricMesh({
   );
 }
 
+function bokehFill(surface: Surface, hue: number) {
+  switch (surface) {
+    case "paper":
+      return hue % 2 === 0 ? BRAND.lavender : BRAND.green;
+    case "lavender":
+      return hue % 2 === 0 ? "#4A3F78" : BRAND.paper;
+    case "mint":
+      return BRAND.green;
+    case "green":
+      return BRAND.mint;
+    case "field":
+      return hue % 2 === 0 ? BRAND.lavender : "#B5ACE8";
+    default: {
+      const _n: never = surface;
+      return _n;
+    }
+  }
+}
+
 function surfaceInk(surface: Surface, near: boolean) {
   switch (surface) {
     case "paper":
@@ -162,55 +188,50 @@ function surfaceInk(surface: Surface, near: boolean) {
         stroke: BRAND.violet,
         fill: BRAND.violet,
         hi: near ? BRAND.green : null,
-        lineA: near ? 0.55 : 0.25,
-        nodeA: near ? 0.58 : 0.44,
-        lineW: 0.85,
-        nodeR: near ? 2.6 : 2.2,
-        glow: false,
+        lineA: near ? 0.62 : 0.36,
+        nodeA: near ? 0.82 : 0.58,
+        lineW: 1,
+        nodeR: near ? 3.4 : 2.8,
       };
     case "lavender":
       return {
         stroke: "#4A3F78",
         fill: "#4A3F78",
         hi: near ? BRAND.mint : BRAND.paper,
-        lineA: near ? 0.55 : 0.48,
-        nodeA: near ? 0.58 : 0.5,
-        lineW: 0.9,
-        nodeR: near ? 2.8 : 2.3,
-        glow: false,
+        lineA: near ? 0.62 : 0.5,
+        nodeA: near ? 0.78 : 0.58,
+        lineW: 1,
+        nodeR: near ? 3.4 : 2.8,
       };
     case "mint":
       return {
         stroke: BRAND.green,
         fill: BRAND.green,
         hi: null,
-        lineA: near ? 0.52 : 0.4,
-        nodeA: near ? 0.55 : 0.45,
-        lineW: 0.9,
-        nodeR: near ? 2.8 : 2.3,
-        glow: false,
+        lineA: near ? 0.58 : 0.42,
+        nodeA: near ? 0.7 : 0.52,
+        lineW: 1,
+        nodeR: near ? 3.2 : 2.6,
       };
     case "green":
       return {
         stroke: BRAND.mint,
         fill: BRAND.mint,
         hi: BRAND.paper,
-        lineA: near ? 0.58 : 0.48,
-        nodeA: near ? 0.6 : 0.5,
-        lineW: 0.95,
-        nodeR: near ? 2.9 : 2.4,
-        glow: false,
+        lineA: near ? 0.62 : 0.5,
+        nodeA: near ? 0.72 : 0.56,
+        lineW: 1,
+        nodeR: near ? 3.3 : 2.7,
       };
     case "field":
       return {
         stroke: near ? "#B5ACE8" : BRAND.lavender,
         fill: near ? "#B5ACE8" : BRAND.lavender,
         hi: BRAND.paper,
-        lineA: near ? 0.74 : 0.48,
-        nodeA: near ? 0.78 : 0.5,
+        lineA: near ? 0.78 : 0.48,
+        nodeA: near ? 0.78 : 0.65,
         lineW: 1,
-        nodeR: near ? 3.4 : 2.6,
-        glow: true,
+        nodeR: near ? 3.4 : 2.8,
       };
     default: {
       const _n: never = surface;
