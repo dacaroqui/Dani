@@ -11,10 +11,10 @@ import { ShiftBand } from "@/components/home/brand/shift-band";
 import { cn } from "@/lib/utils";
 
 /**
- * IMV va primero (decisión de Dani). Cada línea abre con columnas que
- * cruzan de color y, en English, una banda de planos más la malla tenue.
- * Las tarjetas de Interacciones de Máximo Valor son columnas con barras
- * de distinta altura; las de English siguen siendo teselas en S.
+ * IMV va primero (decisión de Dani). Cada línea abre con la composición
+ * modular (columnas + círculos/semicírculos) y, en English, una banda de
+ * planos más la malla tenue, sin teselado de estrella. Las tarjetas IMV
+ * van coronadas por la cresta; las de English siguen siendo teselas en S.
  */
 
 // Tinta legible por tesela (AA): papel sobre los tonos profundos de

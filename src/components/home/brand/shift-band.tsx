@@ -5,8 +5,9 @@ import { GeometricMesh } from "@/components/site/geometric-mesh";
 import { cn } from "@/lib/utils";
 
 /**
- * Banda de transición entre líneas: solo columnas que se funden de una
- * familia a la otra. Sin bola, sin cápsula y sin teselado de estrella.
+ * Banda de transición entre líneas: las composiciones modulares (columnas
+ * + círculos/semicírculos) se funden de una familia a la otra. Sin
+ * cápsula suelta ni estrella teselada ni estrella encima de la banda.
  */
 
 export function ShiftBand({

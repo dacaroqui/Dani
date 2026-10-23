@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { GeometricMesh } from "@/components/site/geometric-mesh";
-import { ModularCardTile, modularCardFamily } from "@/components/home/brand/modular";
+import {
+  ModularCardTile,
+  modularCardCrest,
+  modularCardFamily,
+} from "@/components/home/brand/modular";
 import {
   CIERRE,
   CONTACTO,
@@ -475,7 +479,11 @@ function Resultado({
         <h3 className="font-titulo text-2xl">Los cuatro arquetipos</h3>
         <div className="card-marca grain mt-5 flex flex-col gap-5 p-6 md:flex-row md:items-center md:p-8">
           <div className="relative hidden h-28 w-24 shrink-0 overflow-hidden md:block">
-            <ModularCardTile family={modularCardFamily(0)} className="h-full w-full" />
+            <ModularCardTile
+              family={modularCardFamily(0)}
+              crest={modularCardCrest(0)}
+              className="h-full w-full"
+            />
           </div>
           <div className="flex-1">
             <p className="font-titulo text-xl">Documento completo en PDF</p>
