@@ -402,7 +402,7 @@ export function cursorPush(
   return { dx: (dx / d) * w * strength, dy: (dy / d) * w * strength, w };
 }
 
-export const LINK_DIST = 150;
+export const LINK_DIST = 110;
 export const CURSOR_LINK = 185;
 export const CURSOR_BOOST = 165;
 export const CURSOR_PUSH_R = 130;
@@ -431,7 +431,7 @@ export type SwarmMouse = {
 };
 
 export function swarmCount(width: number) {
-  return width < 768 ? { dots: 48, bokeh: 8 } : { dots: 82, bokeh: 10 };
+  return width < 768 ? { dots: 70, bokeh: 12 } : { dots: 150, bokeh: 18 };
 }
 
 export function createSwarm(
@@ -454,11 +454,11 @@ export function createSwarm(
       vy: Math.sin(angle) * speed,
       baseVx: Math.cos(angle) * speed,
       baseVy: Math.sin(angle) * speed,
-      r: 1.3 + rng() * 1.9,
-      alpha: 0.28 + rng() * 0.4,
+      r: 2 + rng() * 1.2,
+      alpha: 0.78 + rng() * 0.17,
       hue: i % 4,
       bokeh: isBokeh,
-      bokehR: 4.5 + rng() * 2.5,
+      bokehR: 8 + rng() * 6,
     });
   }
   return out;
