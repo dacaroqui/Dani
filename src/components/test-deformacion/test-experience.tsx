@@ -481,8 +481,8 @@ function Resultado({
 
       <section className="mt-24">
         <h3 className="font-titulo text-2xl">Los cuatro arquetipos</h3>
-        <div className="grain relative mt-5 flex flex-col gap-5 overflow-hidden p-6 text-brand-paper md:flex-row md:items-center md:p-8">
-          <ModularCardTile family="violet" crest="green" className="absolute inset-0 h-full w-full" />
+        <div className="grain relative mt-5 flex flex-col gap-5 overflow-hidden rounded-2xl p-6 text-brand-paper md:flex-row md:items-center md:p-8">
+          <ModularCardTile aspect={3.5} family="violet" crest="green" className="absolute inset-0 h-full w-full" />
           <div className="relative z-[1] hidden h-28 w-28 shrink-0 md:block">
             <ArquetipoIlustracion perfil={perfil} />
           </div>
@@ -509,9 +509,10 @@ function Resultado({
           {ORDEN_PERFILES.filter((c) => c !== perfil).map((c, i) => (
             <li
               key={c}
-              className="grain group relative overflow-hidden p-5 text-brand-paper transition-transform duration-500 ease-out hover:scale-[1.01] md:p-7"
+              className="grain group relative overflow-hidden rounded-2xl p-5 text-brand-paper transition-transform duration-500 ease-out hover:scale-[1.01] md:p-7"
             >
               <ModularCardTile
+                aspect={3.5}
                 family={i % 2 === 0 ? "violet" : "green"}
                 crest={i % 2 === 0 ? "green" : "violet"}
                 className="absolute inset-0 h-full w-full"
@@ -534,8 +535,8 @@ function Resultado({
         </ul>
       </section>
 
-      <section className="grain relative mt-24 overflow-hidden p-8 text-brand-paper md:p-10 [&>*:not(svg)]:relative [&>*:not(svg)]:z-[1]">
-        <ModularCardTile family="green" crest="violet" className="absolute inset-0 h-full w-full" />
+      <section className="grain relative mt-24 overflow-hidden rounded-2xl p-8 text-brand-paper md:p-10 [&>*:not(svg)]:relative [&>*:not(svg)]:z-[1]">
+        <ModularCardTile aspect={1.6} family="green" crest="violet" className="absolute inset-0 h-full w-full" />
         <h3 className="font-titulo text-3xl md:text-4xl">{CIERRE.titulo}</h3>
         {CIERRE.parrafos.map((par) => (
           <p key={par.slice(0, 24)} className="mt-4 max-w-2xl text-base leading-relaxed md:text-lg">
@@ -572,7 +573,7 @@ function Resultado({
           href={CONTACTO.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 block border border-brand-paper/30 p-4 transition-colors hover:bg-brand-ink/15"
+          className="mt-6 block rounded-xl border border-brand-paper/30 p-4 transition-colors hover:bg-brand-ink/15"
         >
           <p className="font-titulo text-lg">{CONTACTO.nombre}</p>
           <p className="text-sm text-brand-paper/80">{CONTACTO.organizacion}</p>
