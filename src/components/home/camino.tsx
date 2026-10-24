@@ -124,7 +124,8 @@ export function Camino({ camino }: { camino: CaminoData }) {
                     className="absolute inset-0 bg-brand-ink/0 transition-colors duration-500 group-hover:bg-brand-ink/15 group-has-[:focus-visible]:bg-brand-ink/15"
                   />
                   <Link
-                    to={camino.lineTo}
+                    to={en ? "/ingles/$slug" : "/interacciones/$slug"}
+                    params={{ slug: p.slug }}
                     aria-label={`Ver más: ${p.nombre}`}
                     className="absolute inset-0 z-[1] rounded-2xl outline-none"
                   />

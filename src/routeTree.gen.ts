@@ -22,6 +22,8 @@ import { Route as TestDeformadoRouteImport } from './routes/test-deformado'
 import { Route as TestInglesRouteImport } from './routes/test-ingles'
 import { Route as HerramientasIndexRouteImport } from './routes/herramientas.index'
 import { Route as HerramientasBatallaNavalRouteImport } from './routes/herramientas.batalla-naval'
+import { Route as InglesSlugRouteImport } from './routes/ingles_.$slug'
+import { Route as InteraccionesSlugRouteImport } from './routes/interacciones_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -89,6 +91,16 @@ const HerramientasBatallaNavalRoute =
     path: '/batalla-naval',
     getParentRoute: () => HerramientasRoute,
   } as any)
+const InglesSlugRoute = InglesSlugRouteImport.update({
+  id: '/ingles_/$slug',
+  path: '/ingles/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InteraccionesSlugRoute = InteraccionesSlugRouteImport.update({
+  id: '/interacciones_/$slug',
+  path: '/interacciones/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -103,6 +115,8 @@ export interface FileRoutesByFullPath {
   '/test-deformado': typeof TestDeformadoRoute
   '/test-ingles': typeof TestInglesRoute
   '/herramientas/batalla-naval': typeof HerramientasBatallaNavalRoute
+  '/ingles/$slug': typeof InglesSlugRoute
+  '/interacciones/$slug': typeof InteraccionesSlugRoute
   '/herramientas/': typeof HerramientasIndexRoute
 }
 export interface FileRoutesByTo {
@@ -117,6 +131,8 @@ export interface FileRoutesByTo {
   '/test-deformado': typeof TestDeformadoRoute
   '/test-ingles': typeof TestInglesRoute
   '/herramientas/batalla-naval': typeof HerramientasBatallaNavalRoute
+  '/ingles/$slug': typeof InglesSlugRoute
+  '/interacciones/$slug': typeof InteraccionesSlugRoute
   '/herramientas': typeof HerramientasIndexRoute
 }
 export interface FileRoutesById {
@@ -133,6 +149,8 @@ export interface FileRoutesById {
   '/test-deformado': typeof TestDeformadoRoute
   '/test-ingles': typeof TestInglesRoute
   '/herramientas/batalla-naval': typeof HerramientasBatallaNavalRoute
+  '/ingles_/$slug': typeof InglesSlugRoute
+  '/interacciones_/$slug': typeof InteraccionesSlugRoute
   '/herramientas/': typeof HerramientasIndexRoute
 }
 export interface FileRouteTypes {
@@ -150,6 +168,8 @@ export interface FileRouteTypes {
     | '/test-deformado'
     | '/test-ingles'
     | '/herramientas/batalla-naval'
+    | '/ingles/$slug'
+    | '/interacciones/$slug'
     | '/herramientas/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -164,6 +184,8 @@ export interface FileRouteTypes {
     | '/test-deformado'
     | '/test-ingles'
     | '/herramientas/batalla-naval'
+    | '/ingles/$slug'
+    | '/interacciones/$slug'
     | '/herramientas'
   id:
     | '__root__'
@@ -179,6 +201,8 @@ export interface FileRouteTypes {
     | '/test-deformado'
     | '/test-ingles'
     | '/herramientas/batalla-naval'
+    | '/ingles_/$slug'
+    | '/interacciones_/$slug'
     | '/herramientas/'
   fileRoutesById: FileRoutesById
 }
@@ -194,6 +218,8 @@ export interface RootRouteChildren {
   TestRoute: typeof TestRoute
   TestDeformadoRoute: typeof TestDeformadoRoute
   TestInglesRoute: typeof TestInglesRoute
+  InglesSlugRoute: typeof InglesSlugRoute
+  InteraccionesSlugRoute: typeof InteraccionesSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -289,6 +315,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HerramientasBatallaNavalRouteImport
       parentRoute: typeof HerramientasRoute
     }
+    '/ingles_/$slug': {
+      id: '/ingles_/$slug'
+      path: '/ingles/$slug'
+      fullPath: '/ingles/$slug'
+      preLoaderRoute: typeof InglesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/interacciones_/$slug': {
+      id: '/interacciones_/$slug'
+      path: '/interacciones/$slug'
+      fullPath: '/interacciones/$slug'
+      preLoaderRoute: typeof InteraccionesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -318,6 +358,8 @@ const rootRouteChildren: RootRouteChildren = {
   TestRoute: TestRoute,
   TestDeformadoRoute: TestDeformadoRoute,
   TestInglesRoute: TestInglesRoute,
+  InglesSlugRoute: InglesSlugRoute,
+  InteraccionesSlugRoute: InteraccionesSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
