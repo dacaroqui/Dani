@@ -30,6 +30,7 @@ import {
 } from "@/lib/test-deformacion/logic";
 import { PAIS_POR_DEFECTO, PAISES } from "@/lib/test-deformacion/paises";
 import { cn } from "@/lib/utils";
+import { ModularCardTile } from "@/components/home/brand/modular";
 
 type Paso = "portada" | "pregunta" | "formulario" | "resultado";
 
@@ -480,19 +481,20 @@ function Resultado({
 
       <section className="mt-24">
         <h3 className="font-titulo text-2xl">Los cuatro arquetipos</h3>
-        <div className="card-marca grain mt-5 flex flex-col gap-5 p-6 md:flex-row md:items-center md:p-8">
-          <div className="relative hidden h-28 w-28 shrink-0 overflow-hidden md:block">
+        <div className="grain relative mt-5 flex flex-col gap-5 overflow-hidden rounded-2xl p-6 text-brand-paper md:flex-row md:items-center md:p-8">
+          <ModularCardTile family="violet" crest="green" className="absolute inset-0 h-full w-full" />
+          <div className="relative z-[1] hidden h-28 w-28 shrink-0 md:block">
             <ArquetipoIlustracion perfil={perfil} />
           </div>
-          <div className="flex-1">
+          <div className="relative z-[1] flex-1">
             <p className="font-titulo text-xl">Documento completo en PDF</p>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-2 text-sm leading-relaxed opacity-90">
               Los cuatro perfiles enteros, con sus preguntas, prácticas y técnicas. Para leerlo
               con calma o compartirlo con tu equipo.
             </p>
           </div>
           <a
-            className={CTA}
+            className={cn(CTA, "relative z-[1]")}
             href="/los-cuatro-arquetipos.pdf"
             download="Los cuatro arquetipos - FACTOS.pdf"
           >
@@ -505,23 +507,24 @@ function Resultado({
         <h3 className="font-titulo text-2xl">Los otros tres perfiles</h3>
         <ul className="mt-6 grid gap-4">
           {ORDEN_PERFILES.filter((c) => c !== perfil).map((c, i) => (
-            <li key={c} className="card-marca grain relative overflow-hidden p-5 pl-7">
-              <span
-                aria-hidden
-                className={cn(
-                  "absolute inset-y-0 left-0 w-1.5",
-                  i === 0 ? "surface-violet" : i === 1 ? "surface-green" : "surface-lavender",
-                )}
+            <li
+              key={c}
+              className="grain group relative overflow-hidden rounded-2xl p-5 text-brand-paper transition-transform duration-500 ease-out hover:scale-[1.01] md:p-7"
+            >
+              <ModularCardTile
+                family={i % 2 === 0 ? "violet" : "green"}
+                crest={i % 2 === 0 ? "green" : "violet"}
+                className="absolute inset-0 h-full w-full"
               />
-              <div className="flex items-start gap-4">
+              <div className="relative z-[1] flex items-center gap-5 md:gap-7">
                 <ArquetipoIlustracion
                   perfil={c}
-                  className="h-16 w-16 shrink-0 md:h-20 md:w-20"
+                  className="h-16 w-16 shrink-0 md:h-24 md:w-24"
                   alt={PERFILES[c].nombre}
                 />
                 <div>
-                  <p className="font-titulo text-xl">{PERFILES[c].nombre}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <p className="font-titulo text-xl md:text-2xl">{PERFILES[c].nombre}</p>
+                  <p className="mt-2 text-sm leading-relaxed opacity-90 md:text-base">
                     {PERFILES[c].resumen}
                   </p>
                 </div>
