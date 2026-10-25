@@ -36,7 +36,7 @@ function lineAccent(line: ProductLine) {
  * hover que mueve la pieza y expande levemente la tarjeta. Al abrirla, el
  * detalle aparece debajo de la tesela.
  */
-function ProductTile({
+export function ProductTile({
   product,
   index,
   open,
@@ -58,7 +58,7 @@ function ProductTile({
       : "h-44 justify-end sm:h-60 xl:h-72",
     (en ? TEXT_EN : TEXT_IX)[paletteIndex % 4],
   );
-  const cue = product.to ? "Hacer el test" : open ? "Cerrar" : "Ver más";
+  const cue = product.to ? "Hacer el test" : product.slug ? "Ver más" : open ? "Cerrar" : "Ver más";
 
   return (
     <div>
@@ -89,6 +89,13 @@ function ProductTile({
           <Link
             to={product.to}
             aria-label={`${cue}: ${product.title}`}
+            className="absolute inset-0 z-[1] rounded-2xl outline-none"
+          />
+        ) : product.slug ? (
+          <Link
+            to={en ? "/ingles/$slug" : "/interacciones/$slug"}
+            params={{ slug: product.slug }}
+            aria-label={`Ver más: ${product.title}`}
             className="absolute inset-0 z-[1] rounded-2xl outline-none"
           />
         ) : (
@@ -129,7 +136,7 @@ function ProductTile({
           <p className="mt-2 min-h-[2.5rem] text-sm leading-relaxed opacity-90">{product.lede}</p>
         </div>
       </div>
-      {open && !product.to ? (
+      {open && !product.to && !product.slug ? (
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
           {product.body}
         </p>

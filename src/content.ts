@@ -27,6 +27,8 @@ export type Product = {
   body: string;
   to?: "/test-deformado" | "/test-ingles";
   art?: string;
+  /** Página de detalle: /interacciones/<slug> o /ingles/<slug>. */
+  slug?: string;
   fullTitle?: string;
 };
 
@@ -38,6 +40,7 @@ export const englishProducts: Product[] = [
     lede: "Ensaya la conversación que importa, no un guion.",
     body: "Simulamos la entrevista real: ritmo, silencios, cómo sostener una pregunta difícil. Sales con criterio, no con un guion que se rompe al primer desvío.",
     art: "/cards/card_eng_interview.webp",
+    slug: "english-interview",
   },
   {
     id: "en-coaching",
@@ -46,6 +49,7 @@ export const englishProducts: Product[] = [
     lede: "Hablar sin traducir primero: práctica real, en voz alta.",
     body: "Acompañamiento uno a uno sobre tu práctica real: reuniones, negociación, liderazgo en otra lengua. Menos clases sueltas, más presencia.",
     art: "/cards/card_eng_talk.webp",
+    slug: "talk-to-me",
   },
   {
     id: "en-orales",
@@ -54,6 +58,7 @@ export const englishProducts: Product[] = [
     lede: "Sostén la sala en inglés cuando el plan se tuerce.",
     body: "Una presentación no es un texto leído en voz alta. Trabajamos estructura, cuerpo y la capacidad de responder cuando alguien interrumpe el guion.",
     art: "/cards/card_eng_presentations.webp",
+    slug: "delivering-presentations",
   },
   {
     id: "en-being",
@@ -63,6 +68,7 @@ export const englishProducts: Product[] = [
     lede: "Inglés de negocio practicado en grupo, en interacción real.",
     body: "El inglés de negocio se sostiene en grupo: turnos, desacuerdos y la capacidad de intervenir sin traducir primero. BEING es esa práctica, en sala.",
     art: "/cards/card_eng_being.webp",
+    slug: "being",
   },
 ];
 
@@ -82,6 +88,7 @@ export const interaccionProducts: Product[] = [
     lede: "Un hilo, no el centro: cómo deformarse sin perder el eje.",
     body: "Deformación no es el producto. Es la anotación que recorre el trabajo: la forma en que una práctica viva se tuerce para seguir siendo fiel. El libro acompaña; no sustituye la sala.",
     art: "/cards/card_imv_libro.webp",
+    slug: "libro-deformacion-autentica",
   },
   {
     id: "ix-maletin",
@@ -90,6 +97,7 @@ export const interaccionProducts: Product[] = [
     lede: "Recursos con criterio de uso, no un recetario.",
     body: "No es un recetario. Cada actividad llega con criterio de uso: qué sostiene, qué rompe, cuándo no sacarla. Un punto de partida, no un destino.",
     art: "/cards/card_imv_mapa.webp",
+    slug: "mapa-de-actividades-portatiles",
   },
   {
     id: "ix-flow",
@@ -98,6 +106,7 @@ export const interaccionProducts: Product[] = [
     lede: "Diseña el ritmo del grupo, no el del PowerPoint.",
     body: "Una forma de construir experiencias de aprendizaje que respiran con quienes están en la sala. Útil cuando el contenido ya lo tienes y lo que falla es el pulso.",
     art: "/cards/card_imv_flow.webp",
+    slug: "flow-learning",
   },
   {
     id: "ix-lideres",
@@ -105,8 +114,9 @@ export const interaccionProducts: Product[] = [
     title: "SEEING",
     fullTitle: "Secretos de la Educación Experiencial en Interacciones Grupales",
     lede: "La experiencia como maestra, aplicada a grupos.",
-    body: "Un recorrido para quien facilita grupos: leer la interacción, decidir con criterio e intervenir — o no — cuando el equipo se sale del plan.",
+    body: "Un recorrido para quien facilita grupos: leer la interacción, decidir con criterio e intervenir, o no, cuando el equipo se sale del plan.",
     art: "/cards/card_imv_seeing.webp",
+    slug: "seeing",
   },
 ];
 
@@ -294,7 +304,7 @@ export const pathSteps = [
   },
   {
     name: "Práctica",
-    text: "Intervenir en tu sala real — o en tu inglés real — con alguien que lee lo que tú no puedes ver.",
+    text: "Intervenir en tu sala real, o en tu inglés real, con alguien que lee lo que tú no puedes ver.",
   },
   {
     name: "Desarrollo",
@@ -378,7 +388,7 @@ export function testResult(score: number) {
   if (score >= 8) {
     return {
       title: "El criterio ya está. Falta sostenerlo.",
-      body: "Respondes desde la sala, no desde el catálogo. El riesgo ahora no es la falta de herramientas: es no darte permiso de intervenir — o de no hacerlo — cuando más duele.",
+      body: "Respondes desde la sala, no desde el catálogo. El riesgo ahora no es la falta de herramientas: es no darte permiso de intervenir, o de no hacerlo, cuando más duele.",
     };
   }
   if (score >= 5) {
@@ -447,7 +457,7 @@ export function englishTestResult(score: number) {
   if (score >= 8) {
     return {
       title: "Hablas desde la conversación, no desde la traducción.",
-      body: "El inglés no es tu freno: cuando se tuerce, rodeas y sigues. El siguiente trabajo no es más vocabulario — es ensayar las conversaciones que de verdad importan, con alguien que las sostenga contigo.",
+      body: "El inglés no es tu freno: cuando se tuerce, rodeas y sigues. El siguiente trabajo no es más vocabulario: es ensayar las conversaciones que de verdad importan, con alguien que las sostenga contigo.",
     };
   }
   if (score >= 5) {
@@ -458,7 +468,7 @@ export function englishTestResult(score: number) {
   }
   return {
     title: "El freno no es el vocabulario.",
-    body: "Cuando aprieta, te sales de la conversación: te callas, traduces, finges el hilo. No es un problema de inglés — es lo que te dices a ti mismo al hablarlo. Eso sí se entrena.",
+    body: "Cuando aprieta, te sales de la conversación: te callas, traduces, finges el hilo. No es un problema de inglés: es lo que te dices a ti mismo al hablarlo. Eso sí se entrena.",
   };
 }
 
@@ -470,7 +480,7 @@ export const figures = [
 
 // Home nueva: los dos caminos. Los nombres y etiquetas identifican cada
 // línea sin depender del color.
-export type CaminoProducto = { nombre: string; lede: string; art: string; fullTitle?: string };
+export type CaminoProducto = { nombre: string; lede: string; art: string; slug: string; fullTitle?: string };
 
 export type Camino = {
   id: "en" | "ix";
@@ -501,22 +511,26 @@ export const caminos: Camino[] = [
         nombre: "Libro Deformación Auténtica",
         lede: "Cómo deformarse sin perder el eje.",
         art: "/cards/card_imv_libro.webp",
+        slug: "libro-deformacion-autentica",
       },
       {
         nombre: "Mapa de Actividades Portátiles",
         lede: "Recursos con criterio de uso, no un recetario.",
         art: "/cards/card_imv_mapa.webp",
+        slug: "mapa-de-actividades-portatiles",
       },
       {
         nombre: "Flow Learning",
         lede: "Diseña el ritmo del grupo, no el del PowerPoint.",
         art: "/cards/card_imv_flow.webp",
+        slug: "flow-learning",
       },
       {
         nombre: "SEEING",
         fullTitle: "Secretos de la Educación Experiencial en Interacciones Grupales",
         lede: "La experiencia como maestra, aplicada a grupos.",
         art: "/cards/card_imv_seeing.webp",
+        slug: "seeing",
       },
     ],
   },
@@ -534,22 +548,26 @@ export const caminos: Camino[] = [
         nombre: "English Interview",
         lede: "Ensaya la conversación que importa, no un guion.",
         art: "/cards/card_eng_interview.webp",
+        slug: "english-interview",
       },
       {
         nombre: "Talk to Me",
         lede: "Hablar sin traducir primero: práctica real, en voz alta.",
         art: "/cards/card_eng_talk.webp",
+        slug: "talk-to-me",
       },
       {
         nombre: "Delivering Presentations",
         lede: "Sostén la sala en inglés cuando el plan se tuerce.",
         art: "/cards/card_eng_presentations.webp",
+        slug: "delivering-presentations",
       },
       {
         nombre: "BEING",
         fullTitle: "Business English Interactions in Groups",
         lede: "Inglés de negocio practicado en grupo, en interacción real.",
         art: "/cards/card_eng_being.webp",
+        slug: "being",
       },
     ],
   },

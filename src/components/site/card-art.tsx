@@ -1,21 +1,30 @@
+import { OutlineIcon, type OutlineIconName } from "@/components/site/outline-icon";
 import { cn } from "@/lib/utils";
 
 /**
- * Ilustración oficial de card: webp con png de respaldo. `object-contain`
- * para que la pieza transparente flote sin recortarse ni recuadro.
+ * Ilustración de card: ícono de línea de la marca, sin fondo, en el color
+ * del texto de la tarjeta (currentColor) para mantener el contraste.
+ * `src` acepta el nombre del ícono o una ruta heredada (/cards/card_imv_libro.webp).
  */
-export function CardArt({
-  src,
-  className,
-}: {
-  src: string;
-  className?: string | undefined;
-}) {
-  const png = src.endsWith(".webp") ? `${src.slice(0, -5)}.png` : src;
-  return (
-    <picture>
-      <source type="image/webp" srcSet={src} />
-      <img alt="" src={png} className={cn("h-full w-full object-contain", className)} />
-    </picture>
-  );
+const LEGACY: Record<string, OutlineIconName> = {
+  card_imv_libro: "libro",
+  card_imv_mapa: "mapa",
+  card_imv_flow: "flow",
+  card_imv_seeing: "seeing",
+  card_eng_talk: "talk",
+  card_eng_being: "being",
+  card_eng_presentations: "presentations",
+  card_eng_interview: "interview",
+  card_contacto_escribir: "contacto_escribir",
+  card_contacto_test: "test",
+  ilustracion_barquito: "barquito",
+};
+
+export function iconFromArt(src: string): OutlineIconName {
+  const base = src.split("/").pop()!.replace(/\.(webp|png|svg)$/, "");
+  return LEGACY[base] ?? (base as OutlineIconName);
+}
+
+export function CardArt({ src, className }: { src: string; className?: string | undefined }) {
+  return <OutlineIcon name={iconFromArt(src)} className={cn("h-full w-full", className)} />;
 }

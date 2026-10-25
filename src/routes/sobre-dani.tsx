@@ -26,7 +26,7 @@ function SobreDaniPage() {
         <PageIntro
           eyebrow={site.name}
           title="Dani Jiménez, en persona."
-          lede="Dani Jiménez — no Daniel. Quien sostiene grupos y forma a quienes los sostienen."
+          lede="Dani Jiménez, no Daniel. Quien sostiene grupos y forma a quienes los sostienen."
         />
         <div className="relative z-20 mx-auto grid max-w-[1400px] gap-12 px-5 pb-28 md:grid-cols-2 md:px-10">
           <img
