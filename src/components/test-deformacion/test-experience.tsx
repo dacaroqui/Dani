@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { OutlineIcon } from "@/components/site/outline-icon";
 import { ArquetipoIlustracion } from "@/components/test-deformacion/arquetipo-ilustracion";
 import {
   CIERRE,
@@ -408,8 +409,9 @@ function Resultado({
     <article className="relative mx-auto max-w-[860px] px-5 pb-28 md:px-10">
       <p className="eyebrow text-brand-green">Tu resultado</p>
       <div className="mt-6 flex flex-col gap-8 md:flex-row md:items-end">
-        <div className="grain relative aspect-square w-full max-w-[280px] shrink-0 overflow-hidden md:w-[240px]">
-          <ArquetipoIlustracion perfil={perfil} alt={p.nombre} />
+        <div className="grain relative flex aspect-square w-full max-w-[280px] shrink-0 items-center justify-center overflow-hidden rounded-2xl text-brand-mint md:w-[240px]">
+          <ModularCardTile aspect={1} family="violet" crest="green" className="absolute inset-0 h-full w-full" />
+          <ArquetipoIlustracion perfil={perfil} alt={p.nombre} className="relative z-[1] w-[58%]" />
         </div>
         <div className="min-w-0 flex-1">
           <h2 className="font-titulo text-[clamp(2.4rem,8vw,4.4rem)] leading-[0.96]">{p.nombre}</h2>
@@ -483,7 +485,7 @@ function Resultado({
         <h3 className="font-titulo text-2xl">Los cuatro arquetipos</h3>
         <div className="grain relative mt-5 flex flex-col gap-5 overflow-hidden rounded-2xl p-6 text-brand-paper md:flex-row md:items-center md:p-8">
           <ModularCardTile aspect={3.5} family="violet" crest="green" className="absolute inset-0 h-full w-full" />
-          <div className="relative z-[1] hidden h-28 w-28 shrink-0 md:block">
+          <div className="relative z-[1] hidden h-24 w-24 shrink-0 text-brand-mint md:block">
             <ArquetipoIlustracion perfil={perfil} />
           </div>
           <div className="relative z-[1] flex-1">
@@ -520,7 +522,7 @@ function Resultado({
               <div className="relative z-[1] flex items-center gap-5 md:gap-7">
                 <ArquetipoIlustracion
                   perfil={c}
-                  className="h-16 w-16 shrink-0 md:h-24 md:w-24"
+                  className="h-14 w-14 shrink-0 text-brand-mint md:h-20 md:w-20"
                   alt={PERFILES[c].nombre}
                 />
                 <div>
@@ -537,7 +539,10 @@ function Resultado({
 
       <section className="grain relative mt-24 overflow-hidden rounded-2xl p-8 text-brand-paper md:p-10 [&>*:not(svg)]:relative [&>*:not(svg)]:z-[1]">
         <ModularCardTile aspect={1.6} family="green" crest="violet" className="absolute inset-0 h-full w-full" />
-        <h3 className="font-titulo text-3xl md:text-4xl">{CIERRE.titulo}</h3>
+        <div className="h-16 w-16 text-brand-mint md:h-20 md:w-20">
+          <OutlineIcon name="test" />
+        </div>
+        <h3 className="mt-6 font-titulo text-3xl md:text-4xl">{CIERRE.titulo}</h3>
         {CIERRE.parrafos.map((par) => (
           <p key={par.slice(0, 24)} className="mt-4 max-w-2xl text-base leading-relaxed md:text-lg">
             {par}

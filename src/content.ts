@@ -114,7 +114,7 @@ export const interaccionProducts: Product[] = [
     title: "SEEING",
     fullTitle: "Secretos de la Educación Experiencial en Interacciones Grupales",
     lede: "La experiencia como maestra, aplicada a grupos.",
-    body: "Un recorrido para quien facilita grupos: leer la interacción, decidir con criterio e intervenir — o no — cuando el equipo se sale del plan.",
+    body: "Un recorrido para quien facilita grupos: leer la interacción, decidir con criterio e intervenir, o no, cuando el equipo se sale del plan.",
     art: "/cards/card_imv_seeing.webp",
     slug: "seeing",
   },
@@ -304,7 +304,7 @@ export const pathSteps = [
   },
   {
     name: "Práctica",
-    text: "Intervenir en tu sala real — o en tu inglés real — con alguien que lee lo que tú no puedes ver.",
+    text: "Intervenir en tu sala real, o en tu inglés real, con alguien que lee lo que tú no puedes ver.",
   },
   {
     name: "Desarrollo",
@@ -388,7 +388,7 @@ export function testResult(score: number) {
   if (score >= 8) {
     return {
       title: "El criterio ya está. Falta sostenerlo.",
-      body: "Respondes desde la sala, no desde el catálogo. El riesgo ahora no es la falta de herramientas: es no darte permiso de intervenir — o de no hacerlo — cuando más duele.",
+      body: "Respondes desde la sala, no desde el catálogo. El riesgo ahora no es la falta de herramientas: es no darte permiso de intervenir, o de no hacerlo, cuando más duele.",
     };
   }
   if (score >= 5) {
@@ -457,7 +457,7 @@ export function englishTestResult(score: number) {
   if (score >= 8) {
     return {
       title: "Hablas desde la conversación, no desde la traducción.",
-      body: "El inglés no es tu freno: cuando se tuerce, rodeas y sigues. El siguiente trabajo no es más vocabulario — es ensayar las conversaciones que de verdad importan, con alguien que las sostenga contigo.",
+      body: "El inglés no es tu freno: cuando se tuerce, rodeas y sigues. El siguiente trabajo no es más vocabulario: es ensayar las conversaciones que de verdad importan, con alguien que las sostenga contigo.",
     };
   }
   if (score >= 5) {
@@ -468,7 +468,7 @@ export function englishTestResult(score: number) {
   }
   return {
     title: "El freno no es el vocabulario.",
-    body: "Cuando aprieta, te sales de la conversación: te callas, traduces, finges el hilo. No es un problema de inglés — es lo que te dices a ti mismo al hablarlo. Eso sí se entrena.",
+    body: "Cuando aprieta, te sales de la conversación: te callas, traduces, finges el hilo. No es un problema de inglés: es lo que te dices a ti mismo al hablarlo. Eso sí se entrena.",
   };
 }
 

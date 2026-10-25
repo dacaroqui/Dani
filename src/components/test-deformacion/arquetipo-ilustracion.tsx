@@ -1,12 +1,13 @@
+import { OutlineIcon } from "@/components/site/outline-icon";
 import { cn } from "@/lib/utils";
 import type { PerfilClave } from "@/lib/test-deformacion/data";
 
-export const ARQUETIPO_ARTE: Record<PerfilClave, string> = {
-  arquitecto: "/arquetipos/arquitecto.svg",
-  salvavidas: "/arquetipos/salvavidas.svg",
-  tecnico: "/arquetipos/tecnico.svg",
-  generalista: "/arquetipos/generalista.svg",
-};
+const ICONO = {
+  arquitecto: "perfil_arquitecto",
+  salvavidas: "perfil_salvavidas",
+  tecnico: "perfil_tecnico",
+  generalista: "perfil_generalista",
+} as const;
 
 export function ArquetipoIlustracion({
   perfil,
@@ -17,11 +18,5 @@ export function ArquetipoIlustracion({
   className?: string | undefined;
   alt?: string;
 }) {
-  return (
-    <img
-      src={ARQUETIPO_ARTE[perfil]}
-      alt={alt ?? ""}
-      className={cn("aspect-square w-full object-contain", className)}
-    />
-  );
+  return <OutlineIcon name={ICONO[perfil]} title={alt || undefined} className={cn("aspect-square w-full", className)} />;
 }

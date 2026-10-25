@@ -46,7 +46,7 @@ export function ProductDetail({ line, slug }: { line: ProductLine; slug: string 
 
         {producto.art ? (
           <div className="relative z-20 mx-auto -mt-6 max-w-[1400px] px-5 md:px-10">
-            <div className="flex aspect-square w-40 items-center justify-center md:w-56">
+            <div className="flex aspect-square w-32 items-center justify-center text-brand-violet md:w-44">
               <CardArt src={producto.art} />
             </div>
           </div>
