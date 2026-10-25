@@ -165,23 +165,28 @@ export function ModularCardTile({
   family,
   crest,
   className,
+  aspect = 100 / 120,
 }: {
   family: FamilyName;
   crest: FamilyName;
   className?: string | undefined;
+  /** Proporción ancho/alto de la tarjeta; en tarjetas anchas mantiene la cresta proporcional. */
+  aspect?: number;
 }) {
   const idPrefix = useId().replace(/[:]/g, "");
+  const vw = Math.max(100, 120 * aspect);
+  const cx = vw / 2;
   return (
     <svg
-      viewBox="0 0 100 120"
+      viewBox={`0 0 ${vw} 120`}
       preserveAspectRatio="none"
       className={cn("block", className)}
       aria-hidden
     >
       <FamilyGradientDefs idPrefix={idPrefix} />
-      <rect x="0" y="0" width="100" height="120" fill={familyFill(idPrefix, family, true)} />
+      <rect x="0" y="0" width={vw} height="120" fill={familyFill(idPrefix, family, true)} />
       <rect
-        x="24"
+        x={cx - 26}
         y="0"
         width="52"
         height="11"
@@ -190,7 +195,7 @@ export function ModularCardTile({
         style={{ transformBox: "fill-box" }}
       />
       <path
-        d="M 24 0 A 26 26 0 0 0 76 0 Z"
+        d={`M ${cx - 26} 0 A 26 26 0 0 0 ${cx + 26} 0 Z`}
         fill={familyFill(idPrefix, crest)}
         className="transition-transform duration-500 ease-out group-hover:translate-y-[42%]"
         style={{ transformBox: "fill-box" }}

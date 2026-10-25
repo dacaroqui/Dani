@@ -112,7 +112,7 @@ export function GeometricMesh({
           mouse.active &&
           (Math.hypot(a.x - mouse.x, a.y - mouse.y) < CURSOR_LINK ||
             Math.hypot(b.x - mouse.x, b.y - mouse.y) < CURSOR_LINK);
-        const base = mid === "field" || mid === "green" ? 0.38 : 0.24;
+        const base = mid === "field" || mid === "green" ? 0.55 : 0.4;
         const alpha = nearCursor
           ? (1 - dist / CURSOR_BOOST) * 0.38
           : (1 - dist / LINK_DIST) * base;
@@ -193,7 +193,7 @@ function drawParticle(
   if (p.bokeh) {
     const r = p.bokehR * (near ? 1.15 : 1);
     const grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
-    grd.addColorStop(0, hexAlpha(hex, 0.22));
+    grd.addColorStop(0, hexAlpha(hex, 0.42));
     grd.addColorStop(1, hexAlpha(hex, 0));
     ctx.fillStyle = grd;
     ctx.beginPath();
@@ -201,10 +201,17 @@ function drawParticle(
     ctx.fill();
     return;
   }
-  const boost = surface === "field" || surface === "green" ? 0.72 : p.alpha;
-  ctx.fillStyle = hexAlpha(hex, near ? Math.min(0.92, boost * 1.25) : boost);
+  // Vértice nítido: núcleo de color y anillo de contraste para que se lea
+  // sobre cualquier bloque (claro u oscuro) aunque no esté marcado.
+  const dark = surface === "field" || surface === "green";
+  const r = p.r * (near ? 1.25 : 1);
+  ctx.fillStyle = hexAlpha(dark ? "#2E294E" : "#F2F2F2", 0.55);
   ctx.beginPath();
-  ctx.arc(p.x, p.y, p.r * (near ? 1.25 : 1), 0, Math.PI * 2);
+  ctx.arc(p.x, p.y, r + 1.1, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = hexAlpha(hex, near ? 1 : p.alpha);
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
   ctx.fill();
 }
 

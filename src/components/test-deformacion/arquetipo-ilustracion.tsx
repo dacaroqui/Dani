@@ -21,7 +21,7 @@ export function ArquetipoIlustracion({
     <img
       src={ARQUETIPO_ARTE[perfil]}
       alt={alt ?? ""}
-      className={cn("aspect-square w-full bg-brand-paper object-cover", className)}
+      className={cn("aspect-square w-full object-contain", className)}
     />
   );
 }
