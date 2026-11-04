@@ -13,12 +13,12 @@ import { cn } from "@/lib/utils";
  * Segunda sección de la home, justo después del Hero: próximos programas y
  * tests. Usa exactamente la misma tarjeta que los productos de las líneas
  * (tesela modular para Interacciones, onda para Inglés, ícono de línea).
- * Lo que aún no tiene fecha confirmada se muestra como «(por definir)».
+ * Los tests aún sin fecha no muestran línea de fecha.
  */
 type Proxima = {
   tipo: string;
   titulo: string;
-  fecha: string;
+  fecha?: string;
   to: "/interacciones" | "/test-deformado" | "/test-ingles";
   cta: string;
   icon: OutlineIconName;
@@ -38,28 +38,25 @@ const PROXIMAS: Proxima[] = [
   {
     tipo: "Test",
     titulo: "Test de formación",
-    fecha: "(por definir)",
     to: "/test-deformado",
     cta: "Hacer el test",
-    icon: "octaedro",
+    icon: "icosaedro",
     line: "ix",
   },
   {
     tipo: "Test",
     titulo: "Test Interacciones de Máximo Valor",
-    fecha: "(por definir)",
     to: "/interacciones",
     cta: "Ver más",
-    icon: "octaedro",
+    icon: "tetraedro",
     line: "ix",
   },
   {
     tipo: "Test",
     titulo: "Test de inglés",
-    fecha: "(por definir)",
     to: "/test-ingles",
     cta: "Hacer el test",
-    icon: "octaedro",
+    icon: "dodecaedro",
     line: "en",
   },
 ];
@@ -131,9 +128,11 @@ export function Proximas() {
                     <h3 className="font-titulo flex min-h-[3.25rem] items-center text-xl leading-snug">
                       {p.titulo}
                     </h3>
-                    <p className="mt-2 min-h-[2.5rem] text-sm leading-relaxed opacity-90">
-                      {p.fecha}
-                    </p>
+                    {p.fecha ? (
+                      <p className="mt-2 min-h-[2.5rem] text-sm leading-relaxed opacity-90">
+                        {p.fecha}
+                      </p>
+                    ) : null}
                   </div>
                 </div>
               </li>

@@ -267,10 +267,13 @@ function hitSurface(
   }
 }
 
+/** Atenuación global de la malla (líneas, puntos, anillo, bokeh): ~10% menos. */
+const MESH_DIM = 0.9;
+
 function hexAlpha(hex: string, alpha: number) {
   const n = hex.replace("#", "");
   const r = parseInt(n.slice(0, 2), 16);
   const g = parseInt(n.slice(2, 4), 16);
   const b = parseInt(n.slice(4, 6), 16);
-  return `rgba(${r}, ${g}, ${b}, ${Math.max(0, Math.min(1, alpha))})`;
+  return `rgba(${r}, ${g}, ${b}, ${Math.max(0, Math.min(1, alpha * MESH_DIM))})`;
 }

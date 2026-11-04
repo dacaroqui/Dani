@@ -16,7 +16,7 @@ export const Route = createFileRoute("/contacto")({
 });
 
 const cardCls =
-  "grain group relative z-20 flex min-h-80 flex-col overflow-hidden rounded-2xl p-7 text-brand-paper transition-transform duration-500 ease-out hover:z-30 hover:scale-[1.02] focus-visible:scale-[1.02] md:min-h-96 md:p-9";
+  "grain group relative z-20 flex min-h-80 flex-col overflow-hidden rounded-2xl p-7 text-brand-paper md:min-h-96 md:p-9";
 
 function ContactCard({
   kicker,
