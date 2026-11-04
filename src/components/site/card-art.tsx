@@ -29,5 +29,5 @@ export function iconFromArt(src: string): OutlineIconName {
 }
 
 export function CardArt({ src, className }: { src: string; className?: string | undefined }) {
-  return <OutlineIcon name={iconFromArt(src)} className={cn("h-full w-full", className)} />;
+  return <OutlineIcon name={iconFromArt(src)} className={cn("icon-float h-full w-full", className)} />;
 }
