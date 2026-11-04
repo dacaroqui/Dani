@@ -485,6 +485,8 @@ export type CaminoProducto = {
   art: string;
   slug: string;
   fullTitle?: string;
+  /** Etiqueta pequeña encima del nombre. */
+  sobre?: string;
 };
 
 export type Camino = {
@@ -532,7 +534,8 @@ export const caminos: Camino[] = [
       },
       {
         nombre: "SEEING",
-        lede: "Secretos de la educación Experiencial en interacciones grupales.",
+        sobre: "Secretos de la educación experiencial",
+        lede: "Interacciones grupales",
         art: "/cards/card_imv_seeing.webp",
         slug: "seeing",
       },

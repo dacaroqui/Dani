@@ -17,6 +17,7 @@ export function Cta() {
       id="hablemos"
       aria-label="Hablemos"
       data-mesh-surface="field"
+      data-mesh-dim="0.75"
       className="grain gradient-estado relative overflow-hidden text-brand-paper"
     >
       <div className="relative z-[32] mx-auto max-w-[1400px] px-5 py-28 md:px-10 md:py-44">

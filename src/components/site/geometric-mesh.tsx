@@ -278,8 +278,8 @@ function hitSurface(
   }
 }
 
-/** Atenuación global de la malla (líneas, puntos, anillo, bokeh): ~10% menos. */
-const MESH_DIM = 0.9;
+/** Atenuación global de la malla (líneas, puntos, anillo, bokeh): ~15% menos. */
+const MESH_DIM = 0.85;
 
 function hexAlpha(hex: string, alpha: number) {
   const n = hex.replace("#", "");
