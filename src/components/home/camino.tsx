@@ -90,6 +90,9 @@ export function Camino({ camino }: { camino: CaminoData }) {
                   className={cn(
                     "grain group relative z-20 flex h-[22rem] flex-col rounded-2xl p-6 sm:h-[24rem] md:p-7 xl:h-[26rem]",
                     (en ? TEXT_EN : TEXT_IX)[i % 4],
+                    // La tesela menta se funde con el fondo menta de la línea:
+                    // borde verde de la paleta para separarla.
+                    en && (ONDA_PALETTE[i % 4] ?? "mint") === "mint" && "ring-2 ring-brand-green/60",
                   )}
                 >
                   <div className="absolute inset-0 overflow-hidden rounded-2xl">
@@ -126,6 +129,11 @@ export function Camino({ camino }: { camino: CaminoData }) {
                     <CardArt src={p.art} />
                   </div>
                   <div className="pointer-events-none relative z-[3] mt-auto min-h-[6.25rem] w-full">
+                    {p.sobre ? (
+                      <p className="text-xs font-bold tracking-[0.2em] uppercase opacity-80">
+                        {p.sobre}
+                      </p>
+                    ) : null}
                     <h3 className="font-titulo flex min-h-[3.25rem] items-center text-xl leading-snug">
                       <span className="inline-flex items-center gap-2.5">
                         <span>{p.nombre}</span>

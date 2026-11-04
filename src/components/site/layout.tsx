@@ -43,6 +43,7 @@ function ClosingBand() {
     <section
       aria-label="Hablemos"
       data-mesh-surface="field"
+      data-mesh-dim="0.75"
       className="grain gradient-estado relative overflow-hidden text-brand-paper"
     >
       <div className="relative z-20 mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-10 px-5 py-16 md:px-10 md:py-24">

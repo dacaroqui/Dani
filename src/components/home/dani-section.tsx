@@ -15,6 +15,8 @@ export function DaniSection() {
       ref={ref}
       id="dani"
       aria-label="Sobre Dani"
+      data-mesh-surface="paper"
+      data-mesh-dim="0"
       className="pattern-quiet relative overflow-hidden bg-brand-paper text-brand-ink"
     >
       <div

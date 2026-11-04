@@ -42,6 +42,11 @@ export function ToolTile({
           <CardArt src={art} />
         </div>
       ) : null}
+      {art ? (
+        <p className="pointer-events-none absolute top-[7.5rem] right-4 z-[1] w-24 text-right text-[11px] font-bold tracking-[0.2em] text-brand-mint uppercase md:top-auto md:right-9 md:bottom-7 md:w-auto md:text-[13px] md:tracking-[0.28em]">
+          {kicker}
+        </p>
+      ) : null}
       {/* El degradado se intensifica en hover. */}
       <div
         aria-hidden
@@ -57,10 +62,12 @@ export function ToolTile({
         {cue} →
       </span>
       <div className={cn("relative z-[1]", art && "pr-28 md:pr-[28%] md:max-w-none lg:max-w-xl")}>
-        <p className="text-[13px] font-bold tracking-[0.28em] text-brand-mint uppercase">
-          {kicker}
-        </p>
-        <h2 className="font-titulo mt-2 text-2xl md:text-3xl">{title}</h2>
+        {art ? null : (
+          <p className="text-[13px] font-bold tracking-[0.28em] text-brand-mint uppercase">
+            {kicker}
+          </p>
+        )}
+        <h2 className={cn("font-titulo text-2xl md:text-3xl", !art && "mt-2")}>{title}</h2>
         <p className="mt-2 text-sm leading-relaxed opacity-90 md:text-base">{lede}</p>
       </div>
     </Link>

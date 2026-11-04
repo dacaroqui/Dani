@@ -7,6 +7,7 @@ export function ComoTrabajo() {
       id="como-trabajo"
       aria-label="Cómo trabajo"
       data-mesh-surface="field"
+      data-mesh-dim="0.75"
       className="surface-green relative overflow-hidden text-brand-paper"
     >
       <div className="grain relative">
