@@ -31,7 +31,7 @@ export function ToolTile({
     <Link
       to={to}
       className={cn(
-        "grain group relative z-20 flex flex-col justify-end overflow-hidden rounded-2xl p-7 text-brand-paper transition-transform duration-500 ease-out hover:z-30 hover:scale-[1.02] md:h-64 md:p-9",
+        "grain group relative z-20 flex flex-col justify-end overflow-hidden rounded-2xl p-7 text-brand-paper md:h-64 md:p-9",
         art ? "min-h-60 md:min-h-0" : "h-52 md:h-64",
         className,
       )}
@@ -57,7 +57,9 @@ export function ToolTile({
         {cue} →
       </span>
       <div className={cn("relative z-[1]", art && "pr-28 md:pr-[28%] md:max-w-none lg:max-w-xl")}>
-        <p className="text-[13px] font-bold tracking-[0.28em] text-brand-mint uppercase">{kicker}</p>
+        <p className="text-[13px] font-bold tracking-[0.28em] text-brand-mint uppercase">
+          {kicker}
+        </p>
         <h2 className="font-titulo mt-2 text-2xl md:text-3xl">{title}</h2>
         <p className="mt-2 text-sm leading-relaxed opacity-90 md:text-base">{lede}</p>
       </div>

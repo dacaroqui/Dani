@@ -107,7 +107,7 @@ export const familyFill = (idPrefix: string, name: FamilyName, deep = false) =>
 export function OndasPanel({
   rows = 7,
   className,
-  animate = true,
+  animate = false,
 }: {
   rows?: number;
   className?: string | undefined;

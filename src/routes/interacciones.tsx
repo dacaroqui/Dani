@@ -32,7 +32,7 @@ function InteraccionesPage() {
         <div className="relative z-20 mx-auto -mt-12 max-w-[1400px] px-5 pb-24 md:px-10">
           <ToolTile
             to="/herramientas/batalla-naval"
-            kicker="Juego jugable"
+            kicker="Dinámica de interacción"
             art="/cards/ilustracion_barquito.webp"
             title="Batalla Naval Ágil"
             lede="40 disparos, US$ 400.000 y cinco barcos escondidos. La decisión con recursos limitados, en tablero."

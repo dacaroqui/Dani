@@ -64,8 +64,7 @@ export const englishProducts: Product[] = [
     id: "en-being",
     line: "en",
     title: "BEING",
-    fullTitle: "Business English Interactions in Groups",
-    lede: "Inglés de negocio practicado en grupo, en interacción real.",
+    lede: "Business English: Interactions in Groups. Inglés de negocios.",
     body: "El inglés de negocio se sostiene en grupo: turnos, desacuerdos y la capacidad de intervenir sin traducir primero. BEING es esa práctica, en sala.",
     art: "/cards/card_eng_being.webp",
     slug: "being",
@@ -112,8 +111,7 @@ export const interaccionProducts: Product[] = [
     id: "ix-lideres",
     line: "ix",
     title: "SEEING",
-    fullTitle: "Secretos de la Educación Experiencial en Interacciones Grupales",
-    lede: "La experiencia como maestra, aplicada a grupos.",
+    lede: "Secretos de la educación Experiencial en interacciones grupales.",
     body: "Un recorrido para quien facilita grupos: leer la interacción, decidir con criterio e intervenir, o no, cuando el equipo se sale del plan.",
     art: "/cards/card_imv_seeing.webp",
     slug: "seeing",
@@ -480,7 +478,13 @@ export const figures = [
 
 // Home nueva: los dos caminos. Los nombres y etiquetas identifican cada
 // línea sin depender del color.
-export type CaminoProducto = { nombre: string; lede: string; art: string; slug: string; fullTitle?: string };
+export type CaminoProducto = {
+  nombre: string;
+  lede: string;
+  art: string;
+  slug: string;
+  fullTitle?: string;
+};
 
 export type Camino = {
   id: "en" | "ix";
@@ -527,8 +531,7 @@ export const caminos: Camino[] = [
       },
       {
         nombre: "SEEING",
-        fullTitle: "Secretos de la Educación Experiencial en Interacciones Grupales",
-        lede: "La experiencia como maestra, aplicada a grupos.",
+        lede: "Secretos de la educación Experiencial en interacciones grupales.",
         art: "/cards/card_imv_seeing.webp",
         slug: "seeing",
       },
@@ -564,8 +567,7 @@ export const caminos: Camino[] = [
       },
       {
         nombre: "BEING",
-        fullTitle: "Business English Interactions in Groups",
-        lede: "Inglés de negocio practicado en grupo, en interacción real.",
+        lede: "Business English: Interactions in Groups. Inglés de negocios.",
         art: "/cards/card_eng_being.webp",
         slug: "being",
       },

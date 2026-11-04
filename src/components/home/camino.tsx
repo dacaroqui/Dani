@@ -1,13 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import type { Camino as CaminoData } from "@/content";
 import { ONDA_PALETTE, OndaCardTile } from "@/components/home/brand/ondas";
-import { EstrellasPanel } from "@/components/home/brand/estrellas";
 import {
   ModularCardTile,
   modularCardCrest,
   modularCardFamily,
 } from "@/components/home/brand/modular";
-import { ShiftBand } from "@/components/home/brand/shift-band";
 import { CardArt } from "@/components/site/card-art";
 import { SiglaInfo } from "@/components/site/sigla-info";
 import { ToolTile } from "@/components/site/tool-tile";
@@ -35,19 +33,8 @@ export function Camino({ camino }: { camino: CaminoData }) {
       data-mesh-surface={en ? "mint" : "field"}
       className={en ? "surface-mint text-brand-ink" : "surface-violet text-brand-paper"}
     >
-      {en ? (
-        <>
-          <ShiftBand to="greens" className="h-[168px] md:h-[204px]" />
-          <div className="relative h-[116px] overflow-hidden md:h-[184px] xl:h-[244px]">
-            <EstrellasPanel className="absolute inset-0 h-full w-full" />
-          </div>
-        </>
-      ) : (
-        <ShiftBand to="violets" from="violets" className="h-[300px] md:h-[420px]" />
-      )}
-
       <div className="grain relative">
-        <div className="relative z-20 mx-auto max-w-[1400px] px-5 pt-10 pb-24 md:px-10 md:pt-14 md:pb-32">
+        <div className="relative z-20 mx-auto max-w-[1400px] px-5 pt-20 pb-24 md:px-10 md:pt-28 md:pb-32">
           <div className="flex flex-wrap items-end justify-between gap-8">
             <div className="max-w-3xl">
               <p
@@ -75,7 +62,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
               <Link
                 to={camino.testTo}
                 className={cn(
-                  "grain group relative inline-flex items-center gap-3 overflow-hidden rounded-xl px-8 py-4 text-sm font-bold tracking-[0.14em] uppercase transition-transform duration-200 hover:-translate-y-1 hover:rotate-[-1deg]",
+                  "grain group relative inline-flex items-center gap-3 overflow-hidden rounded-xl px-8 py-4 text-sm font-bold tracking-[0.14em] uppercase",
                   en ? "bg-brand-green text-brand-paper" : "bg-brand-mint text-brand-ink",
                 )}
               >
@@ -101,7 +88,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
               <li key={p.nombre}>
                 <div
                   className={cn(
-                    "grain group relative z-20 flex h-[22rem] flex-col rounded-2xl p-6 transition-transform duration-500 ease-out hover:z-30 hover:scale-[1.03] has-[:focus-visible]:z-30 has-[:focus-visible]:scale-[1.03] sm:h-[24rem] md:p-7 xl:h-[26rem]",
+                    "grain group relative z-20 flex h-[22rem] flex-col rounded-2xl p-6 sm:h-[24rem] md:p-7 xl:h-[26rem]",
                     (en ? TEXT_EN : TEXT_IX)[i % 4],
                   )}
                 >
@@ -109,7 +96,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
                     {en ? (
                       <OndaCardTile
                         family={ONDA_PALETTE[i % 4] ?? "mint"}
-                        className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:translate-x-[7%] group-has-[:focus-visible]:translate-x-[7%]"
+                        className="absolute inset-0 h-full w-full"
                       />
                     ) : (
                       <ModularCardTile
@@ -153,7 +140,9 @@ export function Camino({ camino }: { camino: CaminoData }) {
                         ) : null}
                       </span>
                     </h3>
-                    <p className="mt-2 min-h-[2.5rem] text-sm leading-relaxed opacity-90">{p.lede}</p>
+                    <p className="mt-2 min-h-[2.5rem] text-sm leading-relaxed opacity-90">
+                      {p.lede}
+                    </p>
                   </div>
                 </div>
               </li>
@@ -162,7 +151,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
           {!en ? (
             <ToolTile
               to="/herramientas/batalla-naval"
-              kicker="Juego jugable"
+              kicker="Dinámica de interacción"
               art="/cards/ilustracion_barquito.webp"
               title="Batalla Naval Ágil"
               lede="40 disparos, US$ 400.000 y cinco barcos escondidos. La decisión con recursos limitados, en tablero."

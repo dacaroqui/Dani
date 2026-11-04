@@ -27,7 +27,7 @@ function HerramientasPage() {
         <div className="relative z-20 mx-auto max-w-[1400px] px-5 pb-28 md:px-10 md:pb-40">
           <ToolTile
             to="/herramientas/batalla-naval"
-            kicker="Juego jugable"
+            kicker="Dinámica de interacción"
             art="/cards/ilustracion_barquito.webp"
             title="Batalla Naval Ágil"
             lede="La decisión con recursos limitados, en tablero: 40 disparos, US$ 400.000 y cinco barcos escondidos."
