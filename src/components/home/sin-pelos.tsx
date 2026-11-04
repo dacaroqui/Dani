@@ -7,6 +7,7 @@ export function SinPelos() {
     <section
       aria-label="Sin pelos en la lengua"
       data-mesh-surface="field"
+      data-mesh-dim="0.75"
       className="surface-violet relative overflow-hidden text-brand-paper"
     >
       <div className="grain relative">

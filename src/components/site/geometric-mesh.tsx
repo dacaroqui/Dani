@@ -117,7 +117,7 @@ export function GeometricMesh({
           ? (1 - dist / CURSOR_BOOST) * 0.38
           : (1 - dist / LINK_DIST) * base;
         if (alpha <= 0) continue;
-        ctx.strokeStyle = hexAlpha(particleHex(a.hue, mid), Math.max(0, alpha));
+        ctx.strokeStyle = hexAlpha(particleHex(a.hue, mid), Math.max(0, alpha) * dimAt(surfaces, (a.x + b.x) / 2, (a.y + b.y) / 2));
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
@@ -130,7 +130,7 @@ export function GeometricMesh({
           const d = Math.hypot(p.x - mouse.x, p.y - mouse.y);
           if (d >= CURSOR_LINK) continue;
           const surface = hitSurface(surfaces, (p.x + mouse.x) / 2, (p.y + mouse.y) / 2, tone, p.x / width);
-          ctx.strokeStyle = hexAlpha(particleHex(p.hue, surface), (1 - d / CURSOR_LINK) * 0.42);
+          ctx.strokeStyle = hexAlpha(particleHex(p.hue, surface), (1 - d / CURSOR_LINK) * 0.42 * dimAt(surfaces, p.x, p.y));
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
@@ -188,12 +188,13 @@ function drawParticle(
 ) {
   const surface = hitSurface(surfaces, p.x, p.y, tone, p.x / width);
   const hex = particleHex(p.hue, surface);
+  const k = dimAt(surfaces, p.x, p.y);
   const near =
     mouse.active && Math.hypot(p.x - mouse.x, p.y - mouse.y) < CURSOR_LINK;
   if (p.bokeh) {
     const r = p.bokehR * (near ? 1.15 : 1);
     const grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
-    grd.addColorStop(0, hexAlpha(hex, 0.29));
+    grd.addColorStop(0, hexAlpha(hex, 0.29 * k));
     grd.addColorStop(1, hexAlpha(hex, 0));
     ctx.fillStyle = grd;
     ctx.beginPath();
@@ -205,24 +206,34 @@ function drawParticle(
   // sobre cualquier bloque (claro u oscuro) aunque no esté marcado.
   const dark = surface === "field" || surface === "green";
   const r = p.r * (near ? 1.25 : 1);
-  ctx.fillStyle = hexAlpha(dark ? "#2E294E" : "#F2F2F2", 0.39);
+  ctx.fillStyle = hexAlpha(dark ? "#2E294E" : "#F2F2F2", 0.39 * k);
   ctx.beginPath();
   ctx.arc(p.x, p.y, r + 1.1, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = hexAlpha(hex, near ? 1 : p.alpha * 0.7);
+  ctx.fillStyle = hexAlpha(hex, (near ? 1 : p.alpha * 0.7) * k);
   ctx.beginPath();
   ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
   ctx.fill();
 }
 
-type SurfaceHit = { r: DOMRect; name: MeshSurface };
+type SurfaceHit = { r: DOMRect; name: MeshSurface; dim: number };
+
+/** Atenuación extra por sección: `data-mesh-dim="0.75"` (1 = sin cambio). */
+function dimAt(hits: SurfaceHit[], x: number, y: number): number {
+  for (const hit of hits) {
+    if (x < hit.r.left || x > hit.r.right || y < hit.r.top || y > hit.r.bottom) continue;
+    return hit.dim;
+  }
+  return 1;
+}
 
 function readSurfaces(): SurfaceHit[] {
   const hits: SurfaceHit[] = [];
   for (const el of document.querySelectorAll("[data-mesh-surface]")) {
     const name = asSurface(el.getAttribute("data-mesh-surface"));
     if (!name) continue;
-    hits.push({ r: el.getBoundingClientRect(), name });
+    const d = Number(el.getAttribute("data-mesh-dim") ?? 1);
+    hits.push({ r: el.getBoundingClientRect(), name, dim: Number.isFinite(d) ? d : 1 });
   }
   return hits;
 }
