@@ -9,6 +9,8 @@ export const OUTLINE_ICONS = {
     '<path d="M32 9 L10 50 L54 50 Z"/><path d="M32 9 L37 39"/><path d="M10 50 L37 39"/><path d="M54 50 L37 39"/>',
   dodecaedro:
     '<path d="M32 10 L44.9 14.2 L52.9 25.2 L52.9 38.8 L44.9 49.8 L32 54 L19.1 49.8 L11.1 38.8 L11.1 25.2 L19.1 14.2 Z"/><path d="M32 21 L42.5 28.6 L38.5 40.9 L25.5 40.9 L21.5 28.6 Z"/><path d="M32 21 L32 10"/><path d="M42.5 28.6 L52.9 25.2"/><path d="M38.5 40.9 L44.9 49.8"/><path d="M25.5 40.9 L19.1 49.8"/><path d="M21.5 28.6 L11.1 25.2"/>',
+  octaedro:
+    '<path d="M32 8 L53 32 L32 56 L11 32 Z"/><path d="M11 32 L26 37 L53 32"/><path d="M32 8 L26 37 L32 56"/>',
   barquito:
     '<path d="M30 10v34"/><path d="M30 14l16 26H30"/><path d="M26 18l-12 22h12"/><path d="M10 46h44l-6 8H16z"/>',
   being:

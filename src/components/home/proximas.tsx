@@ -1,9 +1,19 @@
 import { Link } from "@tanstack/react-router";
+import { ONDA_PALETTE, OndaCardTile } from "@/components/home/brand/ondas";
+import {
+  ModularCardTile,
+  modularCardCrest,
+  modularCardFamily,
+} from "@/components/home/brand/modular";
+import { CardArt } from "@/components/site/card-art";
+import type { OutlineIconName } from "@/components/site/outline-icon";
+import { cn } from "@/lib/utils";
 
 /**
- * Segunda sección de la home, justo después del Hero: anuncio de los
- * próximos programas y tests con sus fechas. Lo que aún no tiene fecha
- * confirmada se muestra como «(por definir)».
+ * Segunda sección de la home, justo después del Hero: próximos programas y
+ * tests. Usa exactamente la misma tarjeta que los productos de las líneas
+ * (tesela modular para Interacciones, onda para Inglés, ícono de línea).
+ * Lo que aún no tiene fecha confirmada se muestra como «(por definir)».
  */
 type Proxima = {
   tipo: string;
@@ -11,6 +21,8 @@ type Proxima = {
   fecha: string;
   to: "/interacciones" | "/test-deformado" | "/test-ingles";
   cta: string;
+  icon: OutlineIconName;
+  line: "ix" | "en";
 };
 
 const PROXIMAS: Proxima[] = [
@@ -20,13 +32,17 @@ const PROXIMAS: Proxima[] = [
     fecha: "Desde el 1 de diciembre",
     to: "/interacciones",
     cta: "Ver el programa",
+    icon: "cubo",
+    line: "ix",
   },
   {
     tipo: "Test",
     titulo: "Test de formación",
     fecha: "(por definir)",
     to: "/test-deformado",
-    cta: "Ver el test",
+    cta: "Hacer el test",
+    icon: "octaedro",
+    line: "ix",
   },
   {
     tipo: "Test",
@@ -34,15 +50,23 @@ const PROXIMAS: Proxima[] = [
     fecha: "(por definir)",
     to: "/interacciones",
     cta: "Ver más",
+    icon: "octaedro",
+    line: "ix",
   },
   {
     tipo: "Test",
     titulo: "Test de inglés",
     fecha: "(por definir)",
     to: "/test-ingles",
-    cta: "Ver el test",
+    cta: "Hacer el test",
+    icon: "octaedro",
+    line: "en",
   },
 ];
+
+// Mismo contraste AA por tesela que en camino.tsx.
+const TEXT_EN = ["text-brand-ink", "text-brand-paper", "text-brand-paper", "text-brand-paper"];
+const TEXT_IX = ["text-brand-paper", "text-brand-ink", "text-brand-paper", "text-brand-paper"];
 
 export function Proximas() {
   return (
@@ -56,41 +80,65 @@ export function Proximas() {
         <h2 className="font-titulo mt-4 text-[clamp(2rem,8vw,3.25rem)] leading-[1.05]">
           Próximas interacciones
         </h2>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {PROXIMAS.map((p, i) => (
-            <li key={p.titulo}>
-              <Link
-                to={p.to}
-                className={
-                  "flex h-full flex-col rounded-2xl border-2 p-6 outline-none focus-visible:ring-2 focus-visible:ring-brand-green md:p-7 " +
-                  (i === 0
-                    ? "border-brand-violet bg-brand-violet text-brand-paper"
-                    : "border-brand-violet/25 bg-white/60 text-brand-ink")
-                }
-              >
-                <span
-                  className={
-                    "text-xs font-bold tracking-[0.2em] uppercase " +
-                    (i === 0 ? "text-brand-mint" : "text-brand-green")
-                  }
+        <ul className="relative mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {PROXIMAS.map((p, i) => {
+            const en = p.line === "en";
+            const tone = en ? 0 : i;
+            return (
+              <li key={p.titulo}>
+                <div
+                  className={cn(
+                    "grain group relative z-20 flex h-[22rem] flex-col rounded-2xl p-6 sm:h-[24rem] md:p-7 xl:h-[26rem]",
+                    (en ? TEXT_EN : TEXT_IX)[tone % 4],
+                  )}
                 >
-                  {p.tipo}
-                </span>
-                <span className="font-titulo mt-3 text-xl leading-snug md:text-2xl">
-                  {p.titulo}
-                </span>
-                <span className="mt-auto pt-8 text-base font-semibold">{p.fecha}</span>
-                <span
-                  className={
-                    "mt-2 text-sm font-bold tracking-[0.14em] uppercase underline-offset-4 " +
-                    (i === 0 ? "text-brand-paper/90" : "text-brand-violet")
-                  }
-                >
-                  {p.cta} →
-                </span>
-              </Link>
-            </li>
-          ))}
+                  <div className="absolute inset-0 overflow-hidden rounded-2xl">
+                    {en ? (
+                      <OndaCardTile
+                        family={ONDA_PALETTE[tone % 4] ?? "mint"}
+                        className="absolute inset-0 h-full w-full"
+                      />
+                    ) : (
+                      <ModularCardTile
+                        family={modularCardFamily(tone)}
+                        crest={modularCardCrest(tone)}
+                        className="absolute inset-0 h-full w-full"
+                      />
+                    )}
+                  </div>
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 bg-brand-ink/0 transition-colors duration-500 group-hover:bg-brand-ink/15 group-has-[:focus-visible]:bg-brand-ink/15"
+                  />
+                  <Link
+                    to={p.to}
+                    aria-label={`${p.cta}: ${p.titulo}`}
+                    className="absolute inset-0 z-[1] rounded-2xl outline-none"
+                  />
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute top-5 right-5 z-[2] translate-y-1 bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
+                  >
+                    {p.cta} →
+                  </span>
+                  <div className="pointer-events-none relative z-[2] mx-auto mt-8 flex aspect-square w-[48%] max-w-[8.25rem] items-center justify-center">
+                    <CardArt src={p.icon} />
+                  </div>
+                  <div className="pointer-events-none relative z-[3] mt-auto min-h-[6.25rem] w-full">
+                    <p className="text-xs font-bold tracking-[0.2em] uppercase opacity-80">
+                      {p.tipo}
+                    </p>
+                    <h3 className="font-titulo flex min-h-[3.25rem] items-center text-xl leading-snug">
+                      {p.titulo}
+                    </h3>
+                    <p className="mt-2 min-h-[2.5rem] text-sm leading-relaxed opacity-90">
+                      {p.fecha}
+                    </p>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

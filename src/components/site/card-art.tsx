@@ -16,7 +16,7 @@ const LEGACY: Record<string, OutlineIconName> = {
   card_eng_presentations: "tetraedro",
   card_eng_interview: "cubo",
   card_contacto_escribir: "contacto_escribir",
-  card_contacto_test: "test",
+  card_contacto_test: "octaedro",
   ilustracion_barquito: "barquito",
 };
 

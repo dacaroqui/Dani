@@ -79,6 +79,7 @@ export const interaccionProducts: Product[] = [
     lede: "12 preguntas. Unos 4 minutos. Entras sin dejar el correo.",
     body: "Un autodiagnóstico para ver qué atajo tomó tu oficio: sobre-estructura, dependencia o desconexión. El resultado es interno, en esta misma página.",
     to: "/test-deformado",
+    art: "octaedro",
   },
   {
     id: "ix-libro",
