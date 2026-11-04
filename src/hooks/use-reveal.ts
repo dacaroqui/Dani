@@ -1,24 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
-/** Reveals an element once it enters the viewport. */
-export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.25) {
+/**
+ * Antes revelaba el elemento al entrar en pantalla. Dani pidió quitar las
+ * animaciones ligadas al scroll: ahora todo se muestra visible desde el inicio.
+ */
+export function useReveal<T extends HTMLElement = HTMLDivElement>(_threshold = 0.25) {
   const ref = useRef<T | null>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setVisible(true);
-      },
-      { threshold, rootMargin: "0px 0px -8% 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [threshold]);
-
-  return { ref, visible };
+  return { ref, visible: true };
 }
 
 /**

@@ -34,7 +34,7 @@ const COLUMN_FAMILIES: Record<ModularPalette, [FamilyName, FamilyName, FamilyNam
 
 export function ModularScene({
   className,
-  animate = true,
+  animate = false,
   palette = "full",
 }: {
   className?: string | undefined;

@@ -7,21 +7,24 @@ import { cn } from "@/lib/utils";
  * `src` acepta el nombre del ícono o una ruta heredada (/cards/card_imv_libro.webp).
  */
 const LEGACY: Record<string, OutlineIconName> = {
-  card_imv_libro: "libro",
-  card_imv_mapa: "mapa",
-  card_imv_flow: "flow",
-  card_imv_seeing: "seeing",
-  card_eng_talk: "talk",
-  card_eng_being: "being",
-  card_eng_presentations: "presentations",
-  card_eng_interview: "interview",
+  card_imv_libro: "cubo",
+  card_imv_mapa: "icosaedro",
+  card_imv_flow: "tetraedro",
+  card_imv_seeing: "dodecaedro",
+  card_eng_talk: "icosaedro",
+  card_eng_being: "dodecaedro",
+  card_eng_presentations: "tetraedro",
+  card_eng_interview: "cubo",
   card_contacto_escribir: "contacto_escribir",
-  card_contacto_test: "test",
+  card_contacto_test: "octaedro",
   ilustracion_barquito: "barquito",
 };
 
 export function iconFromArt(src: string): OutlineIconName {
-  const base = src.split("/").pop()!.replace(/\.(webp|png|svg)$/, "");
+  const base = src
+    .split("/")
+    .pop()!
+    .replace(/\.(webp|png|svg)$/, "");
   return LEGACY[base] ?? (base as OutlineIconName);
 }
 

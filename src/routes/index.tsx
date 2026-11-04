@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HomeLayout } from "@/components/home/home-layout";
 import { ScrollStory } from "@/components/home/scroll-story";
+import { Proximas } from "@/components/home/proximas";
 import { SinPelos } from "@/components/home/sin-pelos";
 import { Camino } from "@/components/home/camino";
 import { ComoTrabajo } from "@/components/home/como-trabajo";
@@ -37,6 +38,7 @@ function Index() {
     <HomeLayout>
       <main>
         <ScrollStory />
+        <Proximas />
         <SinPelos />
         {caminos.map((c) => (
           <Camino key={c.id} camino={c} />

@@ -27,7 +27,6 @@ import {
   verificarClave,
   type LeadGuardado,
   type Puntajes,
-  type ResultadoGuardado,
 } from "@/lib/test-deformacion/logic";
 import { PAIS_POR_DEFECTO, PAISES } from "@/lib/test-deformacion/paises";
 import { cn } from "@/lib/utils";
@@ -57,14 +56,10 @@ export function TestExperience() {
       window.history.replaceState({}, "", window.location.pathname);
       return;
     }
-    const guardado = leerJson<ResultadoGuardado>(CLAVE_RESULTADO);
+    // Siempre se entra por la portada y las preguntas: el resultado solo
+    // aparece al terminar el test, aunque haya uno guardado de antes.
     const lead = leerJson<LeadGuardado>(CLAVE_LEAD);
     if (lead) setLeadListo(true);
-    if (guardado && PERFILES[guardado.perfil]) {
-      setPerfil(guardado.perfil);
-      setPuntajes(guardado.puntajes);
-      setPaso("resultado");
-    }
   }, []);
 
   useEffect(() => {
@@ -209,12 +204,17 @@ function Pregunta({
   const total = PREGUNTAS.length;
   const numero = indice + 1;
   return (
-    <section className="relative mx-auto min-h-[70svh] max-w-[860px] px-5 pb-28 md:px-10" aria-live="polite">
+    <section
+      className="relative mx-auto min-h-[70svh] max-w-[860px] px-5 pb-28 md:px-10"
+      aria-live="polite"
+    >
       <div className="flex items-end justify-between gap-4">
         <p className="font-titulo text-3xl tabular-nums text-brand-violet md:text-4xl">
           {String(numero).padStart(2, "0")} / {String(total).padStart(2, "0")}
         </p>
-        <p className="eyebrow">Pregunta {numero} de {total}</p>
+        <p className="eyebrow">
+          Pregunta {numero} de {total}
+        </p>
       </div>
       <div className="mt-4 h-1.5 overflow-hidden bg-brand-lavender/30">
         <div
@@ -290,7 +290,8 @@ function Formulario({
     const nom = nombre.trim().replace(/\s+/g, " ");
     const mail = correo.trim();
     if (!nom) return setError("Escribe tu nombre y apellido.");
-    if (!nombreCompletoValido(nom)) return setError("Falta el apellido: escribe tu nombre completo.");
+    if (!nombreCompletoValido(nom))
+      return setError("Falta el apellido: escribe tu nombre completo.");
     if (!correoValido(mail)) return setError("Revisa tu correo: parece incompleto.");
     if (!telefonoValido(telefono)) {
       return setError("Revisa tu número de teléfono, sin el indicativo del país.");
@@ -410,7 +411,12 @@ function Resultado({
       <p className="eyebrow text-brand-green">Tu resultado</p>
       <div className="mt-6 flex flex-col gap-8 md:flex-row md:items-end">
         <div className="grain relative flex aspect-square w-full max-w-[280px] shrink-0 items-center justify-center overflow-hidden rounded-2xl text-brand-mint md:w-[240px]">
-          <ModularCardTile aspect={1} family="violet" crest="green" className="absolute inset-0 h-full w-full" />
+          <ModularCardTile
+            aspect={1}
+            family="violet"
+            crest="green"
+            className="absolute inset-0 h-full w-full"
+          />
           <ArquetipoIlustracion perfil={perfil} alt={p.nombre} className="relative z-[1] w-[58%]" />
         </div>
         <div className="min-w-0 flex-1">
@@ -463,10 +469,7 @@ function Resultado({
                 <span className="text-sm font-bold">{PERFILES[c].nombre.replace("El ", "")}</span>
                 <div className="h-3 bg-brand-lavender/25">
                   <div
-                    className={cn(
-                      "h-full",
-                      valor === maximo ? "surface-green" : "surface-violet",
-                    )}
+                    className={cn("h-full", valor === maximo ? "surface-green" : "surface-violet")}
                     style={{ width: `${(valor / 12) * 100}%` }}
                   />
                 </div>
@@ -476,23 +479,27 @@ function Resultado({
           })}
         </div>
         <p className="mt-4 text-sm text-muted-foreground">
-          Sobre 12 respuestas. No es un puntaje de desempeño: es dónde se concentraron tus
-          reflejos.
+          Sobre 12 respuestas. No es un puntaje de desempeño: es dónde se concentraron tus reflejos.
         </p>
       </section>
 
       <section className="mt-24">
         <h3 className="font-titulo text-2xl">Los cuatro arquetipos</h3>
         <div className="grain relative mt-5 flex flex-col gap-5 overflow-hidden rounded-2xl p-6 text-brand-paper md:flex-row md:items-center md:p-8">
-          <ModularCardTile aspect={3.5} family="violet" crest="green" className="absolute inset-0 h-full w-full" />
+          <ModularCardTile
+            aspect={3.5}
+            family="violet"
+            crest="green"
+            className="absolute inset-0 h-full w-full"
+          />
           <div className="relative z-[1] hidden h-24 w-24 shrink-0 text-brand-mint md:block">
             <ArquetipoIlustracion perfil={perfil} />
           </div>
           <div className="relative z-[1] flex-1">
             <p className="font-titulo text-xl">Documento completo en PDF</p>
             <p className="mt-2 text-sm leading-relaxed opacity-90">
-              Los cuatro perfiles enteros, con sus preguntas, prácticas y técnicas. Para leerlo
-              con calma o compartirlo con tu equipo.
+              Los cuatro perfiles enteros, con sus preguntas, prácticas y técnicas. Para leerlo con
+              calma o compartirlo con tu equipo.
             </p>
           </div>
           <a
@@ -538,7 +545,12 @@ function Resultado({
       </section>
 
       <section className="grain relative mt-24 overflow-hidden rounded-2xl p-8 text-brand-paper md:p-10 [&>*:not(svg)]:relative [&>*:not(svg)]:z-[1]">
-        <ModularCardTile aspect={1.6} family="green" crest="violet" className="absolute inset-0 h-full w-full" />
+        <ModularCardTile
+          aspect={1.6}
+          family="green"
+          crest="violet"
+          className="absolute inset-0 h-full w-full"
+        />
         <div className="h-16 w-16 text-brand-mint md:h-20 md:w-20">
           <OutlineIcon name="test" />
         </div>

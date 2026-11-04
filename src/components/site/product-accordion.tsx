@@ -52,7 +52,7 @@ export function ProductTile({
   const en = product.line === "en";
   const paletteIndex = !en && index > 0 ? index - 1 : index;
   const tileClass = cn(
-    "grain group relative z-20 flex w-full flex-col rounded-2xl p-6 text-left transition-transform duration-500 ease-out hover:z-30 hover:scale-[1.03] has-[:focus-visible]:z-30 has-[:focus-visible]:scale-[1.03] md:p-7",
+    "grain group relative z-20 flex w-full flex-col rounded-2xl p-6 text-left md:p-7",
     product.art
       ? "h-[22rem] sm:h-[24rem] xl:h-[26rem]"
       : "h-44 justify-end sm:h-60 xl:h-72",
@@ -71,7 +71,7 @@ export function ProductTile({
           {en ? (
             <OndaCardTile
               family={ONDA_PALETTE[index % 4] ?? "mint"}
-              className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:translate-x-[7%] group-has-[:focus-visible]:translate-x-[7%]"
+              className="absolute inset-0 h-full w-full"
             />
           ) : (
             <ModularCardTile
