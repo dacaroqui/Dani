@@ -31,6 +31,8 @@ export function Camino({ camino }: { camino: CaminoData }) {
       id={en ? "linea-ingles" : "linea-imv"}
       aria-label={camino.nombre}
       data-mesh-surface={en ? "mint" : "field"}
+      // Malla atenuada por línea: Inglés -50%, Interacciones -30%.
+      data-mesh-dim={en ? "0.5" : "0.7"}
       className={en ? "surface-mint text-brand-ink" : "surface-violet text-brand-paper"}
     >
       <div className="grain relative">

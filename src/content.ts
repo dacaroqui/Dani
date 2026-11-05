@@ -533,9 +533,8 @@ export const caminos: Camino[] = [
         slug: "flow-learning",
       },
       {
-        nombre: "SEEING",
-        sobre: "Secretos de la educación experiencial",
-        lede: "Interacciones grupales",
+        nombre: "Secretos de la educación",
+        lede: "Interacciones grupales (SEEING)",
         art: "/cards/card_imv_seeing.webp",
         slug: "seeing",
       },
@@ -570,8 +569,8 @@ export const caminos: Camino[] = [
         slug: "delivering-presentations",
       },
       {
-        nombre: "BEING",
-        lede: "Business English: Interactions in Groups. Inglés de negocios.",
+        nombre: "Business English",
+        lede: "Interactions in groups. Inglés de negocios.",
         art: "/cards/card_eng_being.webp",
         slug: "being",
       },
