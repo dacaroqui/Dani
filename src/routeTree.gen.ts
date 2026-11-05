@@ -24,6 +24,7 @@ import { Route as HerramientasIndexRouteImport } from './routes/herramientas.ind
 import { Route as HerramientasBatallaNavalRouteImport } from './routes/herramientas.batalla-naval'
 import { Route as InglesSlugRouteImport } from './routes/ingles_.$slug'
 import { Route as InteraccionesSlugRouteImport } from './routes/interacciones_.$slug'
+import { Route as InteraccionesProgramaRouteImport } from './routes/interacciones_.programa'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -101,6 +102,11 @@ const InteraccionesSlugRoute = InteraccionesSlugRouteImport.update({
   path: '/interacciones/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InteraccionesProgramaRoute = InteraccionesProgramaRouteImport.update({
+  id: '/interacciones_/programa',
+  path: '/interacciones/programa',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -117,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/herramientas/batalla-naval': typeof HerramientasBatallaNavalRoute
   '/ingles/$slug': typeof InglesSlugRoute
   '/interacciones/$slug': typeof InteraccionesSlugRoute
+  '/interacciones/programa': typeof InteraccionesProgramaRoute
   '/herramientas/': typeof HerramientasIndexRoute
 }
 export interface FileRoutesByTo {
@@ -133,6 +140,7 @@ export interface FileRoutesByTo {
   '/herramientas/batalla-naval': typeof HerramientasBatallaNavalRoute
   '/ingles/$slug': typeof InglesSlugRoute
   '/interacciones/$slug': typeof InteraccionesSlugRoute
+  '/interacciones/programa': typeof InteraccionesProgramaRoute
   '/herramientas': typeof HerramientasIndexRoute
 }
 export interface FileRoutesById {
@@ -151,6 +159,7 @@ export interface FileRoutesById {
   '/herramientas/batalla-naval': typeof HerramientasBatallaNavalRoute
   '/ingles_/$slug': typeof InglesSlugRoute
   '/interacciones_/$slug': typeof InteraccionesSlugRoute
+  '/interacciones_/programa': typeof InteraccionesProgramaRoute
   '/herramientas/': typeof HerramientasIndexRoute
 }
 export interface FileRouteTypes {
@@ -170,6 +179,7 @@ export interface FileRouteTypes {
     | '/herramientas/batalla-naval'
     | '/ingles/$slug'
     | '/interacciones/$slug'
+    | '/interacciones/programa'
     | '/herramientas/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -186,6 +196,7 @@ export interface FileRouteTypes {
     | '/herramientas/batalla-naval'
     | '/ingles/$slug'
     | '/interacciones/$slug'
+    | '/interacciones/programa'
     | '/herramientas'
   id:
     | '__root__'
@@ -203,6 +214,7 @@ export interface FileRouteTypes {
     | '/herramientas/batalla-naval'
     | '/ingles_/$slug'
     | '/interacciones_/$slug'
+    | '/interacciones_/programa'
     | '/herramientas/'
   fileRoutesById: FileRoutesById
 }
@@ -220,6 +232,7 @@ export interface RootRouteChildren {
   TestInglesRoute: typeof TestInglesRoute
   InglesSlugRoute: typeof InglesSlugRoute
   InteraccionesSlugRoute: typeof InteraccionesSlugRoute
+  InteraccionesProgramaRoute: typeof InteraccionesProgramaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -329,6 +342,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InteraccionesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/interacciones_/programa': {
+      id: '/interacciones_/programa'
+      path: '/interacciones/programa'
+      fullPath: '/interacciones/programa'
+      preLoaderRoute: typeof InteraccionesProgramaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -360,6 +380,7 @@ const rootRouteChildren: RootRouteChildren = {
   TestInglesRoute: TestInglesRoute,
   InglesSlugRoute: InglesSlugRoute,
   InteraccionesSlugRoute: InteraccionesSlugRoute,
+  InteraccionesProgramaRoute: InteraccionesProgramaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

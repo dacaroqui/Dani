@@ -19,7 +19,7 @@ type Proxima = {
   tipo: string;
   titulo: string;
   fecha?: string;
-  to: "/interacciones" | "/test-deformado" | "/test-ingles";
+  to: "/interacciones" | "/interacciones/programa" | "/test-deformado" | "/test-ingles";
   cta: string;
   icon: OutlineIconName;
   line: "ix" | "en";
@@ -30,7 +30,7 @@ const PROXIMAS: Proxima[] = [
     tipo: "Programa",
     titulo: "Interacciones de Máximo Valor",
     fecha: "Desde el 1 de diciembre",
-    to: "/interacciones",
+    to: "/interacciones/programa",
     cta: "Ver el programa",
     icon: "cubo",
     line: "ix",
