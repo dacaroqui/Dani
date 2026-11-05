@@ -5,8 +5,10 @@ import {
   CURSOR_BOOST,
   CURSOR_LINK,
   LINK_DIST,
+  diskHitsRect,
   nearbyPairs,
   particleHex,
+  segmentHitsRect,
   stepSwarm,
   swarmCount,
   type LiveParticle,
@@ -106,7 +108,7 @@ export function GeometricMesh({
       for (const [ia, ib, dist] of pairs) {
         const a = particles[ia];
         const b = particles[ib];
-        if (!a || !b) continue;
+        if (!a || !b || segmentBlocked(surfaces, a.x, a.y, b.x, b.y)) continue;
         const mid = hitSurface(surfaces, (a.x + b.x) / 2, (a.y + b.y) / 2, tone, (a.x + b.x) / (2 * width));
         const nearCursor =
           mouse.active &&
@@ -128,7 +130,7 @@ export function GeometricMesh({
         for (const p of particles) {
           if (p.bokeh) continue;
           const d = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-          if (d >= CURSOR_LINK) continue;
+          if (d >= CURSOR_LINK || segmentBlocked(surfaces, p.x, p.y, mouse.x, mouse.y)) continue;
           const surface = hitSurface(surfaces, (p.x + mouse.x) / 2, (p.y + mouse.y) / 2, tone, p.x / width);
           ctx.strokeStyle = hexAlpha(particleHex(p.hue, surface), (1 - d / CURSOR_LINK) * 0.42 * dimAt(surfaces, p.x, p.y));
           ctx.beginPath();
@@ -193,6 +195,7 @@ function drawParticle(
     mouse.active && Math.hypot(p.x - mouse.x, p.y - mouse.y) < CURSOR_LINK;
   if (p.bokeh) {
     const r = p.bokehR * (near ? 1.15 : 1);
+    if (diskBlocked(surfaces, p.x, p.y, r)) return;
     const grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
     grd.addColorStop(0, hexAlpha(hex, 0.29 * k));
     grd.addColorStop(1, hexAlpha(hex, 0));
@@ -206,6 +209,7 @@ function drawParticle(
   // sobre cualquier bloque (claro u oscuro) aunque no esté marcado.
   const dark = surface === "field" || surface === "green";
   const r = p.r * (near ? 1.25 : 1);
+  if (diskBlocked(surfaces, p.x, p.y, r + 1.1)) return;
   ctx.fillStyle = hexAlpha(dark ? "#2E294E" : "#F2F2F2", 0.39 * k);
   ctx.beginPath();
   ctx.arc(p.x, p.y, r + 1.1, 0, Math.PI * 2);
@@ -216,7 +220,22 @@ function drawParticle(
   ctx.fill();
 }
 
-type SurfaceHit = { r: DOMRect; name: MeshSurface; dim: number };
+type SurfaceHit = { r: DOMRect; name: MeshSurface; dim: number; off: boolean };
+
+/** Sección con `data-mesh-off`: ni líneas ni puntos, aunque crucen el borde. */
+function segmentBlocked(hits: SurfaceHit[], x1: number, y1: number, x2: number, y2: number) {
+  for (const hit of hits) {
+    if (hit.off && segmentHitsRect(x1, y1, x2, y2, hit.r)) return true;
+  }
+  return false;
+}
+
+function diskBlocked(hits: SurfaceHit[], x: number, y: number, rad: number) {
+  for (const hit of hits) {
+    if (hit.off && diskHitsRect(x, y, rad, hit.r)) return true;
+  }
+  return false;
+}
 
 /** Atenuación extra por sección: `data-mesh-dim="0.75"` (1 = sin cambio). */
 function dimAt(hits: SurfaceHit[], x: number, y: number): number {
@@ -233,7 +252,12 @@ function readSurfaces(): SurfaceHit[] {
     const name = asSurface(el.getAttribute("data-mesh-surface"));
     if (!name) continue;
     const d = Number(el.getAttribute("data-mesh-dim") ?? 1);
-    hits.push({ r: el.getBoundingClientRect(), name, dim: Number.isFinite(d) ? d : 1 });
+    hits.push({
+      r: el.getBoundingClientRect(),
+      name,
+      dim: Number.isFinite(d) ? d : 1,
+      off: el.hasAttribute("data-mesh-off"),
+    });
   }
   return hits;
 }

@@ -12,9 +12,11 @@ import {
   followActivity,
   gauss,
   LINK_DIST,
+  diskHitsRect,
   nearbyPairs,
   nodeDrift,
   particleHex,
+  segmentHitsRect,
   smoothstep,
   stepSwarm,
   swarmCount,
@@ -198,5 +200,14 @@ assert(particleHex(0, "field") === "#9084DA", "field lavender");
 assert(particleHex(1, "green") === "#B8AEE8", "green lilac");
 assert(particleHex(2, "field") === "#D1F1AE", "field mint");
 assert(particleHex(3, "green") === "#9084DA", "green fallback lavender");
+
+const band = { left: 0, top: 400, right: 800, bottom: 900 };
+assert(!segmentHitsRect(10, 10, 40, 20, band), "segment above the band misses");
+assert(segmentHitsRect(20, 100, 20, 700, band), "segment that enters the band hits");
+assert(segmentHitsRect(100, 500, 120, 520, band), "segment inside the band hits");
+assert(!segmentHitsRect(0, 0, 100, 100, { left: 0, top: 80, right: 20, bottom: 100 }), "bbox overlap is not a hit");
+assert(diskHitsRect(10, 10, 4, band) === false, "disk far from the band misses");
+assert(diskHitsRect(10, 398, 4, band), "disk that bleeds into the band hits");
+assert(diskHitsRect(40, 500, 1, band), "disk centered inside hits");
 
 console.log("mesh-membrane ok");

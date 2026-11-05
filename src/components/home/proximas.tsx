@@ -110,7 +110,7 @@ export function Proximas() {
                   <Link
                     to={p.to}
                     aria-label={`${p.cta}: ${p.titulo}`}
-                    className="absolute inset-0 z-[1] rounded-2xl outline-none"
+                    className="absolute inset-0 z-[31] rounded-2xl outline-none"
                   />
                   <span
                     aria-hidden

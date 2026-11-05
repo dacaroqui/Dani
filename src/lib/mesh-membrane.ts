@@ -533,6 +533,59 @@ export function nearbyPairs(
 
 export type MeshSurface = "paper" | "lavender" | "mint" | "green" | "field";
 
+export type MeshRect = { left: number; right: number; top: number; bottom: number };
+
+/** True when the segment touches the rectangle, including a corner clip. */
+export function segmentHitsRect(x1: number, y1: number, x2: number, y2: number, rect: MeshRect): boolean {
+  const inside = (x: number, y: number) =>
+    x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+  if (inside(x1, y1) || inside(x2, y2)) return true;
+  if (
+    Math.max(x1, x2) < rect.left ||
+    Math.min(x1, x2) > rect.right ||
+    Math.max(y1, y2) < rect.top ||
+    Math.min(y1, y2) > rect.bottom
+  ) {
+    return false;
+  }
+  return (
+    segmentsCross(x1, y1, x2, y2, rect.left, rect.top, rect.right, rect.top) ||
+    segmentsCross(x1, y1, x2, y2, rect.right, rect.top, rect.right, rect.bottom) ||
+    segmentsCross(x1, y1, x2, y2, rect.left, rect.bottom, rect.right, rect.bottom) ||
+    segmentsCross(x1, y1, x2, y2, rect.left, rect.top, rect.left, rect.bottom)
+  );
+}
+
+/** True when a disk overlaps the rectangle. A center inside the rect counts. */
+export function diskHitsRect(x: number, y: number, rad: number, rect: MeshRect): boolean {
+  const cx = Math.max(rect.left, Math.min(x, rect.right));
+  const cy = Math.max(rect.top, Math.min(y, rect.bottom));
+  const dx = x - cx;
+  const dy = y - cy;
+  return dx * dx + dy * dy <= rad * rad;
+}
+
+function segmentsCross(
+  ax: number,
+  ay: number,
+  bx: number,
+  by: number,
+  cx: number,
+  cy: number,
+  dx: number,
+  dy: number,
+): boolean {
+  const d1 = cross(cx, cy, dx, dy, ax, ay);
+  const d2 = cross(cx, cy, dx, dy, bx, by);
+  const d3 = cross(ax, ay, bx, by, cx, cy);
+  const d4 = cross(ax, ay, bx, by, dx, dy);
+  return d1 * d2 < 0 && d3 * d4 < 0;
+}
+
+function cross(ax: number, ay: number, bx: number, by: number, cx: number, cy: number) {
+  return (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+}
+
 export function particleHex(hue: number, surface: MeshSurface): string {
   if (surface === "field" || surface === "green") {
     switch (hue % 4) {
