@@ -63,8 +63,8 @@ export const englishProducts: Product[] = [
   {
     id: "en-being",
     line: "en",
-    title: "BEING",
-    lede: "Business English: Interactions in Groups. Inglés de negocios.",
+    title: "Business English",
+    lede: "Interactions in groups. Inglés de negocios.",
     body: "El inglés de negocio se sostiene en grupo: turnos, desacuerdos y la capacidad de intervenir sin traducir primero. BEING es esa práctica, en sala.",
     art: "/cards/card_eng_being.webp",
     slug: "being",
@@ -111,8 +111,8 @@ export const interaccionProducts: Product[] = [
   {
     id: "ix-lideres",
     line: "ix",
-    title: "SEEING",
-    lede: "Secretos de la educación Experiencial en interacciones grupales.",
+    title: "Secretos de la educación",
+    lede: "Interacciones grupales (SEEING)",
     body: "Un recorrido para quien facilita grupos: leer la interacción, decidir con criterio e intervenir, o no, cuando el equipo se sale del plan.",
     art: "/cards/card_imv_seeing.webp",
     slug: "seeing",
