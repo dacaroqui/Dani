@@ -89,14 +89,14 @@ export function ProductTile({
           <Link
             to={product.to}
             aria-label={`${cue}: ${product.title}`}
-            className="absolute inset-0 z-[1] rounded-2xl outline-none"
+            className="absolute inset-0 z-[31] rounded-2xl outline-none"
           />
         ) : product.slug ? (
           <Link
             to={en ? "/ingles/$slug" : "/interacciones/$slug"}
             params={{ slug: product.slug }}
             aria-label={`Ver más: ${product.title}`}
-            className="absolute inset-0 z-[1] rounded-2xl outline-none"
+            className="absolute inset-0 z-[31] rounded-2xl outline-none"
           />
         ) : (
           <button
@@ -104,7 +104,7 @@ export function ProductTile({
             aria-expanded={open}
             aria-label={open ? `Cerrar ${product.title}` : `Ver más: ${product.title}`}
             onClick={onToggle}
-            className="absolute inset-0 z-[1] rounded-2xl outline-none"
+            className="absolute inset-0 z-[31] rounded-2xl outline-none"
           />
         )}
         <span
@@ -118,12 +118,12 @@ export function ProductTile({
             <CardArt src={product.art} />
           </div>
         ) : null}
-        <div className="pointer-events-none relative z-[3] mt-auto min-h-[6.25rem] w-full">
+        <div className="pointer-events-none relative mt-auto min-h-[6.25rem] w-full">
           <h3 className="font-titulo flex min-h-[3.25rem] items-center text-xl leading-snug">
             <span className="inline-flex items-center gap-2.5">
               <span>{product.title}</span>
               {product.fullTitle ? (
-                <span className="pointer-events-auto">
+                <span className="pointer-events-auto relative z-[32]">
                   <SiglaInfo
                     sigla={product.title}
                     fullTitle={product.fullTitle}

@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 /**
  * IMV va primero (decisión de Dani). Cada línea abre con la composición
  * modular (columnas + círculos/semicírculos) y, en English, una banda de
- * planos más la malla tenue, sin teselado de estrella. Las tarjetas IMV
+ * planos, sin teselado de estrella y sin la malla de fondo. Las tarjetas IMV
  * van coronadas por la cresta; las de English siguen siendo teselas en S.
  */
 
@@ -31,8 +31,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
       id={en ? "linea-ingles" : "linea-imv"}
       aria-label={camino.nombre}
       data-mesh-surface={en ? "mint" : "field"}
-      // Malla atenuada por línea: Inglés 0.5 y luego -35%; Interacciones 0.7 y luego -35%.
-      data-mesh-dim={en ? "0.33" : "0.46"}
+      data-mesh-off=""
       className={en ? "surface-mint text-brand-ink" : "surface-violet text-brand-paper"}
     >
       <div className="grain relative">
@@ -119,7 +118,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
                     to={en ? "/ingles/$slug" : "/interacciones/$slug"}
                     params={{ slug: p.slug }}
                     aria-label={`Ver más: ${p.nombre}`}
-                    className="absolute inset-0 z-[1] rounded-2xl outline-none"
+                    className="absolute inset-0 z-[31] rounded-2xl outline-none"
                   />
                   <span
                     aria-hidden
@@ -130,7 +129,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
                   <div className="pointer-events-none relative z-[2] mx-auto mt-8 flex aspect-square w-[48%] max-w-[8.25rem] items-center justify-center">
                     <CardArt src={p.art} />
                   </div>
-                  <div className="pointer-events-none relative z-[3] mt-auto min-h-[6.25rem] w-full">
+                  <div className="pointer-events-none relative mt-auto min-h-[6.25rem] w-full">
                     {p.sobre ? (
                       <p className="text-xs font-bold tracking-[0.2em] uppercase opacity-80">
                         {p.sobre}
@@ -140,7 +139,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
                       <span className="inline-flex items-center gap-2.5">
                         <span>{p.nombre}</span>
                         {p.fullTitle ? (
-                          <span className="pointer-events-auto">
+                          <span className="pointer-events-auto relative z-[32]">
                             <SiglaInfo
                               sigla={p.nombre}
                               fullTitle={p.fullTitle}
