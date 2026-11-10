@@ -136,6 +136,24 @@ function Eyebrow({ children }: { children: string }) {
   return <p className="eyebrow text-primary">{children}</p>;
 }
 
+function TemaMarca() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.4}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className="mt-1 size-6 shrink-0 text-brand-green"
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8 12.5l2.5 2.5L16 9.5" />
+    </svg>
+  );
+}
+
 function Lista({ items }: { items: string[] }) {
   return (
     <ul className="mt-6 space-y-3">
@@ -181,16 +199,62 @@ function ProgramaPage() {
               ))}
             </ul>
           </div>
-          <div className="mt-10 flex flex-wrap items-center gap-6">
+          <div className="mt-10 flex flex-wrap items-center gap-4 md:gap-6">
             <Link to="/contacto" className={CTA_PRIMARIO}>
               Preinscribirme
               <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-1.5">→</span>
             </Link>
+            <a
+              href="#contenidos"
+              className="inline-flex items-center gap-3 rounded-xl border-2 border-brand-violet px-8 py-4 text-sm font-bold tracking-[0.12em] text-brand-violet uppercase transition-transform duration-200 hover:-translate-y-1 md:px-10 md:py-5 md:text-base"
+            >
+              Ver contenidos
+            </a>
             <a href="#dudas" className="text-sm font-bold tracking-[0.14em] uppercase underline underline-offset-4">
               Tengo dudas
             </a>
           </div>
         </div>
+
+        <section
+          id="contenidos"
+          aria-label="Lo que vas a aprender"
+          data-mesh-surface="field"
+          className="surface-violet grain relative z-20 mt-16 scroll-mt-24 text-brand-paper md:mt-20"
+        >
+          <div className={cn(SECCION, "py-16 md:py-24")}>
+            <p className="eyebrow text-brand-mint">La ruta</p>
+            <h2 className="font-titulo mt-4 max-w-[16ch] text-[clamp(2.2rem,6vw,3.6rem)] leading-[1.05]">
+              Lo que vas a aprender
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-brand-paper/90 md:text-xl">
+              Conceptos simples, directos y efectivos en cada sesión. Ninguna semilla da fruto si se
+              salta la raíz. Por eso vamos en orden: semillas, raíces, crecimiento y cosecha.
+            </p>
+            <ol className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              {RUTA.map((r, i) => (
+                <li key={r.etapa} className="flex flex-col rounded-2xl bg-brand-paper p-6 text-brand-ink md:p-8">
+                  <div className="flex items-start justify-between">
+                    <div className="size-10 text-brand-violet">
+                      <OutlineIcon name={r.icon} className="h-full w-full" />
+                    </div>
+                    <span className="font-titulo text-3xl text-brand-violet/30">0{i + 1}</span>
+                  </div>
+                  <p className="eyebrow mt-5 text-primary">{r.modulos}</p>
+                  <h3 className="font-titulo mt-2 text-2xl md:text-3xl">{r.etapa}</h3>
+                  <ul className="mt-6 space-y-4">
+                    {r.temas.map((t) => (
+                      <li key={t} className="flex items-start gap-3 text-lg leading-snug md:text-xl">
+                        <TemaMarca />
+                        <span>{t}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
 
         {/* Promesa */}
         <section aria-label="La promesa" data-mesh-surface="paper" className={cn(SECCION, "mt-24")}>
@@ -222,35 +286,6 @@ function ProgramaPage() {
             <h3 className="font-titulo mt-3 text-2xl">Una brújula estratégica</h3>
             <Lista items={TE_VAS} />
           </div>
-        </section>
-
-        {/* Ruta */}
-        <section aria-label="La ruta" data-mesh-surface="paper" className={cn(SECCION, "mt-24")}>
-          <Eyebrow>La ruta</Eyebrow>
-          <h2 className={H2}>Siete módulos, dos fases.</h2>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Conceptos simples, directos y efectivos en cada sesión. Ninguna semilla da fruto si se
-            salta la raíz. Por eso vamos en orden: semillas, raíces, crecimiento y cosecha.
-          </p>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {RUTA.map((r, i) => (
-              <li key={r.etapa} className={CARD}>
-                <div className="flex items-start justify-between">
-                  <div className="size-10 text-brand-violet">
-                    <OutlineIcon name={r.icon} className="h-full w-full" />
-                  </div>
-                  <span className="font-titulo text-3xl text-brand-violet/30">0{i + 1}</span>
-                </div>
-                <p className="eyebrow mt-5 text-primary">{r.modulos}</p>
-                <h3 className="font-titulo mt-2 text-2xl">{r.etapa}</h3>
-                <ul className="mt-4 space-y-2 text-base leading-relaxed text-brand-ink">
-                  {r.temas.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
         </section>
 
         {/* Metodología */}
