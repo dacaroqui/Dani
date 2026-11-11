@@ -25,9 +25,7 @@ export type Product = {
   title: string;
   lede: string;
   body: string;
-  to?: "/test-deformado" | "/test-ingles" | "/interacciones/programa";
-  /** En grillas de productos, esta tarjeta ocupa dos columnas. */
-  wide?: boolean;
+  to?: "/test-deformado" | "/test-ingles";
   art?: string;
   /** Página de detalle: /interacciones/<slug> o /ingles/<slug>. */
   slug?: string;
@@ -73,19 +71,7 @@ export const englishProducts: Product[] = [
   },
 ];
 
-export const programaProducto: Product = {
-  id: "ix-programa",
-  line: "ix",
-  title: "Interacciones de Máximo Valor",
-  lede: "Siete sesiones grupales sincrónicas. Exploramos mapas para entender las interacciones, usamos simulaciones para practicar y estrategias de persuasión para actuar.",
-  body: "Siete sesiones grupales sincrónicas desde el 1 de diciembre.",
-  art: "cubo",
-  to: "/interacciones/programa",
-  wide: true,
-};
-
 export const interaccionProducts: Product[] = [
-  programaProducto,
   {
     id: "ix-libro",
     line: "ix",
@@ -489,8 +475,6 @@ export type CaminoProducto = {
   lede: string;
   art: string;
   slug: string;
-  /** Tarjeta ancha: dos columnas en la grilla de la línea. */
-  wide?: boolean;
   fullTitle?: string;
   /** Etiqueta pequeña encima del nombre. */
   sobre?: string;
@@ -519,13 +503,6 @@ export const caminos: Camino[] = [
     lineTo: "/interacciones",
     lineLabel: "Ver la línea",
     productos: [
-      {
-        nombre: "Interacciones de Máximo Valor",
-        lede: "Siete sesiones grupales sincrónicas. Exploramos mapas para entender las interacciones, usamos simulaciones para practicar y estrategias de persuasión para actuar.",
-        art: "cubo",
-        slug: "programa",
-        wide: true,
-      },
       {
         nombre: "Libro Deformación Auténtica",
         lede: "Cómo deformarse sin perder el eje.",

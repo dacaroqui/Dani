@@ -50,25 +50,15 @@ export function ProductTile({
   const ref = useRef<HTMLDivElement>(null);
   useKeepInView(ref, open);
   const en = product.line === "en";
-  const paletteIndex = product.wide ? 3 : !en && index > 0 ? index - 1 : index;
+  const paletteIndex = index;
   const tileClass = cn(
     "grain group relative z-20 flex w-full flex-col rounded-2xl p-6 text-left md:p-7",
     product.art
       ? "h-[22rem] sm:h-[24rem] xl:h-[26rem]"
       : "h-44 justify-end sm:h-60 xl:h-72",
-    product.wide && "sm:h-[18rem] sm:flex-row sm:items-center xl:h-[20rem]",
     (en ? TEXT_EN : TEXT_IX)[paletteIndex % 4],
   );
-  const cue =
-    product.to === "/interacciones/programa"
-      ? "Ver el programa"
-      : product.to
-        ? "Hacer el test"
-        : product.slug
-          ? "Ver más"
-          : open
-            ? "Cerrar"
-            : "Ver más";
+  const cue = product.to ? "Hacer el test" : product.slug ? "Ver más" : open ? "Cerrar" : "Ver más";
 
   return (
     <div>
@@ -124,11 +114,11 @@ export function ProductTile({
           {cue} →
         </span>
         {product.art ? (
-          <div className={cn("pointer-events-none relative z-[2] mx-auto mt-8 flex aspect-square w-[48%] max-w-[8.25rem] items-center justify-center", product.wide && "sm:mt-0 sm:w-36 sm:shrink-0")}>
+          <div className="pointer-events-none relative z-[2] mx-auto mt-8 flex aspect-square w-[48%] max-w-[8.25rem] items-center justify-center">
             <CardArt src={product.art} />
           </div>
         ) : null}
-        <div className={cn("pointer-events-none relative mt-auto min-h-[6.25rem] w-full", product.wide && "sm:mt-0")}>
+        <div className="pointer-events-none relative mt-auto min-h-[6.25rem] w-full">
           <h3 className="font-titulo flex min-h-[3.25rem] items-center text-xl leading-snug">
             <span className="inline-flex items-center gap-2.5">
               <span>{product.title}</span>
@@ -182,9 +172,9 @@ function Column({
   return (
     <div>
       <p className={`eyebrow ${lineAccent(line)}`}>{meta.kicker}</p>
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+      <ul className="mt-6 grid gap-4">
         {products.map((p, i) => (
-          <li key={p.id} className={p.wide ? "sm:col-span-2" : undefined}>
+          <li key={p.id}>
             <ProductTile
               product={p}
               index={i}
@@ -214,7 +204,7 @@ export function ProductList({ line }: { line: ProductLine }) {
     <div className="relative z-20 mx-auto max-w-[1400px] px-5 pb-24 md:px-10">
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {products.map((p, i) => (
-          <li key={p.id} className={p.wide ? "sm:col-span-2" : undefined}>
+          <li key={p.id}>
             <ProductTile
               product={p}
               index={i}

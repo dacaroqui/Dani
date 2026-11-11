@@ -87,30 +87,27 @@ export function Camino({ camino }: { camino: CaminoData }) {
               modular coronada (IMV), con degradado + grano. Texto anclado
               abajo, sobre la zona profunda (AA). */}
           <ul className="relative mt-16 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {camino.productos.map((p, i) => {
-              const palette = p.wide ? 3 : i - camino.productos.filter((x) => x.wide).length;
-              return (
-              <li key={p.nombre} className={p.wide ? "sm:col-span-2" : undefined}>
+            {camino.productos.map((p, i) => (
+              <li key={p.nombre}>
                 <div
                   className={cn(
                     "grain group relative z-20 flex h-[22rem] flex-col rounded-2xl p-6 sm:h-[24rem] md:p-7 xl:h-[26rem]",
-                    p.wide && "sm:h-[18rem] sm:flex-row sm:items-center xl:h-[20rem]",
-                    (en ? TEXT_EN : TEXT_IX)[palette % 4],
+                    (en ? TEXT_EN : TEXT_IX)[i % 4],
                     // La tesela menta se funde con el fondo menta de la línea:
                     // borde verde de la paleta para separarla.
-                    en && (ONDA_PALETTE[palette % 4] ?? "mint") === "mint" && "ring-2 ring-brand-green/60",
+                    en && (ONDA_PALETTE[i % 4] ?? "mint") === "mint" && "ring-2 ring-brand-green/60",
                   )}
                 >
                   <div className="absolute inset-0 overflow-hidden rounded-2xl">
                     {en ? (
                       <OndaCardTile
-                        family={ONDA_PALETTE[palette % 4] ?? "mint"}
+                        family={ONDA_PALETTE[i % 4] ?? "mint"}
                         className="absolute inset-0 h-full w-full"
                       />
                     ) : (
                       <ModularCardTile
-                        family={modularCardFamily(palette)}
-                        crest={modularCardCrest(palette)}
+                        family={modularCardFamily(i)}
+                        crest={modularCardCrest(i)}
                         className="absolute inset-0 h-full w-full"
                       />
                     )}
@@ -119,30 +116,22 @@ export function Camino({ camino }: { camino: CaminoData }) {
                     aria-hidden
                     className="absolute inset-0 bg-brand-ink/0 transition-colors duration-500 group-hover:bg-brand-ink/15 group-has-[:focus-visible]:bg-brand-ink/15"
                   />
-                  {p.slug === "programa" && !en ? (
-                    <Link
-                      to="/interacciones/programa"
-                      aria-label={`Ver más: ${p.nombre}`}
-                      className="absolute inset-0 z-[31] rounded-2xl outline-none"
-                    />
-                  ) : (
-                    <Link
-                      to={en ? "/ingles/$slug" : "/interacciones/$slug"}
-                      params={{ slug: p.slug }}
-                      aria-label={`Ver más: ${p.nombre}`}
-                      className="absolute inset-0 z-[31] rounded-2xl outline-none"
-                    />
-                  )}
+                  <Link
+                    to={en ? "/ingles/$slug" : "/interacciones/$slug"}
+                    params={{ slug: p.slug }}
+                    aria-label={`Ver más: ${p.nombre}`}
+                    className="absolute inset-0 z-[31] rounded-2xl outline-none"
+                  />
                   <span
                     aria-hidden
                     className="pointer-events-none absolute top-5 right-5 z-[2] translate-y-1 bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
                   >
                     Ver más →
                   </span>
-                  <div className={cn("pointer-events-none relative z-[2] mx-auto mt-8 flex aspect-square w-[48%] max-w-[8.25rem] items-center justify-center", p.wide && "sm:mt-0 sm:ml-4 sm:w-40 sm:shrink-0")}>
+                  <div className="pointer-events-none relative z-[2] mx-auto mt-8 flex aspect-square w-[48%] max-w-[8.25rem] items-center justify-center">
                     <CardArt src={p.art} />
                   </div>
-                  <div className={cn("pointer-events-none relative mt-auto min-h-[6.25rem] w-full", p.wide && "sm:mt-0 sm:pr-6")}>
+                  <div className="pointer-events-none relative mt-auto min-h-[6.25rem] w-full">
                     {p.sobre ? (
                       <p className="text-xs font-bold tracking-[0.2em] uppercase opacity-80">
                         {p.sobre}
@@ -168,8 +157,7 @@ export function Camino({ camino }: { camino: CaminoData }) {
                   </div>
                 </div>
               </li>
-            );
-            })}
+            ))}
           </ul>
           {!en ? (
             <ToolTile
