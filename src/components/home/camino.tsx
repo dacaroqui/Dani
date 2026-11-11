@@ -60,15 +60,17 @@ export function Camino({ camino }: { camino: CaminoData }) {
             </div>
 
             <div className="flex flex-col items-start gap-4">
-              <Link
-                to={camino.testTo}
-                className={cn(
-                  "grain group relative inline-flex items-center gap-3 overflow-hidden rounded-xl px-8 py-4 text-sm font-bold tracking-[0.14em] uppercase",
-                  en ? "bg-brand-green text-brand-paper" : "bg-brand-mint text-brand-ink",
-                )}
-              >
-                {camino.ctaTest}
-              </Link>
+              {camino.ctaTest && camino.testTo ? (
+                <Link
+                  to={camino.testTo}
+                  className={cn(
+                    "grain group relative inline-flex items-center gap-3 overflow-hidden rounded-xl px-8 py-4 text-sm font-bold tracking-[0.14em] uppercase",
+                    en ? "bg-brand-green text-brand-paper" : "bg-brand-mint text-brand-ink",
+                  )}
+                >
+                  {camino.ctaTest}
+                </Link>
+              ) : null}
               <Link
                 to={camino.lineTo}
                 className={cn(
@@ -85,27 +87,30 @@ export function Camino({ camino }: { camino: CaminoData }) {
               modular coronada (IMV), con degradado + grano. Texto anclado
               abajo, sobre la zona profunda (AA). */}
           <ul className="relative mt-16 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {camino.productos.map((p, i) => (
-              <li key={p.nombre}>
+            {camino.productos.map((p, i) => {
+              const palette = p.wide ? 3 : i - camino.productos.filter((x) => x.wide).length;
+              return (
+              <li key={p.nombre} className={p.wide ? "sm:col-span-2" : undefined}>
                 <div
                   className={cn(
                     "grain group relative z-20 flex h-[22rem] flex-col rounded-2xl p-6 sm:h-[24rem] md:p-7 xl:h-[26rem]",
-                    (en ? TEXT_EN : TEXT_IX)[i % 4],
+                    p.wide && "sm:h-[18rem] sm:flex-row sm:items-center xl:h-[20rem]",
+                    (en ? TEXT_EN : TEXT_IX)[palette % 4],
                     // La tesela menta se funde con el fondo menta de la línea:
                     // borde verde de la paleta para separarla.
-                    en && (ONDA_PALETTE[i % 4] ?? "mint") === "mint" && "ring-2 ring-brand-green/60",
+                    en && (ONDA_PALETTE[palette % 4] ?? "mint") === "mint" && "ring-2 ring-brand-green/60",
                   )}
                 >
                   <div className="absolute inset-0 overflow-hidden rounded-2xl">
                     {en ? (
                       <OndaCardTile
-                        family={ONDA_PALETTE[i % 4] ?? "mint"}
+                        family={ONDA_PALETTE[palette % 4] ?? "mint"}
                         className="absolute inset-0 h-full w-full"
                       />
                     ) : (
                       <ModularCardTile
-                        family={modularCardFamily(i)}
-                        crest={modularCardCrest(i)}
+                        family={modularCardFamily(palette)}
+                        crest={modularCardCrest(palette)}
                         className="absolute inset-0 h-full w-full"
                       />
                     )}
@@ -114,22 +119,30 @@ export function Camino({ camino }: { camino: CaminoData }) {
                     aria-hidden
                     className="absolute inset-0 bg-brand-ink/0 transition-colors duration-500 group-hover:bg-brand-ink/15 group-has-[:focus-visible]:bg-brand-ink/15"
                   />
-                  <Link
-                    to={en ? "/ingles/$slug" : "/interacciones/$slug"}
-                    params={{ slug: p.slug }}
-                    aria-label={`Ver más: ${p.nombre}`}
-                    className="absolute inset-0 z-[31] rounded-2xl outline-none"
-                  />
+                  {p.slug === "programa" && !en ? (
+                    <Link
+                      to="/interacciones/programa"
+                      aria-label={`Ver más: ${p.nombre}`}
+                      className="absolute inset-0 z-[31] rounded-2xl outline-none"
+                    />
+                  ) : (
+                    <Link
+                      to={en ? "/ingles/$slug" : "/interacciones/$slug"}
+                      params={{ slug: p.slug }}
+                      aria-label={`Ver más: ${p.nombre}`}
+                      className="absolute inset-0 z-[31] rounded-2xl outline-none"
+                    />
+                  )}
                   <span
                     aria-hidden
                     className="pointer-events-none absolute top-5 right-5 z-[2] translate-y-1 bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
                   >
                     Ver más →
                   </span>
-                  <div className="pointer-events-none relative z-[2] mx-auto mt-8 flex aspect-square w-[48%] max-w-[8.25rem] items-center justify-center">
+                  <div className={cn("pointer-events-none relative z-[2] mx-auto mt-8 flex aspect-square w-[48%] max-w-[8.25rem] items-center justify-center", p.wide && "sm:mt-0 sm:ml-4 sm:w-40 sm:shrink-0")}>
                     <CardArt src={p.art} />
                   </div>
-                  <div className="pointer-events-none relative mt-auto min-h-[6.25rem] w-full">
+                  <div className={cn("pointer-events-none relative mt-auto min-h-[6.25rem] w-full", p.wide && "sm:mt-0 sm:pr-6")}>
                     {p.sobre ? (
                       <p className="text-xs font-bold tracking-[0.2em] uppercase opacity-80">
                         {p.sobre}
@@ -155,7 +168,8 @@ export function Camino({ camino }: { camino: CaminoData }) {
                   </div>
                 </div>
               </li>
-            ))}
+            );
+            })}
           </ul>
           {!en ? (
             <ToolTile

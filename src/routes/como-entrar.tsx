@@ -59,9 +59,9 @@ function EntrarCard({ a, i }: { a: (typeof audiences)[number]; i: number }) {
           {inner}
         </Link>
       );
-    case "/test-deformado":
+    case "/interacciones":
       return (
-        <Link to="/test-deformado" className={cls}>
+        <Link to="/interacciones" className={cls}>
           {inner}
         </Link>
       );
@@ -85,7 +85,7 @@ function ComoEntrarPage() {
         <PageIntro
           eyebrow="Entrar"
           title="Elige desde dónde llegas."
-          lede="Tres audiencias, las mismas puertas: test, conversación o un escrito. Sin /programas sueltos."
+          lede="Tres audiencias. Conversación, la línea de interacciones o un escrito."
         />
         <div className="relative z-20 mx-auto max-w-[1400px] px-5 pb-28 md:px-10">
           <ul className="grid gap-4 md:grid-cols-3">

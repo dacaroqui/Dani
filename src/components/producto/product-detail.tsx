@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { englishProducts, interaccionProducts, type ProductLine } from "@/content";
+import { englishProducts, interaccionProducts, programaProducto, type ProductLine } from "@/content";
 import { SiteLayout, PageIntro } from "@/components/site/layout";
 import { CardArt } from "@/components/site/card-art";
 import { OutlineIcon } from "@/components/site/outline-icon";
@@ -30,7 +30,10 @@ export function ProductDetail({ line, slug }: { line: ProductLine; slug: string 
   const producto = buscarProducto(line, slug);
   if (!producto) return null;
   const meta = LINEA[line];
-  const otros = productosDeLinea(line).filter((p) => p.slug !== slug);
+  const otros = [
+    ...(line === "ix" ? [programaProducto] : []),
+    ...productosDeLinea(line).filter((p) => p.slug !== slug),
+  ];
   const c = CONTENIDO[slug];
   const secciones = c
     ? [
@@ -104,9 +107,9 @@ export function ProductDetail({ line, slug }: { line: ProductLine; slug: string 
 
         <section aria-label="Otros recomendados" className="relative z-20 mx-auto max-w-[1400px] px-5 py-24 md:px-10">
           <h2 className="font-titulo text-3xl md:text-4xl">Otros recomendados</h2>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {otros.map((p, i) => (
-              <li key={p.id}>
+              <li key={p.id} className={p.wide ? "sm:col-span-2" : undefined}>
                 <ProductTile product={p} index={line === "ix" ? i + 1 : i} open={false} onToggle={() => {}} />
               </li>
             ))}

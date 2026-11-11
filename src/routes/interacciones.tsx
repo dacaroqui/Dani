@@ -11,7 +11,7 @@ export const Route = createFileRoute("/interacciones")({
       { title },
       {
         name: "description",
-        content: "Línea de interacciones: test, libro, maletín, Flow Learning y programa líderes.",
+        content: "Línea de interacciones: programa, libro, mapa, Flow Learning y Secretos de la educación.",
       },
     ],
   }),

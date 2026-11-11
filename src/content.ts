@@ -25,7 +25,9 @@ export type Product = {
   title: string;
   lede: string;
   body: string;
-  to?: "/test-deformado" | "/test-ingles";
+  to?: "/test-deformado" | "/test-ingles" | "/interacciones/programa";
+  /** En grillas de productos, esta tarjeta ocupa dos columnas. */
+  wide?: boolean;
   art?: string;
   /** Página de detalle: /interacciones/<slug> o /ingles/<slug>. */
   slug?: string;
@@ -71,16 +73,19 @@ export const englishProducts: Product[] = [
   },
 ];
 
+export const programaProducto: Product = {
+  id: "ix-programa",
+  line: "ix",
+  title: "Interacciones de Máximo Valor",
+  lede: "Siete sesiones grupales sincrónicas. Exploramos mapas para entender las interacciones, usamos simulaciones para practicar y estrategias de persuasión para actuar.",
+  body: "Siete sesiones grupales sincrónicas desde el 1 de diciembre.",
+  art: "cubo",
+  to: "/interacciones/programa",
+  wide: true,
+};
+
 export const interaccionProducts: Product[] = [
-  {
-    id: "ix-test",
-    line: "ix",
-    title: "¿Qué tan deformado estás?",
-    lede: "12 preguntas. Unos 4 minutos. Entras sin dejar el correo.",
-    body: "Un autodiagnóstico para ver qué atajo tomó tu oficio: sobre-estructura, dependencia o desconexión. El resultado es interno, en esta misma página.",
-    to: "/test-deformado",
-    art: "octaedro",
-  },
+  programaProducto,
   {
     id: "ix-libro",
     line: "ix",
@@ -323,8 +328,8 @@ export const audiences = [
     id: "coaches",
     title: "Coaches, facilitadores y formadores",
     text: "Quienes ya tienen herramientas y sospechan que el problema no es aprender otra.",
-    cta: "Hacer el test",
-    href: "/test-deformado",
+    cta: "Ver la línea",
+    href: "/interacciones",
   },
   {
     id: "orgs",
@@ -484,6 +489,8 @@ export type CaminoProducto = {
   lede: string;
   art: string;
   slug: string;
+  /** Tarjeta ancha: dos columnas en la grilla de la línea. */
+  wide?: boolean;
   fullTitle?: string;
   /** Etiqueta pequeña encima del nombre. */
   sobre?: string;
@@ -494,8 +501,8 @@ export type Camino = {
   nombre: string;
   claim: string;
   sub: string;
-  ctaTest: string;
-  testTo: "/test-ingles" | "/test-deformado";
+  ctaTest?: string;
+  testTo?: "/test-ingles" | "/test-deformado";
   lineTo: "/ingles" | "/interacciones";
   lineLabel: string;
   productos: CaminoProducto[];
@@ -509,11 +516,16 @@ export const caminos: Camino[] = [
     nombre: "Interacciones de Máximo Valor",
     claim: "Liderar no se aprende acumulando técnicas.",
     sub: "Repetir lo que una vez funcionó también deforma.",
-    ctaTest: "¿Qué tan deformado estás?",
-    testTo: "/test-deformado",
     lineTo: "/interacciones",
     lineLabel: "Ver la línea",
     productos: [
+      {
+        nombre: "Interacciones de Máximo Valor",
+        lede: "Siete sesiones grupales sincrónicas. Exploramos mapas para entender las interacciones, usamos simulaciones para practicar y estrategias de persuasión para actuar.",
+        art: "cubo",
+        slug: "programa",
+        wide: true,
+      },
       {
         nombre: "Libro Deformación Auténtica",
         lede: "Cómo deformarse sin perder el eje.",
