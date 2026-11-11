@@ -1,20 +1,30 @@
 import { useState, type FormEvent } from "react";
 import { PAISES } from "@/lib/test-deformacion/paises";
 import { OutlineIcon } from "@/components/site/outline-icon";
+import { cn } from "@/lib/utils";
 
-const PAGOS = ["Transferencia", "PayPal", "Global66"] as const;
+const PAGOS = ["Transferencia", "PayPal", "Global66", "Otro"] as const;
+
 const FIELD =
-  "mt-2 w-full rounded-xl border-2 border-brand-violet/25 bg-white px-4 py-3 text-lg text-brand-ink outline-none focus:border-brand-violet";
+  "mt-2 w-full rounded-2xl border-2 border-brand-violet/15 bg-white px-5 py-4 text-lg text-brand-ink outline-none placeholder:text-brand-ink/35 focus:border-brand-violet";
+
+const LABEL = "block text-base font-semibold text-brand-ink";
 
 export function PreinscripcionForm() {
   const [estado, setEstado] = useState<"idle" | "enviando" | "listo" | "error">("idle");
   const [mensaje, setMensaje] = useState("");
+  const [pago, setPago] = useState("");
 
   async function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     const codigoPais = String(form.get("codigo") ?? "");
-    const pais = PAISES.find((p) => p[0] === codigoPais);
+    const paisCodigo = PAISES.find((p) => p[0] === codigoPais);
+    if (pago === "Otro" && !String(form.get("cual") ?? "").trim()) {
+      setEstado("error");
+      setMensaje("Cuéntanos cuál método de pago prefieres.");
+      return;
+    }
     setEstado("enviando");
     setMensaje("");
     try {
@@ -24,12 +34,13 @@ export function PreinscripcionForm() {
         body: JSON.stringify({
           nombre: form.get("nombre"),
           apellido: form.get("apellido"),
-          codigo: pais?.[2] ?? "",
+          codigo: paisCodigo?.[2] ?? "",
           celular: form.get("celular"),
           correo: form.get("correo"),
           pais: form.get("pais"),
           espera: form.get("espera"),
-          pago: form.get("pago"),
+          pago,
+          cual: pago === "Otro" ? form.get("cual") : "",
           sitio: form.get("sitio"),
         }),
       });
@@ -40,66 +51,87 @@ export function PreinscripcionForm() {
         return;
       }
       setEstado("listo");
-      setMensaje("Listo. Recibimos tu preinscripción. Te escribimos pronto.");
-      e.currentTarget.reset();
+      setMensaje("");
     } catch {
       setEstado("error");
       setMensaje("No pudimos enviar la preinscripción. Revisa tu conexión e inténtalo de nuevo.");
     }
   }
 
-  return (
-    <form onSubmit={enviar} noValidate className="relative rounded-2xl bg-brand-paper p-6 text-brand-ink md:p-8">
-      <div className="flex items-center gap-4">
-        <div className="size-10 text-brand-violet">
+  if (estado === "listo") {
+    return (
+      <div className="w-full max-w-xl rounded-2xl bg-brand-paper px-6 py-14 text-center text-brand-ink md:px-10 md:py-16">
+        <div className="mx-auto size-16 text-brand-green">
           <OutlineIcon name="cubo" />
         </div>
-        <h2 className="font-titulo text-3xl md:text-4xl">Preinscribirme</h2>
+        <p className="mt-6 text-sm font-bold tracking-[0.16em] text-brand-green uppercase">Listo</p>
+        <h2 className="font-titulo mt-3 text-4xl md:text-5xl">Tu lugar quedó anotado</h2>
+        <p className="mx-auto mt-4 max-w-sm text-lg leading-relaxed text-brand-ink/80">
+          Te escribimos pronto para contarte cómo entrar. Revisa tu correo.
+        </p>
       </div>
-      <p className="mt-4 max-w-2xl text-lg leading-relaxed">
-        Cupo limitado. Déjanos tus datos y te contamos cómo empezar el 1 de diciembre.
+    );
+  }
+
+  return (
+    <form
+      onSubmit={enviar}
+      noValidate
+      className="relative w-full max-w-xl rounded-2xl bg-brand-paper px-6 py-8 text-brand-ink md:px-10 md:py-12"
+    >
+      <p className="text-sm font-bold tracking-[0.16em] text-brand-green uppercase">Desde el 1 de diciembre</p>
+      <h2 className="font-titulo mt-3 text-4xl leading-[1.05] md:text-5xl">Reserva tu lugar</h2>
+      <p className="mt-4 text-lg leading-relaxed text-brand-ink/80">
+        Siete sesiones en grupo y cupo limitado. Te escribimos para contarte cómo entrar.
       </p>
 
-      <div className="mt-8 grid gap-5 md:grid-cols-2">
-        <label className="block text-sm font-bold tracking-[0.12em] uppercase">
+      <div className="mt-10 space-y-6">
+        <label className={LABEL}>
           Nombre
-          <input name="nombre" required autoComplete="given-name" className={FIELD} />
+          <input name="nombre" required autoComplete="given-name" placeholder="Tu nombre" className={FIELD} />
         </label>
-        <label className="block text-sm font-bold tracking-[0.12em] uppercase">
+        <label className={LABEL}>
           Apellido
-          <input name="apellido" required autoComplete="family-name" className={FIELD} />
+          <input name="apellido" required autoComplete="family-name" placeholder="Tu apellido" className={FIELD} />
         </label>
-        <label className="block text-sm font-bold tracking-[0.12em] uppercase">
+        <label className={LABEL}>
+          Código del país
+          <select
+            name="codigo"
+            required
+            defaultValue="CO"
+            className={FIELD}
+          >
+            {PAISES.map(([code, name, dial]) => (
+              <option key={code} value={code}>
+                {name} {dial}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className={LABEL}>
           Celular
-          <span className="mt-2 flex gap-2">
-            <select
-              name="codigo"
-              required
-              defaultValue="CO"
-              aria-label="Código del país"
-              className="w-[42%] rounded-xl border-2 border-brand-violet/25 bg-white px-3 py-3 text-base text-brand-ink outline-none focus:border-brand-violet"
-            >
-              {PAISES.map(([code, name, dial]) => (
-                <option key={code} value={code}>
-                  {name} {dial}
-                </option>
-              ))}
-            </select>
-            <input
-              name="celular"
-              required
-              inputMode="tel"
-              autoComplete="tel-national"
-              aria-label="Número de celular"
-              className="w-full rounded-xl border-2 border-brand-violet/25 bg-white px-4 py-3 text-lg text-brand-ink outline-none focus:border-brand-violet"
-            />
-          </span>
+          <input
+            name="celular"
+            required
+            inputMode="tel"
+            autoComplete="tel-national"
+            placeholder="300 000 0000"
+            className={FIELD}
+          />
         </label>
-        <label className="block text-sm font-bold tracking-[0.12em] uppercase">
+        <label className={LABEL}>
           Correo
-          <input name="correo" type="email" required autoComplete="email" className={FIELD} />
+          <input
+            name="correo"
+            type="email"
+            required
+            autoComplete="email"
+            placeholder="tu@correo.com"
+            className={FIELD}
+          />
         </label>
-        <label className="block text-sm font-bold tracking-[0.12em] uppercase md:col-span-2">
+        <label className={LABEL}>
           País
           <select name="pais" required defaultValue="Colombia" className={FIELD}>
             {PAISES.map(([code, name]) => (
@@ -109,46 +141,77 @@ export function PreinscripcionForm() {
             ))}
           </select>
         </label>
-        <label className="block text-sm font-bold tracking-[0.12em] uppercase md:col-span-2">
+        <label className={LABEL}>
           ¿Qué esperas del programa?
-          <textarea name="espera" required rows={4} className={FIELD} />
+          <textarea
+            name="espera"
+            required
+            rows={4}
+            placeholder="Cuéntanos en una frase qué quieres llevarte"
+            className={FIELD}
+          />
         </label>
       </div>
 
-      <fieldset className="mt-6">
-        <legend className="text-sm font-bold tracking-[0.12em] uppercase">
-          Método de pago de tu preferencia
-        </legend>
-        <div className="mt-3 grid gap-3 sm:grid-cols-3">
-          {PAGOS.map((pago) => (
-            <label
-              key={pago}
-              className="flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-brand-violet/25 bg-white px-4 py-3 text-lg has-[:checked]:border-brand-green has-[:checked]:bg-brand-mint"
-            >
-              <input type="radio" name="pago" value={pago} required className="size-4 accent-brand-green" />
-              {pago}
-            </label>
-          ))}
+      <fieldset className="mt-8">
+        <legend className={LABEL}>¿Cómo prefieres pagar?</legend>
+        <div className="mt-3 grid gap-3">
+          {PAGOS.map((opcion) => {
+            const activo = pago === opcion;
+            return (
+              <label
+                key={opcion}
+                className={cn(
+                  "flex cursor-pointer items-center justify-between rounded-2xl border-2 px-5 py-4 text-lg font-semibold transition-colors",
+                  activo
+                    ? "border-brand-green bg-brand-mint text-brand-ink"
+                    : "border-brand-violet/15 bg-white text-brand-ink hover:border-brand-violet/40",
+                )}
+              >
+                <input
+                  type="radio"
+                  name="pago"
+                  value={opcion}
+                  required
+                  checked={activo}
+                  onChange={() => setPago(opcion)}
+                  className="sr-only"
+                />
+                {opcion}
+                <span aria-hidden className={cn("text-brand-green", activo ? "opacity-100" : "opacity-0")}>
+                  ✓
+                </span>
+              </label>
+            );
+          })}
         </div>
       </fieldset>
+
+      {pago === "Otro" ? (
+        <label className={cn(LABEL, "mt-6")}>
+          ¿Cuál?
+          <input name="cual" required placeholder="Por ejemplo, Nequi" className={FIELD} />
+        </label>
+      ) : null}
 
       <label className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
         Sitio web
         <input name="sitio" tabIndex={-1} autoComplete="off" />
       </label>
 
-      <button
-        type="submit"
-        disabled={estado === "enviando"}
-        className="mt-8 inline-flex items-center gap-3 rounded-xl bg-brand-mint px-8 py-4 text-sm font-bold tracking-[0.12em] text-brand-ink uppercase disabled:opacity-60 md:px-10 md:py-5 md:text-base"
-      >
-        {estado === "enviando" ? "Enviando" : "Preinscribirme"}
-      </button>
       {mensaje ? (
-        <p role="status" className={`mt-4 text-lg ${estado === "error" ? "text-brand-violet" : "text-brand-green"}`}>
+        <p role="status" className="mt-6 text-lg text-brand-violet">
           {mensaje}
         </p>
       ) : null}
+
+      <button
+        type="submit"
+        disabled={estado === "enviando"}
+        className="mt-8 w-full rounded-2xl bg-brand-mint px-8 py-5 text-base font-bold tracking-[0.12em] text-brand-ink uppercase transition-transform duration-200 hover:-translate-y-0.5 disabled:opacity-60"
+      >
+        {estado === "enviando" ? "Enviando" : "Reservar mi lugar"}
+      </button>
     </form>
   );
 }

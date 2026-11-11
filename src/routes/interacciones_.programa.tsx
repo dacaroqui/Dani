@@ -369,8 +369,7 @@ function ProgramaPage() {
           data-mesh-surface="field"
           className="surface-violet grain relative z-20 mt-24 scroll-mt-24 text-brand-paper"
         >
-          <div className={cn(SECCION, "py-16 md:py-24")}>
-            <p className="eyebrow text-brand-mint">Cupo limitado</p>
+          <div className={cn(SECCION, "flex justify-center py-16 md:py-24")}>
             <PreinscripcionForm />
           </div>
         </section>

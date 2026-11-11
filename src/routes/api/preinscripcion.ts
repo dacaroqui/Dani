@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const PAGOS = ["Transferencia", "PayPal", "Global66"] as const;
+const PAGOS = ["Transferencia", "PayPal", "Global66", "Otro"] as const;
 const DESTINO = "djimenez@factos.com.co";
 
 type Pago = (typeof PAGOS)[number];
@@ -14,6 +14,7 @@ type Preinscripcion = {
   pais: string;
   espera: string;
   pago: Pago;
+  cual: string;
 };
 
 export const Route = createFileRoute("/api/preinscripcion")({
@@ -70,6 +71,7 @@ function validar(raw: unknown): { ok: true; data: Preinscripcion } | { ok: false
   const pais = texto(body["pais"], 80);
   const espera = texto(body["espera"], 2000, true);
   const pago = texto(body["pago"], 40);
+  const cual = texto(body["cual"], 80);
 
   if (!nombre) return { ok: false, error: "Escribe tu nombre." };
   if (!apellido) return { ok: false, error: "Escribe tu apellido." };
@@ -84,10 +86,13 @@ function validar(raw: unknown): { ok: true; data: Preinscripcion } | { ok: false
   if (!PAGOS.includes(pago as Pago)) {
     return { ok: false, error: "Elige cómo prefieres pagar." };
   }
+  if (pago === "Otro" && !cual) {
+    return { ok: false, error: "Cuéntanos cuál método de pago prefieres." };
+  }
 
   return {
     ok: true,
-    data: { nombre, apellido, codigo, celular, correo, pais, espera, pago: pago as Pago },
+    data: { nombre, apellido, codigo, celular, correo, pais, espera, pago: pago as Pago, cual },
   };
 }
 
@@ -127,6 +132,7 @@ async function enviarCorreo(data: Preinscripcion): Promise<{ ok: true } | { ok: 
         `Correo: ${data.correo}`,
         `País: ${data.pais}`,
         `Método de pago: ${data.pago}`,
+        ...(data.cual ? [`Cuál: ${data.cual}`] : []),
         "",
         "Qué espera del programa:",
         data.espera,
@@ -163,6 +169,7 @@ async function anexarHoja(data: Preinscripcion) {
         pais: data.pais,
         espera: data.espera,
         pago: data.pago,
+        cual: data.cual,
       }),
     });
     if (!response.ok) console.error("Hoja", response.status, await response.text());
