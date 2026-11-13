@@ -1,7 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, PageIntro } from "@/components/site/layout";
 import { CardArt } from "@/components/site/card-art";
 import { OutlineIcon, type OutlineIconName } from "@/components/site/outline-icon";
+import { PreinscripcionForm } from "@/components/programa/preinscripcion-form";
 import { cn } from "@/lib/utils";
 
 const TITULO = "Programa Interacciones de Máximo Valor";
@@ -200,10 +201,10 @@ function ProgramaPage() {
             </ul>
           </div>
           <div className="mt-10 flex flex-wrap items-center gap-4 md:gap-6">
-            <Link to="/contacto" className={CTA_PRIMARIO}>
+            <a href="#preinscripcion" className={CTA_PRIMARIO}>
               Preinscribirme
               <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-1.5">→</span>
-            </Link>
+            </a>
             <a
               href="#contenidos"
               className="inline-flex items-center gap-3 rounded-xl border-2 border-brand-violet px-8 py-4 text-sm font-bold tracking-[0.12em] text-brand-violet uppercase transition-transform duration-200 hover:-translate-y-1 md:px-10 md:py-5 md:text-base"
@@ -362,6 +363,17 @@ function ProgramaPage() {
           </div>
         </section>
 
+        <section
+          id="preinscripcion"
+          aria-label="Preinscripción"
+          data-mesh-surface="field"
+          className="surface-violet grain relative z-20 mt-24 scroll-mt-24 text-brand-paper"
+        >
+          <div className={cn(SECCION, "flex justify-center py-16 md:py-24")}>
+            <PreinscripcionForm />
+          </div>
+        </section>
+
         {/* CTA */}
         <section
           aria-label="Preinscripción"
@@ -376,10 +388,10 @@ function ProgramaPage() {
             <p className="mt-6 max-w-lg text-lg text-brand-paper/85">
               Cupo limitado. Preinscríbete y te contamos los detalles para empezar.
             </p>
-            <Link to="/contacto" className={cn(CTA_PRIMARIO, "mt-10")}>
+            <a href="#preinscripcion" className={cn(CTA_PRIMARIO, "mt-10")}>
               Preinscribirme
               <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-1.5">→</span>
-            </Link>
+            </a>
           </div>
         </section>
       </main>

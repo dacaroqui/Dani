@@ -60,15 +60,17 @@ export function Camino({ camino }: { camino: CaminoData }) {
             </div>
 
             <div className="flex flex-col items-start gap-4">
-              <Link
-                to={camino.testTo}
-                className={cn(
-                  "grain group relative inline-flex items-center gap-3 overflow-hidden rounded-xl px-8 py-4 text-sm font-bold tracking-[0.14em] uppercase",
-                  en ? "bg-brand-green text-brand-paper" : "bg-brand-mint text-brand-ink",
-                )}
-              >
-                {camino.ctaTest}
-              </Link>
+              {camino.ctaTest && camino.testTo ? (
+                <Link
+                  to={camino.testTo}
+                  className={cn(
+                    "grain group relative inline-flex items-center gap-3 overflow-hidden rounded-xl px-8 py-4 text-sm font-bold tracking-[0.14em] uppercase",
+                    en ? "bg-brand-green text-brand-paper" : "bg-brand-mint text-brand-ink",
+                  )}
+                >
+                  {camino.ctaTest}
+                </Link>
+              ) : null}
               <Link
                 to={camino.lineTo}
                 className={cn(

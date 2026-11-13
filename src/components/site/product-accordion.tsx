@@ -50,7 +50,7 @@ export function ProductTile({
   const ref = useRef<HTMLDivElement>(null);
   useKeepInView(ref, open);
   const en = product.line === "en";
-  const paletteIndex = !en && index > 0 ? index - 1 : index;
+  const paletteIndex = index;
   const tileClass = cn(
     "grain group relative z-20 flex w-full flex-col rounded-2xl p-6 text-left md:p-7",
     product.art

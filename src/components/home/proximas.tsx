@@ -19,7 +19,8 @@ type Proxima = {
   tipo: string;
   titulo: string;
   fecha?: string;
-  to: "/interacciones" | "/interacciones/programa" | "/test-deformado" | "/test-ingles";
+  to: "/interacciones" | "/interacciones/programa" | "/test-ingles";
+  wide?: boolean;
   cta: string;
   icon: OutlineIconName;
   line: "ix" | "en";
@@ -34,14 +35,7 @@ const PROXIMAS: Proxima[] = [
     cta: "Ver el programa",
     icon: "cubo",
     line: "ix",
-  },
-  {
-    tipo: "Test",
-    titulo: "Test de formación",
-    to: "/test-deformado",
-    cta: "Hacer el test",
-    icon: "icosaedro",
-    line: "ix",
+    wide: true,
   },
   {
     tipo: "Test",
@@ -82,7 +76,7 @@ export function Proximas() {
             const en = p.line === "en";
             const tone = en ? 0 : i;
             return (
-              <li key={p.titulo}>
+              <li key={p.titulo} className={p.wide ? "sm:col-span-2" : undefined}>
                 <div
                   className={cn(
                     "grain group relative z-20 flex h-[22rem] flex-col rounded-2xl p-6 sm:h-[24rem] md:p-7 xl:h-[26rem]",

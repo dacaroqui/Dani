@@ -1,7 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, PageIntro } from "@/components/site/layout";
 import { CardArt } from "@/components/site/card-art";
 import { ModularCardTile } from "@/components/home/brand/modular";
+import { cn } from "@/lib/utils";
 
 const title = "Contacto — Dani Jiménez";
 
@@ -66,13 +67,10 @@ function ContactoPage() {
           title="Si algo te incomodó un poco, probablemente sea buena señal."
           lede="Una conversación de 30 minutos, sin guion y sin venta. O un correo."
         />
-        <div className="relative z-20 mx-auto grid max-w-[1400px] gap-5 px-5 md:grid-cols-2 md:px-10">
-          <a href="mailto:hola@danijimenez.com" className={cardCls}>
+        <div className="relative z-20 mx-auto grid max-w-[1400px] gap-5 px-5 md:px-10">
+          <a href="mailto:hola@danijimenez.com" className={cn(cardCls, "md:max-w-xl")}>
             <ContactCard kicker="Escribir" title="hola@danijimenez.com" cue="Escribir" art="/cards/card_contacto_escribir.webp" family="violet" crest="green" />
           </a>
-          <Link to="/test-deformado" className={cardCls}>
-            <ContactCard kicker="Antes, si quieres" title="¿Qué tan deformado estás?" cue="Hacer el test" art="/cards/card_contacto_test.webp" family="green" crest="violet" />
-          </Link>
         </div>
         <div className="h-24" />
       </main>

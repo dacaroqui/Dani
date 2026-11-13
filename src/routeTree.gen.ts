@@ -20,6 +20,7 @@ import { Route as SobreDaniRouteImport } from './routes/sobre-dani'
 import { Route as TestRouteImport } from './routes/test'
 import { Route as TestDeformadoRouteImport } from './routes/test-deformado'
 import { Route as TestInglesRouteImport } from './routes/test-ingles'
+import { Route as ApiPreinscripcionRouteImport } from './routes/api/preinscripcion'
 import { Route as HerramientasIndexRouteImport } from './routes/herramientas.index'
 import { Route as HerramientasBatallaNavalRouteImport } from './routes/herramientas.batalla-naval'
 import { Route as InglesSlugRouteImport } from './routes/ingles_.$slug'
@@ -81,6 +82,11 @@ const TestInglesRoute = TestInglesRouteImport.update({
   path: '/test-ingles',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPreinscripcionRoute = ApiPreinscripcionRouteImport.update({
+  id: '/api/preinscripcion',
+  path: '/api/preinscripcion',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HerramientasIndexRoute = HerramientasIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -120,6 +126,7 @@ export interface FileRoutesByFullPath {
   '/test': typeof TestRoute
   '/test-deformado': typeof TestDeformadoRoute
   '/test-ingles': typeof TestInglesRoute
+  '/api/preinscripcion': typeof ApiPreinscripcionRoute
   '/herramientas/batalla-naval': typeof HerramientasBatallaNavalRoute
   '/ingles/$slug': typeof InglesSlugRoute
   '/interacciones/$slug': typeof InteraccionesSlugRoute
@@ -137,6 +144,7 @@ export interface FileRoutesByTo {
   '/test': typeof TestRoute
   '/test-deformado': typeof TestDeformadoRoute
   '/test-ingles': typeof TestInglesRoute
+  '/api/preinscripcion': typeof ApiPreinscripcionRoute
   '/herramientas/batalla-naval': typeof HerramientasBatallaNavalRoute
   '/ingles/$slug': typeof InglesSlugRoute
   '/interacciones/$slug': typeof InteraccionesSlugRoute
@@ -156,6 +164,7 @@ export interface FileRoutesById {
   '/test': typeof TestRoute
   '/test-deformado': typeof TestDeformadoRoute
   '/test-ingles': typeof TestInglesRoute
+  '/api/preinscripcion': typeof ApiPreinscripcionRoute
   '/herramientas/batalla-naval': typeof HerramientasBatallaNavalRoute
   '/ingles_/$slug': typeof InglesSlugRoute
   '/interacciones_/$slug': typeof InteraccionesSlugRoute
@@ -176,6 +185,7 @@ export interface FileRouteTypes {
     | '/test'
     | '/test-deformado'
     | '/test-ingles'
+    | '/api/preinscripcion'
     | '/herramientas/batalla-naval'
     | '/ingles/$slug'
     | '/interacciones/$slug'
@@ -193,6 +203,7 @@ export interface FileRouteTypes {
     | '/test'
     | '/test-deformado'
     | '/test-ingles'
+    | '/api/preinscripcion'
     | '/herramientas/batalla-naval'
     | '/ingles/$slug'
     | '/interacciones/$slug'
@@ -211,6 +222,7 @@ export interface FileRouteTypes {
     | '/test'
     | '/test-deformado'
     | '/test-ingles'
+    | '/api/preinscripcion'
     | '/herramientas/batalla-naval'
     | '/ingles_/$slug'
     | '/interacciones_/$slug'
@@ -230,6 +242,7 @@ export interface RootRouteChildren {
   TestRoute: typeof TestRoute
   TestDeformadoRoute: typeof TestDeformadoRoute
   TestInglesRoute: typeof TestInglesRoute
+  ApiPreinscripcionRoute: typeof ApiPreinscripcionRoute
   InglesSlugRoute: typeof InglesSlugRoute
   InteraccionesSlugRoute: typeof InteraccionesSlugRoute
   InteraccionesProgramaRoute: typeof InteraccionesProgramaRoute
@@ -314,6 +327,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestInglesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/preinscripcion': {
+      id: '/api/preinscripcion'
+      path: '/api/preinscripcion'
+      fullPath: '/api/preinscripcion'
+      preLoaderRoute: typeof ApiPreinscripcionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/herramientas/': {
       id: '/herramientas/'
       path: '/'
@@ -378,6 +398,7 @@ const rootRouteChildren: RootRouteChildren = {
   TestRoute: TestRoute,
   TestDeformadoRoute: TestDeformadoRoute,
   TestInglesRoute: TestInglesRoute,
+  ApiPreinscripcionRoute: ApiPreinscripcionRoute,
   InglesSlugRoute: InglesSlugRoute,
   InteraccionesSlugRoute: InteraccionesSlugRoute,
   InteraccionesProgramaRoute: InteraccionesProgramaRoute,
