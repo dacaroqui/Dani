@@ -114,9 +114,9 @@ export function GeometricMesh({
           mouse.active &&
           (Math.hypot(a.x - mouse.x, a.y - mouse.y) < CURSOR_LINK ||
             Math.hypot(b.x - mouse.x, b.y - mouse.y) < CURSOR_LINK);
-        const base = mid === "field" || mid === "green" ? 0.39 : 0.28;
+        const base = mid === "field" || mid === "green" ? dropOpacity(0.39) : dropOpacity(0.28);
         const alpha = nearCursor
-          ? (1 - dist / CURSOR_BOOST) * 0.38
+          ? (1 - dist / CURSOR_BOOST) * dropOpacity(0.38)
           : (1 - dist / LINK_DIST) * base;
         if (alpha <= 0) continue;
         ctx.strokeStyle = hexAlpha(particleHex(a.hue, mid), Math.max(0, alpha) * dimAt(surfaces, (a.x + b.x) / 2, (a.y + b.y) / 2));
@@ -132,7 +132,7 @@ export function GeometricMesh({
           const d = Math.hypot(p.x - mouse.x, p.y - mouse.y);
           if (d >= CURSOR_LINK || segmentBlocked(surfaces, p.x, p.y, mouse.x, mouse.y)) continue;
           const surface = hitSurface(surfaces, (p.x + mouse.x) / 2, (p.y + mouse.y) / 2, tone, p.x / width);
-          ctx.strokeStyle = hexAlpha(particleHex(p.hue, surface), (1 - d / CURSOR_LINK) * 0.42 * dimAt(surfaces, p.x, p.y));
+          ctx.strokeStyle = hexAlpha(particleHex(p.hue, surface), (1 - d / CURSOR_LINK) * dropOpacity(0.42) * dimAt(surfaces, p.x, p.y));
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
@@ -197,7 +197,7 @@ function drawParticle(
     const r = p.bokehR * (near ? 1.15 : 1);
     if (diskBlocked(surfaces, p.x, p.y, r)) return;
     const grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
-    grd.addColorStop(0, hexAlpha(hex, 0.29 * k));
+    grd.addColorStop(0, hexAlpha(hex, dropOpacity(0.29) * k));
     grd.addColorStop(1, hexAlpha(hex, 0));
     ctx.fillStyle = grd;
     ctx.beginPath();
@@ -210,11 +210,11 @@ function drawParticle(
   const dark = surface === "field" || surface === "green";
   const r = p.r * (near ? 1.25 : 1);
   if (diskBlocked(surfaces, p.x, p.y, r + 1.1)) return;
-  ctx.fillStyle = hexAlpha(dark ? "#2E294E" : "#F2F2F2", 0.39 * k);
+  ctx.fillStyle = hexAlpha(dark ? "#2E294E" : "#F2F2F2", dropOpacity(0.39) * k);
   ctx.beginPath();
   ctx.arc(p.x, p.y, r + 1.1, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = hexAlpha(hex, (near ? 1 : p.alpha * 0.7) * k);
+  ctx.fillStyle = hexAlpha(hex, dropOpacity(near ? 1 : p.alpha * 0.7) * k);
   ctx.beginPath();
   ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
   ctx.fill();
@@ -302,7 +302,18 @@ function hitSurface(
   }
 }
 
-/** Atenuación global de la malla (líneas, puntos, anillo, bokeh): ~15% menos. */
+/**
+ * Resta 0.15 a una opacidad de la malla. Si ya está bajo 0.15, deja la mitad
+ * para que siga viéndose. El 0 del borde del bokeh no se toca. Los
+ * `data-mesh-dim` de cada sección se multiplican después.
+ */
+function dropOpacity(value: number): number {
+  if (value <= 0) return 0;
+  if (value < 0.15) return value / 2;
+  return value - 0.15;
+}
+
+/** Atenuación global previa de la malla (líneas, puntos, anillo, bokeh): ~15% menos. */
 const MESH_DIM = 0.85;
 
 function hexAlpha(hex: string, alpha: number) {
