@@ -2,11 +2,18 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { PAISES } from "@/lib/test-deformacion/paises";
 import {
+  GRAMMAR_AYUDA,
+  INSTRUCCIONES,
   LECTURA_1,
+  LECTURA_1_AYUDA,
+  LECTURA_1_TITULO,
   LECTURA_2,
+  LECTURA_2_AYUDA,
+  LECTURA_2_TITULO,
   OPINION,
   OPINION_AYUDA,
   PREGUNTAS,
+  TITULO,
   type OpcionId,
 } from "@/lib/test-ingles/preguntas";
 import { cn } from "@/lib/utils";
@@ -278,7 +285,7 @@ export function TestInglesExperiencia() {
   }
 
   return (
-    <div className="relative z-20 mx-auto max-w-xl px-5 pb-28 md:px-0">
+    <div className="relative z-20 mx-auto max-w-2xl px-5 pb-28 md:px-0">
       <div className="mb-8 h-2 overflow-hidden rounded-full bg-brand-violet/15">
         <div className="h-full rounded-full bg-brand-green" style={{ width: `${progreso}%` }} />
       </div>
@@ -307,13 +314,8 @@ export function TestInglesExperiencia() {
             setFase("preguntas");
           }}
         >
-          <p className="text-sm font-bold tracking-[0.16em] text-brand-green uppercase">
-            Test diagnóstico
-          </p>
-          <h2 className="font-titulo mt-3 text-4xl">Antes de empezar</h2>
-          <p className="mt-4 text-lg leading-relaxed text-brand-ink/80">
-            Unos 40 minutos. Sin diccionarios, traductores ni inteligencia artificial.
-          </p>
+          <h2 className="font-titulo text-3xl leading-tight md:text-4xl">{TITULO}</h2>
+          <p className="mt-4 text-lg leading-relaxed text-brand-ink/80">{INSTRUCCIONES}</p>
           <div className="mt-8 space-y-5">
             <label className={LABEL}>
               Nombre
@@ -408,18 +410,30 @@ export function TestInglesExperiencia() {
         <div className="rounded-2xl bg-white px-6 py-8 text-brand-ink md:px-10">
           <p className="text-sm font-bold tracking-[0.16em] text-brand-green uppercase">
             {pregunta.parte === "grammar"
-              ? "Parte 1. Grammar"
+              ? "Part 1. Grammar"
               : pregunta.parte === "reading1"
-                ? "Parte 2. Reading"
-                : "Parte 3. Reading"}
+                ? "Part 2. Reading 1"
+                : "Part 3. Reading 2"}
             {" · "}
             {pregunta.n} / 28
           </p>
-          {pregunta.parte !== "grammar" ? (
-            <p className="mt-4 rounded-2xl bg-brand-paper p-4 text-base leading-relaxed">
-              {pregunta.parte === "reading1" ? LECTURA_1 : LECTURA_2}
-            </p>
-          ) : null}
+          {pregunta.parte === "grammar" ? (
+            <p className="mt-4 text-base leading-relaxed text-brand-ink/80">{GRAMMAR_AYUDA}</p>
+          ) : (
+            <div className="mt-4">
+              <p className="font-titulo text-2xl">
+                {pregunta.parte === "reading1" ? LECTURA_1_TITULO : LECTURA_2_TITULO}
+              </p>
+              <p className="mt-2 text-base text-brand-ink/70">
+                {pregunta.parte === "reading1" ? LECTURA_1_AYUDA : LECTURA_2_AYUDA}
+              </p>
+              <div className="mt-4 space-y-3 rounded-2xl bg-brand-paper p-4 text-base leading-relaxed">
+                {(pregunta.parte === "reading1" ? LECTURA_1 : LECTURA_2).map((parrafo) => (
+                  <p key={parrafo}>{parrafo}</p>
+                ))}
+              </div>
+            </div>
+          )}
           <h2 className="font-titulo mt-6 text-2xl md:text-3xl">{pregunta.prompt}</h2>
           <div className="mt-6 grid gap-3">
             {pregunta.options.map((opcion) => (

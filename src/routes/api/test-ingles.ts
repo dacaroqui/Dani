@@ -62,9 +62,9 @@ const TEMAS: Record<number, string> = {
   23: "idea citada",
   24: "propósito",
   25: "argumento",
-  26: "recomendación",
-  27: "detalle",
-  28: "inferencia",
+  26: "detalle",
+  27: "vocabulario en contexto",
+  28: "recomendación",
 };
 
 type Envio = {

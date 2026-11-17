@@ -2,7 +2,7 @@
 
 Ruta: `/ingles/test`. `/test-ingles` redirige ahí. El botón «Test diagnóstico» de Interactions in English y la tarjeta de Próximas abren esa ruta.
 
-La clave de respuestas vive solo en `src/routes/api/test-ingles.ts`. No la importes desde un componente. Las 28 preguntas se redactaron para esa clave y para los temas de cada número, porque el repositorio no traía un banco aprobado. La pregunta de opinión está tal como se pidió. Si llega el banco original, se reemplazan los enunciados sin mover la clave.
+La clave de respuestas vive solo en `src/routes/api/test-ingles.ts`. No la importes desde un componente. Los enunciados, las lecturas, el título y las instrucciones son el banco original. La clave no cambió.
 
 ## Variables
 

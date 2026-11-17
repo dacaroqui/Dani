@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, PageIntro } from "@/components/site/layout";
 import { TestInglesExperiencia } from "@/components/test-ingles/experiencia";
+import { INSTRUCCIONES, TITULO } from "@/lib/test-ingles/preguntas";
 
 export const Route = createFileRoute("/ingles_/test")({
   head: () => ({
     meta: [
-      { title: "Test diagnóstico de inglés · Dani Jiménez" },
+      { title: `${TITULO} · Dani Jiménez` },
       {
         name: "description",
         content: "Filtro diagnóstico de la línea Interactions in English. No es una certificación.",
@@ -22,8 +23,9 @@ function Pagina() {
         <PageIntro
           eyebrow="Interactions in English"
           eyebrowClass="text-brand-green"
-          title="Test diagnóstico"
-          lede="Un filtro para ver si ya puedes sostener una entrevista en inglés. No es una certificación."
+          title={TITULO}
+          titleClassName="mt-6 max-w-4xl text-4xl md:text-6xl"
+          lede={INSTRUCCIONES}
         />
         <TestInglesExperiencia />
       </main>

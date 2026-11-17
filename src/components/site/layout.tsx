@@ -90,12 +90,14 @@ export function PageIntro({
   title,
   lede,
   eyebrowClass,
+  titleClassName,
   compact = false,
 }: {
   eyebrow: string;
   title: string;
   lede?: string;
   eyebrowClass?: string;
+  titleClassName?: string;
   /** Cabecera más baja: el tablero de Batalla Naval cabe de un vistazo. */
   compact?: boolean;
 }) {
@@ -125,8 +127,12 @@ export function PageIntro({
         </div>
         <h1
           className={cn(
-            "font-titulo max-w-[16ch] leading-[1.02]",
-            compact ? "mt-3 text-3xl md:text-4xl" : "mt-6 text-5xl md:text-7xl",
+            "font-titulo leading-[1.02]",
+            titleClassName ??
+              cn(
+                "max-w-[16ch]",
+                compact ? "mt-3 text-3xl md:text-4xl" : "mt-6 text-5xl md:text-7xl",
+              ),
           )}
         >
           {title}
