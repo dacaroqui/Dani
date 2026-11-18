@@ -486,7 +486,7 @@ export type Camino = {
   claim: string;
   sub: string;
   ctaTest?: string;
-  testTo?: "/test-ingles" | "/test-deformado";
+  testTo?: "/test-ingles" | "/test-deformado" | "/ingles/test";
   lineTo: "/ingles" | "/interacciones";
   lineLabel: string;
   productos: CaminoProducto[];
@@ -534,8 +534,8 @@ export const caminos: Camino[] = [
     nombre: "Interactions in English",
     claim: "Sabes inglés. Lo que te frena es lo que te dices a ti mismo.",
     sub: "Descubre qué te bloquea.",
-    ctaTest: "Hacer el test",
-    testTo: "/test-ingles",
+    ctaTest: "Test diagnóstico",
+    testTo: "/ingles/test",
     lineTo: "/ingles",
     lineLabel: "Ver la línea",
     productos: [

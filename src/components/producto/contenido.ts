@@ -10,7 +10,7 @@ export type ContenidoProducto = {
   comoFunciona: string;
   cta: string;
   /** Enlace secundario opcional junto a Hablemos. */
-  extra?: { to: "/test-ingles" | "/test-deformado"; label: string };
+  extra?: { to: "/test-ingles" | "/test-deformado" | "/ingles/test"; label: string };
 };
 
 export const CONTENIDO: Record<string, ContenidoProducto> = {
@@ -63,7 +63,7 @@ export const CONTENIDO: Record<string, ContenidoProducto> = {
     comoFunciona:
       "Traes la conversación que tienes esta semana. La practicamos en voz alta. El error no cuesta aquí, para que no te cueste allá.",
     cta: "¿No sabes por dónde empezar? Haz el test de inglés o hablemos.",
-    extra: { to: "/test-ingles", label: "Hacer el test de inglés" },
+    extra: { to: "/ingles/test", label: "Test diagnóstico" },
   },
   being: {
     hero: "Interactions in groups (BEING). Inglés de negocio practicado en grupo, en interacción real.",
