@@ -10,7 +10,7 @@ El formulario de `/interacciones/programa` envía el correo con `RESEND_API_KEY`
 
 ## Apps Script
 
-1. Crea una hoja con esta fila de encabezados en la primera fila: `timestamp`, `nombre`, `apellido`, `codigo`, `celular`, `correo`, `pais`, `espera`, `pago`, `cual`.
+1. Crea una hoja con esta fila de encabezados en la primera fila: `timestamp`, `nombre`, `apellido`, `cedula`, `codigo`, `celular`, `correo`, `espera`, `pago`, `cual`.
 2. Extensiones, Apps Script, y pega este código. El nombre de la hoja debe coincidir.
 
 ```javascript
@@ -21,10 +21,10 @@ function doPost(e) {
     data.timestamp || new Date().toISOString(),
     data.nombre || "",
     data.apellido || "",
+    data.cedula || "",
     data.codigo || "",
     data.celular || "",
     data.correo || "",
-    data.pais || "",
     data.espera || "",
     data.pago || "",
     data.cual || "",

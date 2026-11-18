@@ -8,10 +8,10 @@ type Pago = (typeof PAGOS)[number];
 type Preinscripcion = {
   nombre: string;
   apellido: string;
+  cedula: string;
   codigo: string;
   celular: string;
   correo: string;
-  pais: string;
   espera: string;
   pago: Pago;
   cual: string;
@@ -65,23 +65,25 @@ function validar(raw: unknown): { ok: true; data: Preinscripcion } | { ok: false
   const body = raw as Record<string, unknown>;
   const nombre = texto(body["nombre"], 80);
   const apellido = texto(body["apellido"], 80);
+  const cedula = texto(body["cedula"], 15).replace(/\s+/g, "");
   const codigo = texto(body["codigo"], 8);
   const celular = texto(body["celular"], 20).replace(/[^\d]/g, "");
   const correo = texto(body["correo"], 120);
-  const pais = texto(body["pais"], 80);
   const espera = texto(body["espera"], 2000, true);
   const pago = texto(body["pago"], 40);
   const cual = texto(body["cual"], 80);
 
   if (!nombre) return { ok: false, error: "Escribe tu nombre." };
   if (!apellido) return { ok: false, error: "Escribe tu apellido." };
+  if (!/^[A-Za-z0-9]{5,15}$/.test(cedula)) {
+    return { ok: false, error: "Escribe tu documento: entre 5 y 15 letras o números." };
+  }
   if (!/^\+\d{1,4}$/.test(codigo) || celular.length < 6) {
     return { ok: false, error: "Escribe tu celular con el código del país." };
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
     return { ok: false, error: "Revisa el correo: parece incompleto." };
   }
-  if (!pais) return { ok: false, error: "Elige tu país." };
   if (!espera) return { ok: false, error: "Cuéntanos qué esperas del programa." };
   if (!PAGOS.includes(pago as Pago)) {
     return { ok: false, error: "Elige cómo prefieres pagar." };
@@ -92,7 +94,7 @@ function validar(raw: unknown): { ok: true; data: Preinscripcion } | { ok: false
 
   return {
     ok: true,
-    data: { nombre, apellido, codigo, celular, correo, pais, espera, pago: pago as Pago, cual },
+    data: { nombre, apellido, cedula, codigo, celular, correo, espera, pago: pago as Pago, cual },
   };
 }
 
@@ -102,7 +104,9 @@ function texto(value: unknown, max: number, keepBreaks = false): string {
   return keepBreaks ? trimmed.replace(/[ \t]+/g, " ") : trimmed.replace(/\s+/g, " ");
 }
 
-async function enviarCorreo(data: Preinscripcion): Promise<{ ok: true } | { ok: false; error: string }> {
+async function enviarCorreo(
+  data: Preinscripcion,
+): Promise<{ ok: true } | { ok: false; error: string }> {
   const key = env("RESEND_API_KEY");
   if (!key) {
     return {
@@ -128,9 +132,9 @@ async function enviarCorreo(data: Preinscripcion): Promise<{ ok: true } | { ok: 
         "",
         `Nombre: ${data.nombre}`,
         `Apellido: ${data.apellido}`,
+        `Cédula: ${data.cedula}`,
         `Celular: ${data.codigo} ${data.celular}`,
         `Correo: ${data.correo}`,
-        `País: ${data.pais}`,
         `Método de pago: ${data.pago}`,
         ...(data.cual ? [`Cuál: ${data.cual}`] : []),
         "",
@@ -163,10 +167,10 @@ async function anexarHoja(data: Preinscripcion) {
         timestamp: new Date().toISOString(),
         nombre: data.nombre,
         apellido: data.apellido,
+        cedula: data.cedula,
         codigo: data.codigo,
         celular: data.celular,
         correo: data.correo,
-        pais: data.pais,
         espera: data.espera,
         pago: data.pago,
         cual: data.cual,
