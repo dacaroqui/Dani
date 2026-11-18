@@ -314,7 +314,8 @@ function ProgramaPage() {
             <div className={cn(CARD, "flex flex-col")}>
               <p className="eyebrow text-primary">Pago por sesión</p>
               <p className="font-titulo mt-4 text-5xl">
-                USD $30 <span className="text-lg font-normal text-muted-foreground">por sesión</span>
+                USD $35{" "}
+                <span className="text-lg font-normal text-muted-foreground">por sesión</span>
               </p>
               <p className="mt-6 text-lg leading-relaxed text-brand-ink">
                 Reunión grupal con un reto asignado junto a tu Socio de Aprendizaje. Al finalizar
@@ -324,7 +325,10 @@ function ProgramaPage() {
             <div className={cn(CARD, "flex flex-col border-brand-green/60 ring-2 ring-brand-green/60")}>
               <p className="eyebrow text-brand-green">Pago completo</p>
               <p className="font-titulo mt-4 text-5xl">
-                USD $210 <span className="text-lg font-normal text-muted-foreground">7 sesiones</span>
+                USD $245{" "}
+                <span className="mt-1 block text-lg font-normal text-muted-foreground md:mt-0 md:ml-2 md:inline">
+                  pago completo de 7 sesiones
+                </span>
               </p>
               <div className="text-brand-ink">
                 <Lista

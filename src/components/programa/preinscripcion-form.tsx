@@ -20,6 +20,12 @@ export function PreinscripcionForm() {
     const form = new FormData(e.currentTarget);
     const codigoPais = String(form.get("codigo") ?? "");
     const paisCodigo = PAISES.find((p) => p[0] === codigoPais);
+    const cedula = String(form.get("cedula") ?? "").trim();
+    if (!/^[A-Za-z0-9]{5,15}$/.test(cedula)) {
+      setEstado("error");
+      setMensaje("Escribe tu documento: entre 5 y 15 letras o números.");
+      return;
+    }
     if (pago === "Otro" && !String(form.get("cual") ?? "").trim()) {
       setEstado("error");
       setMensaje("Cuéntanos cuál método de pago prefieres.");
@@ -34,10 +40,10 @@ export function PreinscripcionForm() {
         body: JSON.stringify({
           nombre: form.get("nombre"),
           apellido: form.get("apellido"),
+          cedula,
           codigo: paisCodigo?.[2] ?? "",
           celular: form.get("celular"),
           correo: form.get("correo"),
-          pais: form.get("pais"),
           espera: form.get("espera"),
           pago,
           cual: pago === "Otro" ? form.get("cual") : "",
@@ -47,7 +53,9 @@ export function PreinscripcionForm() {
       const data = (await response.json()) as { ok?: boolean; error?: string };
       if (!response.ok || !data.ok) {
         setEstado("error");
-        setMensaje(data.error || "No pudimos enviar la preinscripción. Inténtalo de nuevo en un momento.");
+        setMensaje(
+          data.error || "No pudimos enviar la preinscripción. Inténtalo de nuevo en un momento.",
+        );
         return;
       }
       setEstado("listo");
@@ -79,7 +87,9 @@ export function PreinscripcionForm() {
       noValidate
       className="relative w-full max-w-xl rounded-2xl bg-brand-paper px-6 py-8 text-brand-ink md:px-10 md:py-12"
     >
-      <p className="text-sm font-bold tracking-[0.16em] text-brand-green uppercase">Desde el 1 de diciembre</p>
+      <p className="text-sm font-bold tracking-[0.16em] text-brand-green uppercase">
+        Desde el 1 de diciembre
+      </p>
       <h2 className="font-titulo mt-3 text-4xl leading-[1.05] md:text-5xl">Reserva tu lugar</h2>
       <p className="mt-4 text-lg leading-relaxed text-brand-ink/80">
         Siete sesiones en grupo y cupo limitado. Te escribimos para contarte cómo entrar.
@@ -88,20 +98,41 @@ export function PreinscripcionForm() {
       <div className="mt-10 space-y-6">
         <label className={LABEL}>
           Nombre
-          <input name="nombre" required autoComplete="given-name" placeholder="Tu nombre" className={FIELD} />
+          <input
+            name="nombre"
+            required
+            autoComplete="given-name"
+            placeholder="Tu nombre"
+            className={FIELD}
+          />
         </label>
         <label className={LABEL}>
           Apellido
-          <input name="apellido" required autoComplete="family-name" placeholder="Tu apellido" className={FIELD} />
+          <input
+            name="apellido"
+            required
+            autoComplete="family-name"
+            placeholder="Tu apellido"
+            className={FIELD}
+          />
+        </label>
+        <label className={LABEL}>
+          Cédula
+          <input
+            name="cedula"
+            required
+            inputMode="numeric"
+            autoComplete="off"
+            minLength={5}
+            maxLength={15}
+            pattern="[A-Za-z0-9]{5,15}"
+            placeholder="Tu número de documento"
+            className={FIELD}
+          />
         </label>
         <label className={LABEL}>
           Código del país
-          <select
-            name="codigo"
-            required
-            defaultValue="CO"
-            className={FIELD}
-          >
+          <select name="codigo" required defaultValue="CO" className={FIELD}>
             {PAISES.map(([code, name, dial]) => (
               <option key={code} value={code}>
                 {name} {dial}
@@ -130,16 +161,6 @@ export function PreinscripcionForm() {
             placeholder="tu@correo.com"
             className={FIELD}
           />
-        </label>
-        <label className={LABEL}>
-          País
-          <select name="pais" required defaultValue="Colombia" className={FIELD}>
-            {PAISES.map(([code, name]) => (
-              <option key={code} value={name}>
-                {name}
-              </option>
-            ))}
-          </select>
         </label>
         <label className={LABEL}>
           ¿Qué esperas del programa?
@@ -178,7 +199,10 @@ export function PreinscripcionForm() {
                   className="sr-only"
                 />
                 {opcion}
-                <span aria-hidden className={cn("text-brand-green", activo ? "opacity-100" : "opacity-0")}>
+                <span
+                  aria-hidden
+                  className={cn("text-brand-green", activo ? "opacity-100" : "opacity-0")}
+                >
                   ✓
                 </span>
               </label>
