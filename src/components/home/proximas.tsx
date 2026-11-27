@@ -13,15 +13,18 @@ import { cn } from "@/lib/utils";
  * Segunda sección de la home, justo después del Hero: próximos programas y
  * tests. Usa exactamente la misma tarjeta que los productos de las líneas
  * (tesela modular para Interacciones, onda para Inglés, ícono de línea).
- * Los tests aún sin fecha no muestran línea de fecha.
+ * Los tests aún sin fecha no muestran línea de fecha. Las tarjetas sin
+ * `to` aún no están abiertas: se ven igual pero no enlazan y dicen
+ * «Próximamente».
  */
 type Proxima = {
   tipo: string;
   titulo: string;
   fecha?: string;
-  to: "/interacciones" | "/interacciones/programa" | "/ingles/test";
+  /** Sin destino: la tarjeta se muestra como «Próximamente», sin enlace. */
+  to?: "/interacciones/programa";
   wide?: boolean;
-  cta: string;
+  cta?: string;
   icon: OutlineIconName;
   line: "ix" | "en";
 };
@@ -37,19 +40,16 @@ const PROXIMAS: Proxima[] = [
     line: "ix",
     wide: true,
   },
+  // Dani: el test de deformación y el de inglés todavía no están abiertos.
   {
     tipo: "Test",
-    titulo: "Test Interacciones de Máximo Valor",
-    to: "/interacciones",
-    cta: "Ver más",
+    titulo: "Test de deformación",
     icon: "tetraedro",
     line: "ix",
   },
   {
     tipo: "Test",
     titulo: "Test de inglés",
-    to: "/ingles/test",
-    cta: "Test diagnóstico",
     icon: "dodecaedro",
     line: "en",
   },
@@ -97,21 +97,29 @@ export function Proximas() {
                       />
                     )}
                   </div>
-                  <div
-                    aria-hidden
-                    className="absolute inset-0 bg-brand-ink/0 transition-colors duration-500 group-hover:bg-brand-ink/15 group-has-[:focus-visible]:bg-brand-ink/15"
-                  />
-                  <Link
-                    to={p.to}
-                    aria-label={`${p.cta}: ${p.titulo}`}
-                    className="absolute inset-0 z-[31] rounded-2xl outline-none"
-                  />
-                  <span
-                    aria-hidden
-                    className="pointer-events-none absolute top-5 right-5 z-[2] translate-y-1 bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
-                  >
-                    {p.cta} →
-                  </span>
+                  {p.to ? (
+                    <>
+                      <div
+                        aria-hidden
+                        className="absolute inset-0 bg-brand-ink/0 transition-colors duration-500 group-hover:bg-brand-ink/15 group-has-[:focus-visible]:bg-brand-ink/15"
+                      />
+                      <Link
+                        to={p.to}
+                        aria-label={`${p.cta ?? "Ver más"}: ${p.titulo}`}
+                        className="absolute inset-0 z-[31] rounded-2xl outline-none"
+                      />
+                      <span
+                        aria-hidden
+                        className="pointer-events-none absolute top-5 right-5 z-[2] translate-y-1 bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-80"
+                      >
+                        {p.cta} →
+                      </span>
+                    </>
+                  ) : (
+                    <span className="pointer-events-none absolute top-5 right-5 z-[2] bg-brand-paper/90 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-brand-ink">
+                      Próximamente
+                    </span>
+                  )}
                   <div className="pointer-events-none relative z-[2] mx-auto mt-8 flex aspect-square w-[48%] max-w-[8.25rem] items-center justify-center">
                     <CardArt src={p.icon} />
                   </div>
