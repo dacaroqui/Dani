@@ -2,7 +2,7 @@
  * Correo de contacto visible en todo el sitio (pie, contacto, CTAs).
  * Es el único lugar donde se define: cambiarlo aquí lo cambia en todas partes.
  */
-export const CONTACT_EMAIL = "hola@danijimenez.com" as const;
+export const CONTACT_EMAIL = "djimenez@factos.com.co" as const;
 export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}` as const;
 
 export const site = {
