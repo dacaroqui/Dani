@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { site } from "@/content";
+import { CONTACT_EMAIL, CONTACT_MAILTO, site } from "@/content";
 
 export function Footer() {
   return (
@@ -10,8 +10,8 @@ export function Footer() {
           aria-label="Contacto"
           className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-muted-foreground"
         >
-          <a href="mailto:hola@danijimenez.com" className="transition-colors hover:text-primary">
-            hola@danijimenez.com
+          <a href={CONTACT_MAILTO} className="transition-colors hover:text-primary">
+            {CONTACT_EMAIL}
           </a>
           <Link to="/contacto" className="transition-colors hover:text-primary">
             Conversar

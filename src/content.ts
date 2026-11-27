@@ -1,3 +1,10 @@
+/**
+ * Correo de contacto visible en todo el sitio (pie, contacto, CTAs).
+ * Es el único lugar donde se define: cambiarlo aquí lo cambia en todas partes.
+ */
+export const CONTACT_EMAIL = "djimenez@factos.com.co" as const;
+export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}` as const;
+
 export const site = {
   name: "Dani Jiménez",
   tagline: "De la dinámica que no funciona al criterio que sí interviene.",
@@ -322,7 +329,7 @@ export const audiences = [
     title: "Organizaciones",
     text: "Equipos que necesitan criterio compartido para intervenir cuando el plan ya no alcanza.",
     cta: "Escribir",
-    href: "mailto:hola@danijimenez.com",
+    href: CONTACT_MAILTO,
   },
 ] as const;
 
@@ -534,8 +541,7 @@ export const caminos: Camino[] = [
     nombre: "Interactions in English",
     claim: "Sabes inglés. Lo que te frena es lo que te dices a ti mismo.",
     sub: "Descubre qué te bloquea.",
-    ctaTest: "Test diagnóstico",
-    testTo: "/ingles/test",
+    // El test de inglés aún no está abierto (Dani): sin botón en la home.
     lineTo: "/ingles",
     lineLabel: "Ver la línea",
     productos: [

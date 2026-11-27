@@ -3,6 +3,7 @@ import { SiteLayout, PageIntro } from "@/components/site/layout";
 import { CardArt } from "@/components/site/card-art";
 import { ModularCardTile } from "@/components/home/brand/modular";
 import { cn } from "@/lib/utils";
+import { CONTACT_EMAIL, CONTACT_MAILTO } from "@/content";
 
 const title = "Contacto — Dani Jiménez";
 
@@ -51,7 +52,9 @@ function ContactCard({
         <CardArt src={art} />
       </div>
       <div className="relative z-[1] mt-auto">
-        <p className="text-[13px] font-bold tracking-[0.28em] text-brand-mint uppercase">{kicker}</p>
+        <p className="text-[13px] font-bold tracking-[0.28em] text-brand-mint uppercase">
+          {kicker}
+        </p>
         <p className="font-titulo mt-2 text-2xl break-words md:text-3xl">{title}</p>
       </div>
     </>
@@ -68,8 +71,15 @@ function ContactoPage() {
           lede="Una conversación de 30 minutos, sin guion y sin venta. O un correo."
         />
         <div className="relative z-20 mx-auto grid max-w-[1400px] gap-5 px-5 md:px-10">
-          <a href="mailto:hola@danijimenez.com" className={cn(cardCls, "md:max-w-xl")}>
-            <ContactCard kicker="Escribir" title="hola@danijimenez.com" cue="Escribir" art="/cards/card_contacto_escribir.webp" family="violet" crest="green" />
+          <a href={CONTACT_MAILTO} className={cn(cardCls, "md:max-w-xl")}>
+            <ContactCard
+              kicker="Escribir"
+              title={CONTACT_EMAIL}
+              cue="Escribir"
+              art="/cards/card_contacto_escribir.webp"
+              family="violet"
+              crest="green"
+            />
           </a>
         </div>
         <div className="h-24" />

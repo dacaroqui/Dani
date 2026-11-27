@@ -5,7 +5,7 @@ import {
   modularCardCrest,
   modularCardFamily,
 } from "@/components/home/brand/modular";
-import { audiences } from "@/content";
+import { audiences, CONTACT_MAILTO } from "@/content";
 import { cn } from "@/lib/utils";
 
 const title = "Entrar — Dani Jiménez";
@@ -65,7 +65,7 @@ function EntrarCard({ a, i }: { a: (typeof audiences)[number]; i: number }) {
           {inner}
         </Link>
       );
-    case "mailto:hola@danijimenez.com":
+    case CONTACT_MAILTO:
       return (
         <a href={a.href} className={cls}>
           {inner}

@@ -4,7 +4,7 @@ import { GreenGradientDefs } from "@/components/home/brand/modular";
 import { DaniStarHalves } from "@/components/home/brand/dani-star";
 
 /**
- * Hero estático: columnas, bola verde y la estrella partida, sin borde
+ * Hero estático: columnas, bola verde y la estrella morada, sin borde
  * blanco. Sin animaciones de entrada ni coreografía ligada al scroll
  * (pedido de Dani): la página avanza directo a la siguiente sección.
  */
@@ -47,8 +47,9 @@ export function ScrollStory() {
                 y2="-28"
                 gradientUnits="userSpaceOnUse"
               >
-                <stop offset="0" stopColor="#347356" />
-                <stop offset="1" stopColor="#D1F1AE" />
+                {/* Toda morada, como la estrella del logo (pedido de David). */}
+                <stop offset="0" stopColor="#4A4170" />
+                <stop offset="1" stopColor="#9084DA" />
               </linearGradient>
               <DaniStarHalves gradId={starId} solidFill="#60568B" />
             </svg>

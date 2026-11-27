@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useReveal } from "@/hooks/use-reveal";
-import { audiences } from "@/content";
+import { audiences, CONTACT_MAILTO } from "@/content";
 
 function AudienceCard({ a }: { a: (typeof audiences)[number] }) {
   const inner = (
@@ -27,7 +27,7 @@ function AudienceCard({ a }: { a: (typeof audiences)[number] }) {
           {inner}
         </Link>
       );
-    case "mailto:hola@danijimenez.com":
+    case CONTACT_MAILTO:
       return (
         <a href={a.href} className={cls}>
           {inner}

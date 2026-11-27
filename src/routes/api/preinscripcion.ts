@@ -33,10 +33,23 @@ export const Route = createFileRoute("/api/preinscripcion")({
         const parsed = validar(raw);
         if (!parsed.ok) return json({ ok: false, error: parsed.error }, 400);
 
-        const email = await enviarCorreo(parsed.data);
-        if (!email.ok) return json({ ok: false, error: email.error }, 502);
-
-        await anexarHoja(parsed.data);
+        // La hoja es el registro principal. El correo a Dani es un aviso:
+        // si Resend falla (p. ej. dominio sin verificar) la preinscripción
+        // igual queda guardada y la persona ve el mensaje de éxito.
+        const [hoja, email] = await Promise.all([
+          anexarHoja(parsed.data),
+          enviarCorreo(parsed.data),
+        ]);
+        if (!email.ok) console.error("Correo", email.error);
+        if (!hoja && !email.ok) {
+          return json(
+            {
+              ok: false,
+              error: "No pudimos enviar la preinscripción. Inténtalo de nuevo en un momento.",
+            },
+            502,
+          );
+        }
         return json({ ok: true });
       },
     },
@@ -109,56 +122,58 @@ async function enviarCorreo(
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const key = env("RESEND_API_KEY");
   if (!key) {
-    return {
-      ok: false,
-      error: "Ahora no podemos recibir la preinscripción. Escríbenos a hola@danijimenez.com.",
-    };
+    return { ok: false, error: "RESEND_API_KEY no configurada." };
   }
 
   const from = env("RESEND_FROM") ?? "Dani Jiménez <preinscripcion@danijimenez.co>";
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${key}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from,
-      to: [DESTINO],
-      reply_to: data.correo,
-      subject: `Preinscripción: ${data.nombre} ${data.apellido}`,
-      text: [
-        "Preinscripción al Programa Interacciones de Máximo Valor",
-        "",
-        `Nombre: ${data.nombre}`,
-        `Apellido: ${data.apellido}`,
-        `Cédula: ${data.cedula}`,
-        `Celular: ${data.codigo} ${data.celular}`,
-        `Correo: ${data.correo}`,
-        `Método de pago: ${data.pago}`,
-        ...(data.cual ? [`Cuál: ${data.cual}`] : []),
-        "",
-        "Qué espera del programa:",
-        data.espera,
-        "",
-        `Enviado: ${new Date().toISOString()}`,
-      ].join("\n"),
-    }),
-  });
+  let response: Response;
+  try {
+    response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from,
+        to: [DESTINO],
+        reply_to: data.correo,
+        subject: `Preinscripción: ${data.nombre} ${data.apellido}`,
+        text: [
+          "Preinscripción al Programa Interacciones de Máximo Valor",
+          "",
+          `Nombre: ${data.nombre}`,
+          `Apellido: ${data.apellido}`,
+          `Cédula: ${data.cedula}`,
+          `Celular: ${data.codigo} ${data.celular}`,
+          `Correo: ${data.correo}`,
+          `Método de pago: ${data.pago}`,
+          ...(data.cual ? [`Cuál: ${data.cual}`] : []),
+          "",
+          "Qué espera del programa:",
+          data.espera,
+          "",
+          `Enviado: ${new Date().toISOString()}`,
+        ].join("\n"),
+      }),
+    });
+  } catch (error) {
+    return { ok: false, error: `Resend: ${String(error)}` };
+  }
 
   if (!response.ok) {
-    console.error("Resend", response.status, await response.text());
-    return {
-      ok: false,
-      error: "No pudimos enviar la preinscripción. Inténtalo de nuevo en un momento.",
-    };
+    return { ok: false, error: `Resend ${response.status}: ${await response.text()}` };
   }
   return { ok: true };
 }
 
-async function anexarHoja(data: Preinscripcion) {
+/** Devuelve true si la fila quedó guardada en la hoja. */
+async function anexarHoja(data: Preinscripcion): Promise<boolean> {
   const url = env("GOOGLE_SHEETS_WEBHOOK_URL");
-  if (!url) return;
+  if (!url) {
+    console.error("Hoja", "GOOGLE_SHEETS_WEBHOOK_URL no configurada.");
+    return false;
+  }
   try {
     const response = await fetch(url, {
       method: "POST",
@@ -176,8 +191,24 @@ async function anexarHoja(data: Preinscripcion) {
         cual: data.cual,
       }),
     });
-    if (!response.ok) console.error("Hoja", response.status, await response.text());
+    const body = await response.text();
+    if (!response.ok) {
+      console.error("Hoja", response.status, body);
+      return false;
+    }
+    // Apps Script responde 200 incluso con error; revisa el JSON si viene.
+    try {
+      const parsed = JSON.parse(body) as { ok?: unknown };
+      if (parsed && parsed.ok === false) {
+        console.error("Hoja", body);
+        return false;
+      }
+    } catch {
+      // Respuesta no JSON con 200: se da por guardada.
+    }
+    return true;
   } catch (error) {
     console.error("Hoja", error);
+    return false;
   }
 }
