@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { correoPreinscripcion } from "@/lib/preinscripcion-email";
 
 const PAGOS = ["Transferencia", "PayPal", "Global66", "Otro"] as const;
 const DESTINO = "djimenez@factos.com.co";
@@ -126,6 +127,7 @@ async function enviarCorreo(
   }
 
   const from = env("RESEND_FROM") ?? "Dani Jiménez <preinscripcion@danijimenez.co>";
+  const correo = correoPreinscripcion(data);
   let response: Response;
   try {
     response = await fetch("https://api.resend.com/emails", {
@@ -138,23 +140,9 @@ async function enviarCorreo(
         from,
         to: [DESTINO],
         reply_to: data.correo,
-        subject: `Preinscripción: ${data.nombre} ${data.apellido}`,
-        text: [
-          "Preinscripción al Programa Interacciones de Máximo Valor",
-          "",
-          `Nombre: ${data.nombre}`,
-          `Apellido: ${data.apellido}`,
-          `Cédula: ${data.cedula}`,
-          `Celular: ${data.codigo} ${data.celular}`,
-          `Correo: ${data.correo}`,
-          `Método de pago: ${data.pago}`,
-          ...(data.cual ? [`Cuál: ${data.cual}`] : []),
-          "",
-          "Qué espera del programa:",
-          data.espera,
-          "",
-          `Enviado: ${new Date().toISOString()}`,
-        ].join("\n"),
+        subject: correo.subject,
+        html: correo.html,
+        text: correo.text,
       }),
     });
   } catch (error) {
