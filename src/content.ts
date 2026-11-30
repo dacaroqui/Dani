@@ -507,6 +507,8 @@ export const caminos: Camino[] = [
     nombre: "Interacciones de Máximo Valor",
     claim: "Liderar no se aprende acumulando técnicas.",
     sub: "Repetir lo que una vez funcionó también deforma.",
+    ctaTest: "¿Qué tan deformado estás?",
+    testTo: "/test-deformado",
     lineTo: "/interacciones",
     lineLabel: "Ver la línea",
     productos: [
@@ -541,7 +543,8 @@ export const caminos: Camino[] = [
     nombre: "Interactions in English",
     claim: "Sabes inglés. Lo que te frena es lo que te dices a ti mismo.",
     sub: "Descubre qué te bloquea.",
-    // El test de inglés aún no está abierto (Dani): sin botón en la home.
+    ctaTest: "Test diagnóstico",
+    testTo: "/ingles/test",
     lineTo: "/ingles",
     lineLabel: "Ver la línea",
     productos: [

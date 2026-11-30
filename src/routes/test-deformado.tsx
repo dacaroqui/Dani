@@ -1,14 +1,22 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/layout";
 import { TestExperience } from "@/components/test-deformacion/test-experience";
 
-export const Route = createFileRoute("/test-deformado")({
-  beforeLoad: () => {
-    throw redirect({ to: "/interacciones" });
-  },
-});
+const title = "¿Qué tan deformado estás? | Dani Jiménez";
+const description =
+  "Autodiagnóstico de 12 preguntas sobre tu deformación profesional como facilitador: Arquitecto, Salvavidas, Técnico o Generalista.";
 
-/** La experiencia del test sigue en el repo para volver a enlazarla. */
+export const Route = createFileRoute("/test-deformado")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: "¿Qué tan deformado estás?" },
+      { property: "og:description", content: description },
+    ],
+  }),
+  component: TestDeformadoPage,
+});
 
 function TestDeformadoPage() {
   return (
