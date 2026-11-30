@@ -1,12 +1,13 @@
 import { useId, useMemo } from "react";
 import { circlePts, ptsToPath } from "@/lib/shape-morph";
 import { GreenGradientDefs } from "@/components/home/brand/modular";
-import { DaniStarHalves } from "@/components/home/brand/dani-star";
+import { DaniStarHalves, GreenGradientDefs as StarGradientDefs } from "@/components/home/brand/dani-star";
 
 /**
- * Hero estático: columnas, bola verde y la estrella morada, sin borde
- * blanco. Sin animaciones de entrada ni coreografía ligada al scroll
- * (pedido de Dani): la página avanza directo a la siguiente sección.
+ * Hero estático: columnas, bola verde y la estrella de marca (SVG de
+ * David: mint a lavanda a violeta), sin borde blanco. Sin animaciones
+ * de entrada ni coreografía ligada al scroll (pedido de Dani): la
+ * página avanza directo a la siguiente sección.
  */
 const N = 72;
 const BIG = { cx: 50, cy: 50, r: 44 };
@@ -39,18 +40,7 @@ export function ScrollStory() {
 
           <div className="pointer-events-none absolute top-[13%] left-[56%] z-20 w-[26vw] md:top-[8%] md:left-[36%] md:w-[9vw] md:max-w-[120px]">
             <svg viewBox="-50 -50 100 100" className="h-full w-full overflow-visible" aria-hidden>
-              <linearGradient
-                id={starId}
-                x1="-46"
-                y1="46"
-                x2="40"
-                y2="-28"
-                gradientUnits="userSpaceOnUse"
-              >
-                {/* Toda morada, como la estrella del logo (pedido de David). */}
-                <stop offset="0" stopColor="#4A4170" />
-                <stop offset="1" stopColor="#9084DA" />
-              </linearGradient>
+              <StarGradientDefs id={starId} />
               <DaniStarHalves gradId={starId} solidFill="#60568B" />
             </svg>
           </div>

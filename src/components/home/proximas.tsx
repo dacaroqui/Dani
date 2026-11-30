@@ -13,16 +13,14 @@ import { cn } from "@/lib/utils";
  * Segunda sección de la home, justo después del Hero: próximos programas y
  * tests. Usa exactamente la misma tarjeta que los productos de las líneas
  * (tesela modular para Interacciones, onda para Inglés, ícono de línea).
- * Los tests aún sin fecha no muestran línea de fecha. Las tarjetas sin
- * `to` aún no están abiertas: se ven igual pero no enlazan y dicen
- * «Próximamente».
+ * Los tests aún sin fecha no muestran línea de fecha.
  */
 type Proxima = {
   tipo: string;
   titulo: string;
   fecha?: string;
   /** Sin destino: la tarjeta se muestra como «Próximamente», sin enlace. */
-  to?: "/interacciones/programa";
+  to?: "/interacciones/programa" | "/test-deformado" | "/ingles/test";
   wide?: boolean;
   cta?: string;
   icon: OutlineIconName;
@@ -40,16 +38,19 @@ const PROXIMAS: Proxima[] = [
     line: "ix",
     wide: true,
   },
-  // Dani: el test de deformación y el de inglés todavía no están abiertos.
   {
     tipo: "Test",
     titulo: "Test de deformación",
+    to: "/test-deformado",
+    cta: "Hacer el test",
     icon: "tetraedro",
     line: "ix",
   },
   {
     tipo: "Test",
     titulo: "Test de inglés",
+    to: "/ingles/test",
+    cta: "Test diagnóstico",
     icon: "dodecaedro",
     line: "en",
   },
