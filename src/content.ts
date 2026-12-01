@@ -4,6 +4,9 @@
  */
 export const CONTACT_EMAIL = "djimenez@factos.com.co" as const;
 export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}` as const;
+/** Perfil de Dani. Única fuente: pie, test de deformación y avisos. */
+export const CONTACT_LINKEDIN =
+  "https://www.linkedin.com/in/dani-jim%C3%A9nez-97b53223/" as const;
 
 export const site = {
   name: "Dani Jiménez",
@@ -318,8 +321,8 @@ export const audiences = [
     href: "/contacto",
   },
   {
-    id: "coaches",
-    title: "Coaches, facilitadores y formadores",
+    id: "lideran-equipos",
+    title: "Personas que lideran equipos",
     text: "Quienes ya tienen herramientas y sospechan que el problema no es aprender otra.",
     cta: "Ver la línea",
     href: "/interacciones",

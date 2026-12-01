@@ -4,7 +4,7 @@ const title = "¿Qué tan deformado estás? | Dani Jiménez";
 
 export const Route = createFileRoute("/test")({
   head: () => ({
-    meta: [{ title }, { name: "description", content: "Test de autoobservación para facilitadores." }],
+    meta: [{ title }, { name: "description", content: "Test de autoobservación sobre cómo lideras tus interacciones." }],
   }),
   component: () => <Navigate to="/test-deformado" replace />,
 });

@@ -168,6 +168,75 @@ function plantillaHtml(d: {
   const correoCelda = `<a href="mailto:${e.correo}" style="color:${green};text-decoration:underline;">${e.correo}</a>`;
 
   const preheaderPad = "&#847;&zwnj;&nbsp;".repeat(30);
+  void preheaderPad;
+
+  const cardHtml = `<table role="presentation" class="card" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;background-color:${paper};border:1px solid ${line};border-left:4px solid ${violet};">
+                ${fila("Fecha", e.fecha, line, ink, violet, true)}
+                ${fila("Nombre", e.nombre, line, ink, violet, true)}
+                ${fila("Apellido", e.apellido, line, ink, violet, true)}
+                ${fila("Cédula", e.cedula, line, ink, violet, true)}
+                ${fila("Celular", celularCelda, line, ink, violet, true)}
+                ${fila("Correo", correoCelda, line, ink, violet, true)}
+                ${fila("Método de pago", e.pago, line, ink, violet, false)}
+                <tr>
+                  <td style="padding:16px 20px 20px 20px;">
+                    <p class="label" style="margin:0 0 8px 0;font-family:${FONT};font-size:11px;font-weight:bold;letter-spacing:0.16em;text-transform:uppercase;color:${violet};">Qué espera del taller</p>
+                    <p class="value" style="margin:0;font-family:${FONT};font-size:15px;line-height:1.55;color:${ink};">${e.espera}</p>
+                  </td>
+                </tr>
+              </table>`;
+
+  return envolverCorreoMarca({
+    preview: d.preview,
+    htmlTitle: `Nueva preinscripción: ${d.nombre} ${d.apellido}`,
+    kicker: "Nueva preinscripción",
+    heading: TALLER_NOMBRE,
+    sub: TALLER_PRECIOS,
+    cardHtml,
+    ctaHref: d.mailto,
+    ctaLabel: `Responder a ${d.nombre}`,
+    pies: [
+      `Aviso automático de <a href="${e.sitio}" style="color:${violet};text-decoration:underline;">danijimenez.co</a>.`,
+      "Los mismos datos quedaron en la hoja de preinscripciones.",
+    ],
+  });
+}
+
+export function envolverCorreoMarca(m: {
+  preview: string;
+  htmlTitle: string;
+  kicker: string;
+  heading: string;
+  sub?: string;
+  cardHtml: string;
+  ctaHref: string;
+  ctaLabel: string;
+  pies: string[];
+}): string {
+  const paper = PAPER;
+  const ink = INK;
+  const violet = VIOLET;
+  const lavender = LAVENDER;
+  const green = GREEN;
+  const mint = MINT;
+  const line = LINE;
+  const preview = escaparHtml(m.preview);
+  const htmlTitle = escaparHtml(m.htmlTitle);
+  const kicker = escaparHtml(m.kicker);
+  const heading = escaparHtml(m.heading);
+  const sub = m.sub ? escaparHtml(m.sub) : "";
+  const ctaHref = escaparHtml(m.ctaHref);
+  const ctaLabel = escaparHtml(m.ctaLabel);
+  const preheaderPad = "&#847;&zwnj;&nbsp;".repeat(30);
+  const pies = m.pies
+    .map(
+      (pie) =>
+        `<p class="muted" style="margin:0 0 6px 0;font-family:${FONT};font-size:12px;line-height:1.5;color:${violet};">${pie}</p>`,
+    )
+    .join("\n              ");
+  const subHtml = sub
+    ? `<p class="muted" style="margin:0;font-family:${FONT};font-size:14px;line-height:1.5;color:${violet};">${sub}</p>`
+    : "";
 
   return `<!DOCTYPE html>
 <html lang="es" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
@@ -178,7 +247,7 @@ function plantillaHtml(d: {
   <meta name="x-apple-disable-message-reformatting">
   <meta name="color-scheme" content="light only">
   <meta name="supported-color-schemes" content="light">
-  <title>${escaparHtml(`Nueva preinscripción: ${d.nombre} ${d.apellido}`)}</title>
+  <title>${htmlTitle}</title>
   <!--[if mso]>
   <noscript>
     <xml>
@@ -205,7 +274,7 @@ function plantillaHtml(d: {
 </head>
 <body class="body-bg" style="margin:0;padding:0;background-color:${paper};width:100%;">
   <div style="display:none;font-size:1px;color:${paper};line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">
-    ${e.preview} ${preheaderPad}
+    ${preview} ${preheaderPad}
   </div>
   <table role="presentation" class="body-bg" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:${paper};margin:0;padding:0;width:100%;">
     <tr>
@@ -226,12 +295,12 @@ function plantillaHtml(d: {
               <table role="presentation" cellpadding="0" cellspacing="0" border="0">
                 <tr>
                   <td valign="middle" style="padding:0 12px 0 0;">
-                    <a href="${e.sitio}" style="text-decoration:none;">
-                      <img src="${e.logo}" width="36" height="36" alt="Dani Jiménez" style="display:block;width:36px;height:36px;border:0;">
+                    <a href="${escaparHtml(SITIO_URL)}" style="text-decoration:none;">
+                      <img src="${escaparHtml(LOGO_URL)}" width="36" height="36" alt="Dani Jiménez" style="display:block;width:36px;height:36px;border:0;">
                     </a>
                   </td>
                   <td valign="middle" style="font-family:${FONT};font-size:13px;font-weight:bold;letter-spacing:0.22em;text-transform:uppercase;color:${ink};">
-                    <a href="${e.sitio}" style="color:${ink};text-decoration:none;">Dani Jiménez</a>
+                    <a href="${escaparHtml(SITIO_URL)}" style="color:${ink};text-decoration:none;">Dani Jiménez</a>
                   </td>
                 </tr>
               </table>
@@ -239,28 +308,14 @@ function plantillaHtml(d: {
           </tr>
           <tr>
             <td style="padding:0 36px 8px 36px;background-color:#ffffff;">
-              <p class="eyebrow" style="margin:0 0 8px 0;font-family:${FONT};font-size:11px;font-weight:bold;letter-spacing:0.22em;text-transform:uppercase;color:${violet};">Nueva preinscripción</p>
-              <h1 class="title" style="margin:0 0 8px 0;font-family:${FONT};font-size:26px;line-height:1.25;font-weight:bold;color:${ink};">${e.taller}</h1>
-              <p class="muted" style="margin:0;font-family:${FONT};font-size:14px;line-height:1.5;color:${violet};">${e.precios}</p>
+              <p class="eyebrow" style="margin:0 0 8px 0;font-family:${FONT};font-size:11px;font-weight:bold;letter-spacing:0.22em;text-transform:uppercase;color:${violet};">${kicker}</p>
+              <h1 class="title" style="margin:0 0 8px 0;font-family:${FONT};font-size:26px;line-height:1.25;font-weight:bold;color:${ink};">${heading}</h1>
+              ${subHtml}
             </td>
           </tr>
           <tr>
             <td style="padding:24px 36px 8px 36px;background-color:#ffffff;">
-              <table role="presentation" class="card" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;background-color:${paper};border:1px solid ${line};border-left:4px solid ${violet};">
-                ${fila("Fecha", e.fecha, line, ink, violet, true)}
-                ${fila("Nombre", e.nombre, line, ink, violet, true)}
-                ${fila("Apellido", e.apellido, line, ink, violet, true)}
-                ${fila("Cédula", e.cedula, line, ink, violet, true)}
-                ${fila("Celular", celularCelda, line, ink, violet, true)}
-                ${fila("Correo", correoCelda, line, ink, violet, true)}
-                ${fila("Método de pago", e.pago, line, ink, violet, false)}
-                <tr>
-                  <td style="padding:16px 20px 20px 20px;">
-                    <p class="label" style="margin:0 0 8px 0;font-family:${FONT};font-size:11px;font-weight:bold;letter-spacing:0.16em;text-transform:uppercase;color:${violet};">Qué espera del taller</p>
-                    <p class="value" style="margin:0;font-family:${FONT};font-size:15px;line-height:1.55;color:${ink};">${e.espera}</p>
-                  </td>
-                </tr>
-              </table>
+              ${m.cardHtml}
             </td>
           </tr>
           <tr>
@@ -268,7 +323,7 @@ function plantillaHtml(d: {
               <table role="presentation" class="btn" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto;">
                 <tr>
                   <td align="center" bgcolor="${green}" style="background-color:${green};border-radius:2px;">
-                    <a href="${e.mailto}" style="display:inline-block;padding:14px 28px;font-family:${FONT};font-size:15px;font-weight:bold;line-height:1.2;color:${paper};text-decoration:none;border-radius:2px;">Responder a ${e.nombre}</a>
+                    <a href="${ctaHref}" style="display:inline-block;padding:14px 28px;font-family:${FONT};font-size:15px;font-weight:bold;line-height:1.2;color:${paper};text-decoration:none;border-radius:2px;">${ctaLabel}</a>
                   </td>
                 </tr>
               </table>
@@ -276,8 +331,7 @@ function plantillaHtml(d: {
           </tr>
           <tr>
             <td class="foot" style="padding:24px 36px 32px 36px;background-color:#ffffff;">
-              <p class="muted" style="margin:0 0 6px 0;font-family:${FONT};font-size:12px;line-height:1.5;color:${violet};">Aviso automático de <a href="${e.sitio}" style="color:${violet};text-decoration:underline;">danijimenez.co</a>.</p>
-              <p class="muted" style="margin:0;font-family:${FONT};font-size:12px;line-height:1.5;color:${violet};">Los mismos datos quedaron en la hoja de preinscripciones.</p>
+              ${pies}
             </td>
           </tr>
           <tr>
@@ -291,7 +345,7 @@ function plantillaHtml(d: {
 </html>`;
 }
 
-function fila(
+export function fila(
   label: string,
   valueHtml: string,
   line: string,

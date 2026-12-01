@@ -150,6 +150,9 @@ export function TestExperience() {
       {paso === "formulario" && puntajes && perfil ? (
         <Formulario
           yaHayLead={leadListo}
+          perfil={perfil}
+          puntajes={puntajes}
+          respuestas={respuestas}
           onListo={(lead) => {
             if (lead) {
               guardarJson(CLAVE_LEAD, lead);
@@ -210,9 +213,6 @@ function Pregunta({
     >
       <div className="flex items-end justify-between gap-4">
         <p className="font-titulo text-3xl tabular-nums text-brand-violet md:text-4xl">
-          {String(numero).padStart(2, "0")} / {String(total).padStart(2, "0")}
-        </p>
-        <p className="eyebrow">
           Pregunta {numero} de {total}
         </p>
       </div>
@@ -273,9 +273,15 @@ function Pregunta({
 function Formulario({
   onListo,
   yaHayLead,
+  perfil,
+  puntajes,
+  respuestas,
 }: {
   yaHayLead: boolean;
   onListo: (lead: LeadGuardado | null) => void;
+  perfil: PerfilClave;
+  puntajes: Puntajes;
+  respuestas: (number | null)[];
 }) {
   const [nombre, setNombre] = useState("");
   const [correo, setCorreo] = useState("");
@@ -300,12 +306,32 @@ function Formulario({
     setError("");
     setEnviando(true);
     const lead: LeadGuardado = { nombre: nom, correo: mail, pais, telefono };
+    const detalle = PREGUNTAS.map((pregunta, i) => {
+      const indice = respuestas[i];
+      const opcion = indice === null || indice === undefined ? undefined : pregunta.opciones[indice];
+      return {
+        numero: pregunta.numero,
+        letra: opcion?.letra ?? "",
+        texto: opcion?.texto ?? "",
+        perfil: opcion?.perfil ?? "",
+      };
+    });
     try {
-      await fetch("/api/lead", {
+      const response = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(lead),
-      }).catch(() => undefined);
+        body: JSON.stringify({
+          ...lead,
+          perfil,
+          puntajes,
+          respuestas: detalle,
+        }),
+      });
+      if (!response.ok) {
+        console.error("Lead", response.status, await response.text());
+      }
+    } catch (error) {
+      console.error("Lead", error);
     } finally {
       setEnviando(false);
       onListo(lead);

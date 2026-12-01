@@ -20,6 +20,7 @@ import { Route as SobreDaniRouteImport } from './routes/sobre-dani'
 import { Route as TestRouteImport } from './routes/test'
 import { Route as TestDeformadoRouteImport } from './routes/test-deformado'
 import { Route as TestInglesRouteImport } from './routes/test-ingles'
+import { Route as ApiLeadRouteImport } from './routes/api/lead'
 import { Route as ApiPreinscripcionRouteImport } from './routes/api/preinscripcion'
 import { Route as ApiTestInglesRouteImport } from './routes/api/test-ingles'
 import { Route as HerramientasIndexRouteImport } from './routes/herramientas.index'
@@ -84,6 +85,11 @@ const TestInglesRoute = TestInglesRouteImport.update({
   path: '/test-ingles',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiLeadRoute = ApiLeadRouteImport.update({
+  id: '/api/lead',
+  path: '/api/lead',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPreinscripcionRoute = ApiPreinscripcionRouteImport.update({
   id: '/api/preinscripcion',
   path: '/api/preinscripcion',
@@ -138,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/test': typeof TestRoute
   '/test-deformado': typeof TestDeformadoRoute
   '/test-ingles': typeof TestInglesRoute
+  '/api/lead': typeof ApiLeadRoute
   '/api/preinscripcion': typeof ApiPreinscripcionRoute
   '/api/test-ingles': typeof ApiTestInglesRoute
   '/herramientas/batalla-naval': typeof HerramientasBatallaNavalRoute
@@ -158,6 +165,7 @@ export interface FileRoutesByTo {
   '/test': typeof TestRoute
   '/test-deformado': typeof TestDeformadoRoute
   '/test-ingles': typeof TestInglesRoute
+  '/api/lead': typeof ApiLeadRoute
   '/api/preinscripcion': typeof ApiPreinscripcionRoute
   '/api/test-ingles': typeof ApiTestInglesRoute
   '/herramientas/batalla-naval': typeof HerramientasBatallaNavalRoute
@@ -180,6 +188,7 @@ export interface FileRoutesById {
   '/test': typeof TestRoute
   '/test-deformado': typeof TestDeformadoRoute
   '/test-ingles': typeof TestInglesRoute
+  '/api/lead': typeof ApiLeadRoute
   '/api/preinscripcion': typeof ApiPreinscripcionRoute
   '/api/test-ingles': typeof ApiTestInglesRoute
   '/herramientas/batalla-naval': typeof HerramientasBatallaNavalRoute
@@ -203,6 +212,7 @@ export interface FileRouteTypes {
     | '/test'
     | '/test-deformado'
     | '/test-ingles'
+    | '/api/lead'
     | '/api/preinscripcion'
     | '/api/test-ingles'
     | '/herramientas/batalla-naval'
@@ -223,6 +233,7 @@ export interface FileRouteTypes {
     | '/test'
     | '/test-deformado'
     | '/test-ingles'
+    | '/api/lead'
     | '/api/preinscripcion'
     | '/api/test-ingles'
     | '/herramientas/batalla-naval'
@@ -244,6 +255,7 @@ export interface FileRouteTypes {
     | '/test'
     | '/test-deformado'
     | '/test-ingles'
+    | '/api/lead'
     | '/api/preinscripcion'
     | '/api/test-ingles'
     | '/herramientas/batalla-naval'
@@ -266,6 +278,7 @@ export interface RootRouteChildren {
   TestRoute: typeof TestRoute
   TestDeformadoRoute: typeof TestDeformadoRoute
   TestInglesRoute: typeof TestInglesRoute
+  ApiLeadRoute: typeof ApiLeadRoute
   ApiPreinscripcionRoute: typeof ApiPreinscripcionRoute
   ApiTestInglesRoute: typeof ApiTestInglesRoute
   InglesSlugRoute: typeof InglesSlugRoute
@@ -353,6 +366,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestInglesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/lead': {
+      id: '/api/lead'
+      path: '/api/lead'
+      fullPath: '/api/lead'
+      preLoaderRoute: typeof ApiLeadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/preinscripcion': {
       id: '/api/preinscripcion'
       path: '/api/preinscripcion'
@@ -438,6 +458,7 @@ const rootRouteChildren: RootRouteChildren = {
   TestRoute: TestRoute,
   TestDeformadoRoute: TestDeformadoRoute,
   TestInglesRoute: TestInglesRoute,
+  ApiLeadRoute: ApiLeadRoute,
   ApiPreinscripcionRoute: ApiPreinscripcionRoute,
   ApiTestInglesRoute: ApiTestInglesRoute,
   InglesSlugRoute: InglesSlugRoute,
