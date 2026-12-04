@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 const DESTINO = "djimenez@factos.com.co";
-const MAX_AUDIO = 10 * 1024 * 1024;
+const MAX_AUDIO = 4 * 1024 * 1024;
 
 type Letra = "a" | "b" | "c" | "d";
 
@@ -92,30 +92,58 @@ export const Route = createFileRoute("/api/test-ingles")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        let form: FormData;
         try {
-          form = await request.formData();
-        } catch {
-          return json({ ok: false, error: "No pudimos leer el envío." }, 400);
-        }
-        if (texto(form.get("sitio"), 200)) return json({ ok: true });
+          const length = Number(request.headers.get("content-length") ?? "");
+          if (Number.isFinite(length) && length > MAX_AUDIO + 256 * 1024) {
+            return json(
+              {
+                ok: false,
+                error:
+                  "La nota de voz pesa más de lo que podemos enviar. Grábala otra vez en esta página, de 90 segundos o menos.",
+              },
+              413,
+            );
+          }
 
-        const audio = form.get("audio");
-        if (!(audio instanceof File)) {
-          return json({ ok: false, error: "Falta la nota de voz." }, 400);
-        }
-        if (audio.size > MAX_AUDIO) {
-          return json({ ok: false, error: "La nota de voz pesa más de 10 MB." }, 400);
-        }
+          let form: FormData;
+          try {
+            form = await request.formData();
+          } catch (error) {
+            console.error("test-ingles formData", error);
+            return json({ ok: false, error: "No pudimos leer el envío." }, 400);
+          }
+          if (texto(form.get("sitio"), 200)) return json({ ok: true });
 
-        const parsed = validar(form.get("payload"));
-        if (!parsed.ok) return json({ ok: false, error: parsed.error }, 400);
+          const audio = form.get("audio");
+          if (!(audio instanceof File)) {
+            return json({ ok: false, error: "Falta la nota de voz." }, 400);
+          }
+          if (audio.size > MAX_AUDIO) {
+            return json(
+              {
+                ok: false,
+                error:
+                  "La nota de voz pesa más de lo que podemos enviar. Grábala otra vez en esta página, de 90 segundos o menos.",
+              },
+              413,
+            );
+          }
 
-        const resultado = await calificar(parsed.data);
-        const correo = await enviarCorreos(parsed.data, resultado, audio);
-        await anexarHoja(parsed.data, resultado);
-        const { incorrectas: _incorrectas, ...publico } = resultado;
-        return json({ ok: true, resultado: publico, correo });
+          const parsed = validar(form.get("payload"));
+          if (!parsed.ok) return json({ ok: false, error: parsed.error }, 400);
+
+          const resultado = await calificar(parsed.data);
+          const correo = await enviarCorreos(parsed.data, resultado, audio);
+          await anexarHoja(parsed.data, resultado);
+          const { incorrectas: _incorrectas, ...publico } = resultado;
+          return json({ ok: true, resultado: publico, correo });
+        } catch (error) {
+          console.error("test-ingles", error);
+          return json(
+            { ok: false, error: "No pudimos enviar el test. Inténtalo de nuevo en un momento." },
+            500,
+          );
+        }
       },
     },
   },

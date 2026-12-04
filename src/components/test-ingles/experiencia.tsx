@@ -16,13 +16,20 @@ import {
   TITULO,
   type OpcionId,
 } from "@/lib/test-ingles/preguntas";
+import {
+  MAX_AUDIO_ENVIO,
+  MAX_AUDIO_SEGUNDOS,
+  errorPesaDemasiado,
+  mensajeErrorEnvio,
+  nombreArchivoAudio,
+  opcionesGrabacion,
+  restriccionesMicrofono,
+} from "@/lib/test-ingles/audio";
 import { cn } from "@/lib/utils";
 
 const FIELD =
   "mt-2 w-full rounded-2xl border-2 border-brand-violet/15 bg-white px-5 py-4 text-lg text-brand-ink outline-none placeholder:text-brand-ink/35 focus:border-brand-violet";
 const LABEL = "block text-base font-semibold text-brand-ink";
-const MAX_AUDIO = 10 * 1024 * 1024;
-
 type Fase = "datos" | "preguntas" | "voz" | "resultado";
 type Fuente = "speech" | "typed";
 
@@ -121,9 +128,17 @@ export function TestInglesExperiencia() {
       return;
     }
     const paisCodigo = PAISES.find((p) => p[0] === datos.codigo);
+    if (audio.size > MAX_AUDIO_ENVIO) {
+      setError(errorPesaDemasiado());
+      return;
+    }
     const cuerpo = new FormData();
     cuerpo.set("sitio", datos.sitio);
-    cuerpo.set("audio", audio, audio instanceof File ? audio.name : "nota.webm");
+    const nombre =
+      audio instanceof File && audio.name
+        ? audio.name
+        : nombreArchivoAudio(audio.type || "audio/webm");
+    cuerpo.set("audio", audio, nombre);
     cuerpo.set(
       "payload",
       JSON.stringify({
@@ -145,18 +160,27 @@ export function TestInglesExperiencia() {
     setError("");
     try {
       const response = await fetch("/api/test-ingles", { method: "POST", body: cuerpo });
-      const data = (await response.json()) as {
-        ok?: boolean;
-        error?: string;
-        resultado?: Resultado;
-      };
+      let data: { ok?: boolean; error?: unknown; resultado?: Resultado } | undefined;
+      try {
+        data = (await response.json()) as { ok?: boolean; error?: unknown; resultado?: Resultado };
+      } catch {
+        console.error("test-ingles: respuesta no JSON", response.status);
+        setError(
+          response.status === 413
+            ? errorPesaDemasiado()
+            : "No pudimos enviar el test. Revisa tu conexión e inténtalo de nuevo.",
+        );
+        return;
+      }
       if (!response.ok || !data.ok || !data.resultado) {
-        setError(data.error || "No pudimos enviar el test. Inténtalo de nuevo en un momento.");
+        console.error("test-ingles", response.status, data);
+        setError(mensajeErrorEnvio(response, data));
         return;
       }
       setResultado(data.resultado);
       setFase("resultado");
-    } catch {
+    } catch (error) {
+      console.error("test-ingles", error);
       setError("No pudimos enviar el test. Revisa tu conexión e inténtalo de nuevo.");
     } finally {
       setEnviando(false);
@@ -176,11 +200,8 @@ export function TestInglesExperiencia() {
 
   async function grabar() {
     setError("");
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    const mime = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
-      ? "audio/webm;codecs=opus"
-      : "";
-    const rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+    const stream = await navigator.mediaDevices.getUserMedia(restriccionesMicrofono());
+    const rec = new MediaRecorder(stream, opcionesGrabacion());
     trozos.current = [];
     rec.ondataavailable = (ev) => {
       if (ev.data.size) trozos.current.push(ev.data);
@@ -192,6 +213,7 @@ export function TestInglesExperiencia() {
       setAudio(blob);
       setAudioUrl(URL.createObjectURL(blob));
       setGrabando(false);
+      if (blob.size > MAX_AUDIO_ENVIO) setError(errorPesaDemasiado());
       window.clearInterval(timer.current);
       habla.current?.stop();
     };
@@ -202,9 +224,9 @@ export function TestInglesExperiencia() {
     setTranscript("");
     timer.current = window.setInterval(() => {
       setSegundos((s) => {
-        if (s + 1 >= 90) {
+        if (s + 1 >= MAX_AUDIO_SEGUNDOS) {
           rec.stop();
-          return 90;
+          return MAX_AUDIO_SEGUNDOS;
         }
         return s + 1;
       });
@@ -258,8 +280,8 @@ export function TestInglesExperiencia() {
 
   async function subir(file: File | undefined) {
     if (!file) return;
-    if (file.size > MAX_AUDIO) {
-      setError("El archivo pesa más de 10 MB.");
+    if (file.size > MAX_AUDIO_ENVIO) {
+      setError(errorPesaDemasiado());
       return;
     }
     const url = URL.createObjectURL(file);
@@ -270,7 +292,7 @@ export function TestInglesExperiencia() {
       elemento.onerror = () => resolve(0);
       elemento.src = url;
     });
-    if (duracion > 90) {
+    if (duracion > MAX_AUDIO_SEGUNDOS + 1) {
       URL.revokeObjectURL(url);
       setError("La nota no puede durar más de 90 segundos.");
       return;
@@ -508,7 +530,7 @@ export function TestInglesExperiencia() {
             </button>
           </div>
           <label className={cn(LABEL, "mt-6")}>
-            O sube un audio (máximo 10 MB, 90 segundos)
+            O sube un audio de 90 segundos o menos
             <input
               type="file"
               accept="audio/*"
