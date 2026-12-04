@@ -4,7 +4,7 @@ import { TestExperience } from "@/components/test-deformacion/test-experience";
 
 const title = "¿Qué tan deformado estás? | Dani Jiménez";
 const description =
-  "Autodiagnóstico de 12 preguntas sobre tu deformación profesional como facilitador: Arquitecto, Salvavidas, Técnico o Generalista.";
+  "Autodiagnóstico de 12 preguntas sobre tu deformación profesional al liderar interacciones: Arquitecto, Salvavidas, Técnico o Generalista.";
 
 export const Route = createFileRoute("/test-deformado")({
   head: () => ({

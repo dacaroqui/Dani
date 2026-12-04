@@ -14,7 +14,7 @@ export const Route = createFileRoute("/como-entrar")({
   head: () => ({
     meta: [
       { title },
-      { name: "description", content: "Cómo entrar: líderes, coaches y organizaciones." },
+      { name: "description", content: "Cómo entrar: líderes, personas que lideran equipos y organizaciones." },
     ],
   }),
   component: ComoEntrarPage,

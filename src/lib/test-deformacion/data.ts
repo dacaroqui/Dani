@@ -1,20 +1,22 @@
+import { CONTACT_EMAIL, CONTACT_LINKEDIN } from "@/content";
+
 export type PerfilBase = "arquitecto" | "salvavidas" | "tecnico";
 export type PerfilClave = PerfilBase | "generalista";
 
 export const CONTACTO = {
   nombre: "Dani Jiménez",
   organizacion: "FACTOS, Formación y Desarrollo",
-  correo: "djimenez@factos.com.co",
-  linkedin: "https://www.linkedin.com/in/dani-jim%C3%A9nez-97b53223/",
+  correo: CONTACT_EMAIL,
+  linkedin: CONTACT_LINKEDIN,
   whatsapp: "+57 317 403 0448",
   whatsappUrl: "https://wa.me/573174030448",
 };
 
 export const TEXTOS_PORTADA = {
-  kicker: "Autodiagnóstico para facilitadores",
+  kicker: "Autodiagnóstico de liderazgo",
   titulo: "¿Qué tan deformado estás?",
   subtitulo:
-    "Todo facilitador con horas de vuelo desarrolla una deformación profesional. No es un defecto: es el atajo que tu oficio te enseñó a tomar. El problema es que los atajos se vuelven invisibles.",
+    "Quien lleva tiempo liderando equipos o sosteniendo interacciones desarrolla una deformación profesional. No es un defecto: es el atajo que tu oficio te enseñó a tomar. El problema es que los atajos se vuelven invisibles.",
   descripcion:
     "12 preguntas. Unos 4 minutos. No hay respuestas correctas y no sirve de nada quedar bien: el test solo funciona si eliges lo que de verdad haces, no lo que sabes que deberías hacer.",
   boton: "Empezar",
@@ -174,14 +176,14 @@ export const PREGUNTAS = [
       },
       {
         letra: "C",
-        texto: "No me sorprende del todo: hay días en que facilito sin estar ahí.",
+        texto: "No me sorprende del todo: hay días en que sostengo el grupo sin estar ahí.",
         perfil: "tecnico" as const,
       },
     ],
   },
   {
     numero: 8,
-    texto: "¿Qué te dices camino a casa después de facilitar?",
+    texto: "¿Qué te dices camino a casa después de una interacción exigente?",
     opciones: [
       {
         letra: "A",
@@ -269,7 +271,7 @@ export const PREGUNTAS = [
   },
   {
     numero: 12,
-    texto: 'Estás facilitando y de repente "despiertas": llevas 20 minutos en piloto automático.',
+    texto: 'Estás al frente del grupo y de repente "despiertas": llevas 20 minutos en piloto automático.',
     opciones: [
       {
         letra: "A",
@@ -315,7 +317,7 @@ export const PERFILES: Record<PerfilClave, Perfil> = {
         titulo: "En una frase, lo que te caracteriza, aunque te incomode",
         parrafos: [
           "La sobre-estructura no es preparar bien. Preparar bien es parte del oficio y nadie te está pidiendo que improvises. La deformación aparece cuando el diseño deja de ser una herramienta para leer al grupo y se convierte en el filtro por el que pasa todo lo que ocurre: si algo cabe en la agenda existe, y si no cabe, no existe. Ahí el plan dejó de servirte y empezaste a servirle tú.",
-          "Es la deformación que más fácil se defiende, porque el resultado se ve profesional y a nadie se le ocurre reclamarle a un facilitador por ser demasiado organizado. Por eso puede crecer durante años sin que nadie te la señale, y termina volviéndose lo que la gente llama tu estilo.",
+          "Es la deformación que más fácil se defiende, porque el resultado se ve profesional y a nadie se le ocurre reclamarle a quien lidera el espacio por ser demasiado organizado. Por eso puede crecer durante años sin que nadie te la señale, y termina volviéndose lo que la gente llama tu estilo.",
         ],
       },
       {
@@ -337,7 +339,7 @@ export const PERFILES: Record<PerfilClave, Perfil> = {
       {
         titulo: "Lo que te cuesta a ti",
         parrafos: [
-          "Vives cada taller dos veces, y la primera es la única que cuenta. Lo armas completo en tu cabeza días antes, y cuando llegas al salón ya no estás facilitando: estás verificando. La jornada real se volvió el trámite de comprobar que la jornada imaginada estaba bien.",
+          "Vives cada taller dos veces, y la primera es la única que cuenta. Lo armas completo en tu cabeza días antes, y cuando llegas al salón ya no estás conduciendo la interacción: estás verificando. La jornada real se volvió el trámite de comprobar que la jornada imaginada estaba bien.",
           "Por eso hace años que no te pasa nada nuevo en un salón. Acumulas talleres pero no experiencia, porque la experiencia es lo que entra sin permiso, y tú tienes la puerta cerrada con llave desde la etapa de diseño.",
           "Y hay algo peor, que casi nadie de tu perfil admite: el miedo a lo imprevisto no baja con los años, sube. Cada taller exitoso refuerza que la estructura funciona, así que cada vez estructuras más. Tu reputación quedó atada a que nada falle, y eso no es solidez, es fragilidad con buena presentación. No puedes tener un día flojo. No puedes improvisar. Cargas con un salón entero sobre tus hombros ocho horas, y sales agotado de una manera que el descanso no cura, porque no es cansancio de trabajar: es cansancio de vigilar.",
         ],
@@ -347,7 +349,7 @@ export const PERFILES: Record<PerfilClave, Perfil> = {
         parrafos: [
           "No te voy a preguntar si te estructuras demasiado, porque me vas a decir que no, y vas a tener razones. Ese no es el punto ciego.",
           "La pregunta es más incómoda y no se puede responder con opiniones: **¿qué sientes en el cuerpo, exactamente, en el segundo en que algo se sale del plan?**",
-          "No qué piensas. Qué sientes, y dónde. Muchos facilitadores describen algo en el pecho o en el estómago, un apuro que aparece antes de cualquier razonamiento. Eso es lo que hay que mirar, porque tus creencias sobre ti mismo pueden ser generosas, pero esa sensación no sabe mentir. Llega antes que tú.",
+          "No qué piensas. Qué sientes, y dónde. Quienes lideran grupos describen a menudo algo en el pecho o en el estómago, un apuro que aparece antes de cualquier razonamiento. Eso es lo que hay que mirar, porque tus creencias sobre ti mismo pueden ser generosas, pero esa sensación no sabe mentir. Llega antes que tú.",
           "Y detrás de ella hay una segunda pregunta, que es la verdadera: **si esa sensación no estuviera, ¿seguirías diseñando así?** Si la respuesta es no, entonces tu diseño no está al servicio del aprendizaje del grupo. Está al servicio de que tú no tengas que sentir eso.",
         ],
       },
@@ -381,7 +383,7 @@ export const PERFILES: Record<PerfilClave, Perfil> = {
         titulo: "En una frase, lo que te caracteriza, aunque te incomode",
         parrafos: [
           "La dependencia no es ayudar. Ayudar es exactamente lo que viniste a hacer. La deformación aparece cuando la ayuda deja de responder a lo que el grupo necesita y empieza a responder a lo que necesitas tú: sentirte útil, sentirte competente, comprobar que sin ti esto no habría pasado. La intención sigue siendo buena. El destinatario cambió.",
-          "Es la más difícil de ver de las cuatro, porque se disfraza de generosidad y viene con aplauso incluido. Nadie le va a decir a un facilitador entregado que está dando de más. Al contrario: te lo van a agradecer, y ese agradecimiento es justo el que alimenta el ciclo.",
+          "Es la más difícil de ver de las cuatro, porque se disfraza de generosidad y viene con aplauso incluido. Nadie le va a decir a alguien entregado al grupo que está dando de más. Al contrario: te lo van a agradecer, y ese agradecimiento es justo el que alimenta el ciclo.",
         ],
       },
       {
@@ -442,7 +444,7 @@ export const PERFILES: Record<PerfilClave, Perfil> = {
     clave: "tecnico",
     nombre: "El Técnico",
     etiqueta: "Tu deformación dominante: la desconexión",
-    frase: "Facilitas tan bien que ya no hace falta que estés.",
+    frase: "Conduces el espacio tan bien que ya no hace falta que estés.",
     resumen:
       "El oficio se volvió tan sólido que puede operar solo, sin ti adentro. La técnica pasó de ser tu herramienta a ser tu reemplazo.",
     secciones: [
@@ -457,7 +459,7 @@ export const PERFILES: Record<PerfilClave, Perfil> = {
         titulo: "¿Cómo se ve desde afuera?",
         parrafos: [
           "Impecable. Y nadie se queja. Ese es exactamente el problema.",
-          "Lo que ven es un oficio funcionando sin fricción. Las preguntas salen en el momento correcto, las transiciones no se sienten, el manejo del salón es de alguien que lleva años. No hay un error que señalar. Pero si le preguntas a un participante dos semanas después qué se llevó, va a decirte que el facilitador era muy bueno, y no va a poder decirte una sola cosa que tú dijiste.",
+          "Lo que ven es un oficio funcionando sin fricción. Las preguntas salen en el momento correcto, las transiciones no se sienten, el manejo del salón es de alguien que lleva años. No hay un error que señalar. Pero si le preguntas a un participante dos semanas después qué se llevó, va a decirte que quien conducía el espacio era muy bueno, y no va a poder decirte una sola cosa que tú dijiste.",
           "Porque lo que también ven, aunque no sepan nombrarlo, es que ahí adentro había un oficio y no había una persona. Los grupos distinguen perfectamente entre ser atendidos y ser acompañados, incluso cuando no tienen las palabras. Lo notan en cosas mínimas: que preguntas cómo están y sigues antes de que terminen de contestar; que tus ejemplos son de otros grupos; que tu escucha es correcta y llega hasta cierta profundidad exacta, siempre la misma, como si hubiera un tope.",
           "Y tú, mientras tanto, estás seguro de haber estado ahí. Es lo más difícil de aceptar de este perfil: **la ausencia no se siente por dentro**. Solo se descubre después, cuando despiertas en la mitad de una actividad y no sabes cuánto tiempo estuviste afuera.",
         ],
@@ -476,16 +478,16 @@ export const PERFILES: Record<PerfilClave, Perfil> = {
           "Llevas años acumulando talleres y ninguno te acumula a ti. Tu hoja de vida crece y tu experiencia no, porque para que algo se vuelva experiencia hay que haber estado ahí cuando pasó. Sumas el mismo año una y otra vez.",
           "El oficio dejó de darte placer y no sabes exactamente cuándo. Lo llamas madurez profesional, lo llamas oficio, lo llamas ya no emocionarse por cualquier cosa. Pero si te sientas a mirarlo sin adornos, lo que hay es aburrimiento crónico, y llevas tanto tiempo con él que lo confundiste con tu personalidad.",
           "Después está el vacío del final del día. Todo salió bien, el cliente quedó contento, y hay algo que no cuadra y que ni siquiera intentas nombrar porque no tiene sentido quejarse de un día exitoso. Eso que no cuadra es simple: fue un buen día en tu vida profesional y tú no lo viviste.",
-          "Y esta es la cuenta larga: cada taller facilitado desde el oficio es un día de tu vida que ocurrió sin ti. Multiplícalo por los años que llevas y por los que te quedan. El desgaste del facilitador no siempre viene de trabajar demasiado. A veces viene de haber estado ausente demasiadas veces en el mismo lugar.",
+          "Y esta es la cuenta larga: cada taller conducido desde el oficio es un día de tu vida que ocurrió sin ti. Multiplícalo por los años que llevas y por los que te quedan. El desgaste de quien sostiene el grupo no siempre viene de trabajar demasiado. A veces viene de haber estado ausente demasiadas veces en el mismo lugar.",
         ],
       },
       {
         titulo: "La pregunta que te toca",
         parrafos: [
           "No te voy a preguntar si estás presente. Todos decimos que sí, y además lo creemos, que es peor.",
-          "La pregunta no admite esa salida porque no es de opinión, es de memoria: **¿qué recuerdas del último taller que facilitaste?** No la agenda. No qué actividades hiciste. Las personas. Los nombres. Qué dijo la mujer del fondo que no hablaba, qué cara puso el que llegó tarde, qué pasó en el grupo justo después del almuerzo.",
+          "La pregunta no admite esa salida porque no es de opinión, es de memoria: **¿qué recuerdas del último taller que conduciste?** No la agenda. No qué actividades hiciste. Las personas. Los nombres. Qué dijo la mujer del fondo que no hablaba, qué cara puso el que llegó tarde, qué pasó en el grupo justo después del almuerzo.",
           "Si puedes reconstruir la secuencia completa pero las caras están borrosas, eso no es mala memoria. Eso es la respuesta.",
-          "Y detrás viene la que de verdad importa: **hoy, mientras facilitabas, ¿cuántas veces supiste que estabas ahí?** No cuántas veces estuviste, cuántas veces lo supiste, con esa sensación clara de estar en un lugar y saberlo al mismo tiempo. Si el número es cero o casi cero, entonces el taller ocurrió, tú no.",
+          "Y detrás viene la que de verdad importa: **hoy, mientras estabas al frente, ¿cuántas veces supiste que estabas ahí?** No cuántas veces estuviste, cuántas veces lo supiste, con esa sensación clara de estar en un lugar y saberlo al mismo tiempo. Si el número es cero o casi cero, entonces el taller ocurrió, tú no.",
         ],
       },
       {
@@ -493,7 +495,7 @@ export const PERFILES: Record<PerfilClave, Perfil> = {
         parrafos: [
           "Prohíbete tu propio repertorio.",
           "Cada vez que estés a punto de decir una frase que ya has dicho antes, no la digas. Ni una. Ninguna de tus preguntas de siempre, ninguna de tus metáforas probadas, ninguna de tus historias que funcionan. Cuando sientas venir la frase, te callas dos segundos y buscas otra cosa, ahí mismo, delante del grupo.",
-          "Esto es duro por una razón: tu repertorio es lo que te permite facilitar dormido. Sin él tienes que estar. Vas a hablar peor, con menos brillo, más lento. Vas a sentirte expuesto. Ese malestar es la evidencia de que estás despierto, porque estar despierto cuesta, y por eso el oficio se lo tragó.",
+          "Esto es duro por una razón: tu repertorio es lo que te permite conducir el espacio dormido. Sin él tienes que estar. Vas a hablar peor, con menos brillo, más lento. Vas a sentirte expuesto. Ese malestar es la evidencia de que estás despierto, porque estar despierto cuesta, y por eso el oficio se lo tragó.",
           "Y agrégale esto, que es la parte pesada: durante todo el día, mantén una parte pequeña de tu atención en ti mismo. En tus pies contra el piso, en tu respiración, en el simple hecho de que eres tú el que está ahí. No en lugar de atender al grupo: al mismo tiempo. Vas a perder esa atención a los pocos minutos. Recupérala. La vas a volver a perder. Al final del día, anota cuántas veces la perdiste, sin excusas ni matices. Ese número es el primer dato real que tienes sobre tu oficio en mucho tiempo.",
         ],
       },
@@ -514,12 +516,12 @@ export const PERFILES: Record<PerfilClave, Perfil> = {
     etiqueta: "Tu deformación dominante: no tener centro",
     frase: "Te adaptas a todo el mundo, y por eso nadie sabe con quién trabajó.",
     resumen:
-      "El lugar propio se fue borrando de tanto acomodarse. No cambia de estrategia: cambia de facilitador según quién esté al frente.",
+      "El lugar propio se fue borrando de tanto acomodarse. No cambia de estrategia: cambia de postura según quién esté al frente.",
     secciones: [
       {
         titulo: "En una frase, lo que te caracteriza, aunque te incomode",
         parrafos: [
-          "No tener centro no es ser flexible. La flexibilidad es elegir cómo responder desde un lugar propio, y para eso hay que tener un lugar propio. La deformación aparece cuando ese lugar se fue borrando de tanto acomodarse, y lo que llamas leer el contexto es en realidad que la sala decide por ti. No es que cambies de estrategia: es que cambias de facilitador según quién esté al frente.",
+          "No tener centro no es ser flexible. La flexibilidad es elegir cómo responder desde un lugar propio, y para eso hay que tener un lugar propio. La deformación aparece cuando ese lugar se fue borrando de tanto acomodarse, y lo que llamas leer el contexto es en realidad que la sala decide por ti. No es que cambies de estrategia: es que cambias de postura según quién esté al frente.",
           "Es la más invisible de las cuatro porque el mercado la premia. Te van a felicitar por ser fácil de trabajar, por no poner problema, por acomodarte a cualquier formato. Y mientras te felicitan, te vas volviendo intercambiable.",
         ],
       },
@@ -527,7 +529,7 @@ export const PERFILES: Record<PerfilClave, Perfil> = {
         titulo: "¿Cómo se ve desde afuera?",
         parrafos: [
           "Te ven fácil de trabajar. Adaptable. Que te acomodas a cualquier grupo, a cualquier cliente, a cualquier formato.",
-          "Lo que no puedes ver desde adentro es esto: **si le preguntas a tres clientes distintos cómo facilitas, te van a describir tres personas distintas**, y ninguna de las tres descripciones va a coincidir con las otras. No porque no te hayan entendido, sino porque cada uno vio a alguien diferente. Un colega que te vio dos veces vio dos facilitadores.",
+          "Lo que no puedes ver desde adentro es esto: **si le preguntas a tres clientes distintos cómo conduces el espacio, te van a describir tres personas distintas**, y ninguna de las tres descripciones va a coincidir con las otras. No porque no te hayan entendido, sino porque cada uno vio a alguien diferente. Un colega que te vio dos veces vio dos posturas distintas.",
           "Con el grupo pasa algo parecido. Perciben a alguien atento, que lee muy bien la sala, que ajusta rápido. Y perciben también, sin poder decirlo, que ahí no hay nadie tomando una posición. Tú crees que estás leyendo el contexto y respondiendo con inteligencia. Desde afuera se ve otra cosa: se ve a alguien cuya forma la define siempre el que tiene enfrente. No decides quién eres en ese salón. Lo decide la sala, y tú te enteras después.",
         ],
       },
@@ -542,8 +544,8 @@ export const PERFILES: Record<PerfilClave, Perfil> = {
       {
         titulo: "Lo que te cuesta a ti",
         parrafos: [
-          "No descansas nunca. Los otros perfiles se cansan facilitando; tú te cansas calibrando. Llevas el día entero leyendo la sala, midiendo al cliente, ajustando el tono, y esa vigilancia no se apaga ni en los descansos. Es un trabajo invisible que nadie te paga y que no aparece en ninguna agenda.",
-          "No sabes si eres bueno. Esta es la parte que casi no se habla. Como no tienes un criterio propio de qué es facilitar bien, dependes por completo de la evaluación ajena. Un taller es bueno si te dijeron que sí. Eso te deja permanentemente inseguro por debajo de una superficie que se ve tranquila.",
+          "No descansas nunca. Los otros perfiles se cansan al frente del grupo; tú te cansas calibrando. Llevas el día entero leyendo la sala, midiendo al cliente, ajustando el tono, y esa vigilancia no se apaga ni en los descansos. Es un trabajo invisible que nadie te paga y que no aparece en ninguna agenda.",
+          "No sabes si eres bueno. Esta es la parte que casi no se habla. Como no tienes un criterio propio de qué es conducir bien un grupo, dependes por completo de la evaluación ajena. Un taller es bueno si te dijeron que sí. Eso te deja permanentemente inseguro por debajo de una superficie que se ve tranquila.",
           "Te cuesta cobrar lo que vales, y no es un problema de negociación: es que no puedes sustentar qué vendes. Cuando toca explicar por qué tú y no otro, te oyes a ti mismo diciendo generalidades, y lo notas. Por eso compites por precio, aunque no quieras.",
           "Y el costo más caro, el que se mide en años: no sabes qué te gusta de tu oficio. Nunca elegiste. Llevas una carrera entera respondiendo a lo que aparece, y si mañana pudieras diseñar el trabajo que quisieras, tendrías que confesar que no tienes ni idea de cómo sería.",
         ],
@@ -551,7 +553,7 @@ export const PERFILES: Record<PerfilClave, Perfil> = {
       {
         titulo: "La pregunta que te toca",
         parrafos: [
-          "No te voy a preguntar quién eres como facilitador, porque tienes una respuesta preparada y probablemente es bonita.",
+          "No te voy a preguntar quién eres cuando lideras un grupo, porque tienes una respuesta preparada y probablemente es bonita.",
           "La pregunta es concreta y no se puede contestar con un discurso: **¿a qué le has dicho que no en el último año, y qué te costó decirlo?**",
           "No en abstracto. Un cliente específico, una condición específica, un momento específico en que te pidieron algo y respondiste que así no. Con nombre, fecha y consecuencia.",
           "Porque un centro no se demuestra con lo que uno declara. Se demuestra con lo que uno pierde por sostenerlo. Si repasas el año y no encuentras una sola vez en que tener una posición te haya salido caro, entonces no hay posición: hay disponibilidad.",
@@ -565,7 +567,7 @@ export const PERFILES: Record<PerfilClave, Perfil> = {
           'Una frase concreta y verificable. No un valor ("voy a ser auténtico"), una conducta ("no voy a acortar la conversación difícil para alcanzar a cubrir el último módulo"). Después decide qué precio estás dispuesto a pagar por sostenerla, y escríbelo también.',
           "Y en el taller, declárala en voz alta al arrancar. Delante del grupo y delante del cliente si está. Eso es lo que la vuelve una práctica y no una intención: la haces pública y quedas amarrado.",
           "Después sostenla. Va a llegar el momento en que sostenerla sea incómodo, porque siempre llega, y ahí vas a sentir el impulso de acomodarte. Va a venir con un argumento razonable sobre leer el contexto. Aguántalo.",
-          "Lo que se lleva no es el taller. Es esto: por primera vez en mucho tiempo vas a saber quién facilitó, porque hubo una decisión que costó algo y la tomaste tú, no la sala.",
+          "Lo que se lleva no es el taller. Es esto: por primera vez en mucho tiempo vas a saber quién estuvo realmente al frente, porque hubo una decisión que costó algo y la tomaste tú, no la sala.",
         ],
       },
       {
@@ -584,7 +586,7 @@ export const PERFILES: Record<PerfilClave, Perfil> = {
 export const CIERRE = {
   titulo: "Y de aquí, ¿para dónde?",
   parrafos: [
-    "Si quieres saber cómo se sale de este ciclo, estoy constantemente haciendo programas de formación que empiezan donde este diagnóstico termina, para descubrir al facilitador auténtico que logra resultados originales.",
+    "Si quieres saber cómo se sale de este ciclo, estoy constantemente haciendo programas de formación que empiezan donde este diagnóstico termina, para descubrir un liderazgo más auténtico, el que logra resultados originales.",
     "Escríbeme si quieres saber de los próximos programas.",
   ],
 };
@@ -606,8 +608,8 @@ export const TEXTOS_FORMULARIO = {
   etiquetaPais: "País",
   etiquetaTelefono: "Número de teléfono",
   etiquetaConsentimiento:
-    "Autorizo a FACTOS a usar mis datos para enviarme contenido sobre facilitación.",
+    "Autorizo a FACTOS a usar mis datos para enviarme contenido sobre interacciones y liderazgo.",
   privacidad:
-    "FACTOS usa tus datos únicamente para enviarte contenido sobre facilitación. No los compartimos con terceros y puedes darte de baja cuando quieras.",
+    "FACTOS usa tus datos únicamente para enviarte contenido sobre interacciones y liderazgo. No los compartimos con terceros y puedes darte de baja cuando quieras.",
   boton: "Ver mi resultado",
 };

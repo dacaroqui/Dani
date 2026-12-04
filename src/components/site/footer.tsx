@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { CONTACT_EMAIL, CONTACT_MAILTO, site } from "@/content";
+import { CONTACT_EMAIL, CONTACT_LINKEDIN, CONTACT_MAILTO, site } from "@/content";
 
 export function Footer() {
   return (
@@ -17,7 +17,7 @@ export function Footer() {
             Conversar
           </Link>
           <a
-            href="https://www.linkedin.com"
+            href={CONTACT_LINKEDIN}
             rel="noreferrer"
             target="_blank"
             className="transition-colors hover:text-primary"
@@ -26,7 +26,7 @@ export function Footer() {
           </a>
         </nav>
         <p className="text-xs tracking-[0.18em] text-muted-foreground uppercase">
-          Facilitación con criterio · {new Date().getFullYear()}
+          Interacciones con criterio · {new Date().getFullYear()}
         </p>
       </div>
     </footer>

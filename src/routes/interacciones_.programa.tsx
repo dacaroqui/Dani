@@ -233,13 +233,12 @@ function ProgramaPage() {
               salta la raíz. Por eso vamos en orden: semillas, raíces, crecimiento y cosecha.
             </p>
             <ol className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              {RUTA.map((r, i) => (
+              {RUTA.map((r) => (
                 <li key={r.etapa} className="flex flex-col rounded-2xl bg-brand-paper p-6 text-brand-ink md:p-8">
                   <div className="flex items-start justify-between">
                     <div className="size-10 text-brand-violet">
                       <OutlineIcon name={r.icon} className="h-full w-full" />
                     </div>
-                    <span className="font-titulo text-3xl text-brand-violet/30">0{i + 1}</span>
                   </div>
                   <p className="eyebrow mt-5 text-primary">{r.modulos}</p>
                   <h3 className="font-titulo mt-2 text-2xl md:text-3xl">{r.etapa}</h3>
