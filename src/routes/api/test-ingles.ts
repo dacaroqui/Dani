@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { clasificarAdjuntoAudio } from "@/lib/test-ingles/audio";
+import { PREGUNTAS } from "@/lib/test-ingles/preguntas";
 
 const DESTINO = "djimenez@factos.com.co";
 const MAX_AUDIO = 4 * 1024 * 1024;
@@ -135,8 +137,7 @@ export const Route = createFileRoute("/api/test-ingles")({
           const resultado = await calificar(parsed.data);
           const correo = await enviarCorreos(parsed.data, resultado, audio);
           await anexarHoja(parsed.data, resultado);
-          const { incorrectas: _incorrectas, ...publico } = resultado;
-          return json({ ok: true, resultado: publico, correo });
+          return json({ ok: true, correo });
         } catch (error) {
           console.error("test-ingles", error);
           return json(
@@ -357,7 +358,7 @@ async function evaluarVoz(transcript: string, temasFallados: string): Promise<Cr
       },
       body: JSON.stringify({
         model,
-        temperature: 0,
+        temperature: 1,
         response_format: { type: "json_object" },
         messages: [
           {
@@ -412,11 +413,24 @@ function clamp(value: unknown): number {
   return Math.max(0, Math.min(3, Math.round(n)));
 }
 
+
+function listarRespuestas(respuestas: Record<number, Letra>): string {
+  return PREGUNTAS.map((pregunta) => {
+    const marcada = respuestas[pregunta.n];
+    const opcion = pregunta.options.find((item) => item.id === marcada);
+    const textoOpcion = opcion ? opcion.text : "(sin respuesta)";
+    return `${pregunta.n}. ${pregunta.prompt}\n   Marcó ${marcada ?? "-"}: ${textoOpcion}`;
+  }).join("\n");
+}
+
 async function enviarCorreos(data: Envio, resultado: Resultado, audio: File): Promise<boolean> {
   const key = env("RESEND_API_KEY");
   if (!key) return false;
   const from = env("RESEND_FROM") ?? "Dani Jiménez <preinscripcion@danijimenez.co>";
-  const bytes = Buffer.from(await audio.arrayBuffer()).toString("base64");
+  const audioBytes = new Uint8Array(await audio.arrayBuffer());
+  const adjunto = clasificarAdjuntoAudio(audioBytes, audio.type, audio.name);
+  const bytes = Buffer.from(audioBytes).toString("base64");
+  const respuestasCompletas = listarRespuestas(data.respuestas);
   const incorrectas = resultado.incorrectas
     .map((item) => `${item.n}. marcó ${item.marcada}, clave ${item.clave} (${item.tema})`)
     .join("\n");
@@ -445,16 +459,25 @@ async function enviarCorreos(data: Envio, resultado: Resultado, audio: File): Pr
       `Aciertos 11 a 18: ${resultado.aciertosAltos}`,
       criterios,
       "",
+      "Respuestas de la persona:",
+      respuestasCompletas,
+      "",
       "Incorrectas:",
       incorrectas || "Ninguna",
       "",
-      `Transcripción (${data.transcriptSource}):`,
+      `Transcripción de la nota de voz (${data.transcriptSource === "speech" ? "reconocimiento de voz" : "escrita por la persona"}):`,
       data.transcript || "(vacía)",
       "",
       "Sustento:",
       resultado.sustento,
     ].join("\n"),
-    attachments: [{ filename: audio.name || "nota.webm", content: bytes }],
+    attachments: [
+      {
+        filename: adjunto.filename,
+        content: bytes,
+        content_type: adjunto.contentType,
+      },
+    ],
   });
 
   await enviarResend(key, {
@@ -464,15 +487,10 @@ async function enviarCorreos(data: Envio, resultado: Resultado, audio: File): Pr
     text: [
       `Hola ${data.nombre},`,
       "",
-      resultado.total === null
-        ? `Tu gramática y lectura suman ${resultado.objetivo} de 28. ${resultado.sustento}`
-        : `Tu resultado es ${resultado.total} de 40. ${resultado.nivel}.`,
+      "Recibimos tu test diagnóstico de inglés.",
+      "Dani revisará tus respuestas y tu nota de voz, y te escribirá.",
       "",
-      resultado.sustento,
-      "",
-      resultado.siguiente,
-      "",
-      "Este resultado es un filtro diagnóstico, no una certificación.",
+      "Gracias.",
     ].join("\n"),
   });
 

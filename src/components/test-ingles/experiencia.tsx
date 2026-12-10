@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Link } from "@tanstack/react-router";
 import { PAISES } from "@/lib/test-deformacion/paises";
 import {
   GRAMMAR_AYUDA,
@@ -32,19 +31,6 @@ const FIELD =
 const LABEL = "block text-base font-semibold text-brand-ink";
 type Fase = "datos" | "preguntas" | "voz" | "resultado";
 type Fuente = "speech" | "typed";
-
-type Resultado = {
-  objetivo: number;
-  voz: number | null;
-  total: number | null;
-  nivel: string | null;
-  siguiente: string;
-  sustento: string;
-  vozPendiente: boolean;
-  gramaticaB2: boolean;
-  aciertosAltos: number;
-  cta: { slug: "talk-to-me" | "english-interview"; label: string } | null;
-};
 
 type SpeechRec = {
   lang: string;
@@ -82,7 +68,6 @@ export function TestInglesExperiencia() {
   const [puedeHablar, setPuedeHablar] = useState(false);
   const [error, setError] = useState("");
   const [enviando, setEnviando] = useState(false);
-  const [resultado, setResultado] = useState<Resultado | null>(null);
   const [datos, setDatos] = useState({
     nombre: "",
     apellido: "",
@@ -160,9 +145,9 @@ export function TestInglesExperiencia() {
     setError("");
     try {
       const response = await fetch("/api/test-ingles", { method: "POST", body: cuerpo });
-      let data: { ok?: boolean; error?: unknown; resultado?: Resultado } | undefined;
+      let data: { ok?: boolean; error?: unknown } | undefined;
       try {
-        data = (await response.json()) as { ok?: boolean; error?: unknown; resultado?: Resultado };
+        data = (await response.json()) as { ok?: boolean; error?: unknown };
       } catch {
         console.error("test-ingles: respuesta no JSON", response.status);
         setError(
@@ -172,12 +157,11 @@ export function TestInglesExperiencia() {
         );
         return;
       }
-      if (!response.ok || !data.ok || !data.resultado) {
+      if (!response.ok || !data.ok) {
         console.error("test-ingles", response.status, data);
         setError(mensajeErrorEnvio(response, data));
         return;
       }
-      setResultado(data.resultado);
       setFase("resultado");
     } catch (error) {
       console.error("test-ingles", error);
@@ -583,36 +567,15 @@ export function TestInglesExperiencia() {
         </form>
       ) : null}
 
-      {fase === "resultado" && resultado ? (
+      {fase === "resultado" ? (
         <div className="rounded-2xl bg-white px-6 py-10 text-brand-ink md:px-10">
           <p className="text-sm font-bold tracking-[0.16em] text-brand-green uppercase">
-            Resultado
+            Listo
           </p>
-          <h2 className="font-titulo mt-3 text-4xl">
-            {resultado.total === null ? `${resultado.objetivo} / 28` : `${resultado.total} / 40`}
-          </h2>
-          {resultado.total === null ? (
-            <p className="mt-2 text-sm text-brand-ink/70">
-              Gramática y lectura. La nota de voz queda pendiente.
-            </p>
-          ) : null}
-          {resultado.nivel ? <p className="mt-4 text-xl font-semibold">{resultado.nivel}</p> : null}
-          <p className="mt-4 text-lg leading-relaxed">{resultado.sustento}</p>
-          {resultado.siguiente ? (
-            <p className="mt-4 text-lg font-semibold">{resultado.siguiente}</p>
-          ) : null}
-          <p className="mt-6 text-sm leading-relaxed text-brand-ink/70">
-            Este resultado es un filtro diagnóstico, no una certificación.
+          <h2 className="font-titulo mt-3 text-4xl">Recibimos tu test.</h2>
+          <p className="mt-4 text-lg leading-relaxed">
+            Gracias. Dani revisará tus respuestas y tu nota de voz, y te escribirá.
           </p>
-          {resultado.cta ? (
-            <Link
-              to="/ingles/$slug"
-              params={{ slug: resultado.cta.slug }}
-              className="mt-8 inline-flex rounded-2xl bg-brand-mint px-6 py-4 font-bold tracking-[0.12em] uppercase"
-            >
-              {resultado.cta.label}
-            </Link>
-          ) : null}
         </div>
       ) : null}
     </div>
