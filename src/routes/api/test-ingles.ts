@@ -426,7 +426,7 @@ function listarRespuestas(respuestas: Record<number, Letra>): string {
 async function enviarCorreos(data: Envio, resultado: Resultado, audio: File): Promise<boolean> {
   const key = env("RESEND_API_KEY");
   if (!key) return false;
-  const from = env("RESEND_FROM") ?? "Dani Jiménez <preinscripcion@danijimenez.co>";
+  const from = env("RESEND_FROM") ?? "Dani Jiménez <hola@danijimenez.co>";
   const audioBytes = new Uint8Array(await audio.arrayBuffer());
   const adjunto = clasificarAdjuntoAudio(audioBytes, audio.type, audio.name);
   const bytes = Buffer.from(audioBytes).toString("base64");

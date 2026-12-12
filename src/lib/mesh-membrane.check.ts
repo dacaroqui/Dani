@@ -109,9 +109,9 @@ const near = cursorPush(0.12, 0.1, 0.1, 0.1, 0.12, 0.05);
 assert(near.w > 0.5 && Math.hypot(near.dx, near.dy) > 0, "cursor push near");
 
 const desktop = swarmCount(1440);
-assert(desktop.dots === 82 && desktop.bokeh === 10, "desktop swarm count");
+assert(desktop.dots === 150 && desktop.bokeh === 18, "desktop swarm count");
 const mobile = swarmCount(390);
-assert(mobile.dots === 48 && mobile.bokeh === 8, "mobile swarm count");
+assert(mobile.dots === 70 && mobile.bokeh === 12, "mobile swarm count");
 
 let seed = 11;
 const rng = () => {
@@ -120,9 +120,9 @@ const rng = () => {
 };
 
 const swarm = createSwarm(1200, 800, rng);
-assert(swarm.length === 92, "desktop swarm length includes bokeh");
-assert(swarm.filter((p) => p.bokeh).length === 10, "desktop bokeh count");
-assert(swarm.filter((p) => !p.bokeh).length === 82, "desktop crisp dots");
+assert(swarm.length === 168, "desktop swarm length includes bokeh");
+assert(swarm.filter((p) => p.bokeh).length === 18, "desktop bokeh count");
+assert(swarm.filter((p) => !p.bokeh).length === 150, "desktop crisp dots");
 assert(
   swarm.every((p) => p.x >= 0 && p.x <= 1200 && p.y >= 0 && p.y <= 800),
   "swarm spans the full viewport",
@@ -139,17 +139,17 @@ assert(
   "base speed stays in the live range",
 );
 assert(
-  swarm.filter((p) => !p.bokeh).every((p) => p.r >= 1.3 && p.r <= 3.2 + 1e-9),
+  swarm.filter((p) => !p.bokeh).every((p) => p.r >= 2 && p.r <= 3.2 + 1e-9),
   "crisp radius",
 );
 assert(
-  swarm.filter((p) => p.bokeh).every((p) => p.bokehR >= 4.5 && p.bokehR <= 7 + 1e-9),
+  swarm.filter((p) => p.bokeh).every((p) => p.bokehR >= 8 && p.bokehR <= 14 + 1e-9),
   "bokeh radius",
 );
 
 const mobileSwarm = createSwarm(390, 800, rng);
-assert(mobileSwarm.filter((p) => !p.bokeh).length === 48, "mobile crisp dots");
-assert(mobileSwarm.filter((p) => p.bokeh).length === 8, "mobile bokeh count");
+assert(mobileSwarm.filter((p) => !p.bokeh).length === 70, "mobile crisp dots");
+assert(mobileSwarm.filter((p) => p.bokeh).length === 12, "mobile bokeh count");
 
 const mouse: SwarmMouse = { x: 600, y: 400, vx: 0, vy: 0, active: false, pulse: 0 };
 const pinned = swarm[0];

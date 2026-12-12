@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
+    "build": "tsc --noEmit && node scripts/run-checks.mjs && vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "node --experimental-strip-types src/lib/mesh-membrane.check.ts",
-    "typecheck": "tsc --noEmit"
+    "test": "node scripts/run-checks.mjs",
+    "typecheck": "tsc --noEmit",
+    "verify": "tsc --noEmit && node scripts/run-checks.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
