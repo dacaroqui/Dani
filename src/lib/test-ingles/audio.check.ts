@@ -46,11 +46,13 @@ ok(noventa < MAX_AUDIO_ENVIO / 4, "90 s a 32 kbps debe quedar muy por debajo del
 console.log("audio.check ok");
 
 import { clasificarAdjuntoAudio } from "./audio";
-import { readFileSync } from "node:fs";
 
-const mp4 = new Uint8Array(readFileSync("/tmp/chrome-mp4.m4a"));
-const webm = new Uint8Array(readFileSync("/tmp/sample.webm"));
-const ogg = new Uint8Array(readFileSync("/tmp/sample.ogg"));
+// Cabeceras mínimas de cada formato (sin archivos externos, para que corra en CI y en Vercel).
+const bytesDe = (...partes: Array<string | number[]>) =>
+  new Uint8Array(partes.flatMap((p) => (typeof p === "string" ? [...p].map((c) => c.charCodeAt(0)) : p)));
+const mp4 = bytesDe([0, 0, 0, 0x1c], "ftypiso5", [0, 0, 2, 0], "iso5iso6mp41");
+const webm = bytesDe([0x1a, 0x45, 0xdf, 0xa3, 0x9f, 0x42, 0x86, 0x81, 0x01]);
+const ogg = bytesDe("OggS", [0, 2, 0, 0, 0, 0, 0, 0, 0, 0]);
 ok(clasificarAdjuntoAudio(mp4).filename === "nota.m4a" && clasificarAdjuntoAudio(mp4).contentType === "audio/mp4", "mp4 es audio/mp4");
 ok(clasificarAdjuntoAudio(webm).filename === "nota-audio.weba" && clasificarAdjuntoAudio(webm).contentType === "audio/webm", "webm se etiqueta audio");
 ok(clasificarAdjuntoAudio(ogg).filename === "nota.ogg" && clasificarAdjuntoAudio(ogg).contentType === "audio/ogg", "ogg");
