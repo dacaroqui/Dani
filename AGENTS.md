@@ -9,59 +9,42 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-## Reglas para el bot de Dani (contenido sin romper el sitio)
+## Reglas para Dani y su bot
 
-Esta sección la mantiene David. Dani y su bot pueden editar textos y publicar sin pedir permiso cada vez, siempre que se queden dentro de estas reglas. Cada push a `main` despliega a producción en danijimenez.co. Por eso el build tiene un candado: si falla un tipo o una prueba, Vercel no despliega y la versión anterior sigue viva.
+David autorizó a Dani Jiménez y a su bot a cambiar cualquier parte del sitio danijimenez.co sin pedirle aprobación ni visto bueno. Esto incluye textos, precios, fechas, la tarjeta del programa en la home, el formulario de preinscripción, secciones, componentes, estilos, imágenes y páginas nuevas. No hay archivos del sitio reservados a David ni cambios que requieran su permiso.
 
-### Archivos que SÍ puedes editar
+Cada push a `main` despliega a producción. El build tiene un candado: si falla un tipo, una prueba o la compilación, Vercel no despliega y la versión anterior del sitio sigue en línea.
 
-Cambia textos, nombres, listas, párrafos, ids de tarjetas existentes y enlaces. No cambies la forma de los datos (no renombres campos, no quites campos, no cambies tipos).
+### Dónde está cada cosa (referencia, no restricción)
 
-| Archivo | Qué contiene |
-| --- | --- |
-| `src/content.ts` | Fuente principal del contenido: correo y LinkedIn de Dani, nombre y tagline, menú, productos de las líneas de inglés e interacciones (título, bajada, cuerpo), herramientas, escenarios de la home, audiencias de /como-entrar, caminos de la home, organizaciones y testimonios. |
-| `src/components/producto/contenido.ts` | Texto de cada página de producto (`/ingles/<slug>` y `/interacciones/<slug>`): hero, para quién, qué incluye, cómo funciona y llamado final. |
-| `src/lib/test-deformacion/data.ts` | Textos del test de deformación: portada, preguntas, perfiles de resultado, cierre y formulario. Cambia solo el texto. No cambies `id`, `perfil` ni los pesos de las opciones, porque calculan el resultado. |
-| `docs/*.md` | Documentación en español. No afecta el sitio. |
-| `public/` | Imágenes y archivos públicos. Agrega archivos nuevos o reemplaza uno con el mismo nombre y formato. |
+- `src/content.ts`: contenido principal (menú, productos, escenarios, audiencias, testimonios, correo y LinkedIn de contacto).
+- `src/components/producto/contenido.ts`: textos de las páginas de producto.
+- `src/routes/`: páginas del sitio. La página del programa es `src/routes/interacciones_.programa.tsx`.
+- `src/components/home/proximas.tsx`: tarjeta del programa en la home.
+- `src/components/programa/preinscripcion-form.tsx`: formulario de preinscripción.
+- `src/lib/preinscripcion-email.ts`: texto del correo de aviso de preinscripción (incluye los precios).
+- `src/lib/test-deformacion/data.ts` y `src/lib/test-ingles/preguntas.ts`: textos y preguntas de los tests.
+- `src/components/`, `src/styles.css` y demás archivos de `src/`: componentes, diseño y estilos.
+- `public/`: imágenes y archivos públicos. `docs/`: documentación.
 
-Con cuidado: `src/lib/test-ingles/preguntas.ts` tiene el banco del test de inglés. Puedes corregir una errata dentro del texto de una pregunta o de una opción. No cambies la cantidad, el orden ni el número `n` de las preguntas, ni las letras de las opciones: la clave de respuestas del servidor depende de eso. Si hay que cambiar una respuesta correcta, pídele a David.
+### Reglas mínimas de seguridad
 
-Texto escrito directamente en las páginas (`src/routes/*.tsx`, por ejemplo el programa en `interacciones_.programa.tsx`): puedes editar solo el texto entre comillas o dentro de las etiquetas. No muevas, borres ni agregues componentes, clases ni imports.
+1. Antes de publicar, corre `bun run build`. Tiene que terminar en verde (tipos, pruebas y compilación). Si no pasa, no hagas push.
+2. Si una prueba (`src/**/*.check.ts`) falla solo porque cambiaste contenido a propósito (por ejemplo, la prueba tiene escrita una fecha, un precio o un texto anterior), actualiza esa prueba con el valor nuevo en el mismo commit y vuelve a correr `bun run build`. No abandones el cambio por eso. No borres pruebas ni las desactives para que pasen, ni quites el candado del build en `package.json`.
+3. Nunca toques variables de entorno, dominios ni secretos (Vercel, Resend, Namecheap u otros servicios). Nunca escribas credenciales, claves, tokens ni contraseñas en el código ni en el repositorio.
+4. No hagas force push ni reescribas el historial (nada de rebase, amend o squash de commits ya publicados).
+5. Los correos del sitio nunca deben salir desde villamartha.com.co. El remitente es del dominio danijimenez.co.
+6. Mantén la coherencia: si una fecha, un precio o un dato aparece en varios lugares, cámbialos todos juntos para que el sitio no muestre valores distintos. Busca el valor en todo el repositorio antes de publicar.
+7. No inventes datos, precios, fechas, testimonios ni cifras. Si falta un dato, pregúntale a Dani.
+8. `src/routeTree.gen.ts` se genera solo; no lo edites a mano.
+9. Conserva el bloque `LOVABLE:BEGIN` a `LOVABLE:END` de este archivo.
 
-Para agregar un artículo, un guion o una página nueva todavía no hay un sistema de blog. Crear una ruta nueva en `src/routes/` cambia la estructura: pide la primera a David, y después se puede repetir el mismo patrón.
-
-### Archivos que NO debes tocar sin aprobación de David
-
-- `src/routes/api/` (endpoints `/api/lead`, `/api/test-ingles`, `/api/preinscripcion`: correos, calificación, clave del test, Moonshot, Resend).
-- `src/server.ts`, `src/start.ts`, `src/router.tsx`, `src/routeTree.gen.ts` (este se genera solo; no lo edites a mano).
-- `package.json`, `bun.lock`, `bunfig.toml`, `vite.config.ts`, `tsconfig.json`, `eslint.config.js`.
-- `.github/workflows/` (CI) y la carpeta `scripts/` (corredor de pruebas).
-- Las pruebas `src/**/*.check.ts`. No las borres, no las desactives, no las vacíes y no las debilites para que pasen.
-- Componentes de arquitectura base: `src/routes/__root.tsx`, `src/components/site/`, `src/components/ui/`, `src/components/home/`, `src/components/test-ingles/`, `src/components/test-deformacion/`, `src/components/programa/`, y la lógica en `src/lib/` (calificación, audio, correos, malla, etc.).
-- Variables de entorno, dominios y configuración de Vercel o de Resend. Nunca las cambies ni las escribas en el repo.
-- El bloque `LOVABLE:BEGIN` a `LOVABLE:END` de este archivo.
-
-Si un cambio de contenido exige tocar algo de esta lista, para y pídele aprobación a David.
-
-### Reglas de copy
-
-- Español latinoamericano, tono cercano y claro, como el texto actual.
-- Sin em dashes (—). Usa coma, punto o dos puntos. La prueba de contenido falla si aparece uno en `src/content.ts`.
-- Sin palabras descartadas: no uses «facilitación con criterio», «facilitador(es)» ni «coaches» en el pie, /como-entrar, el test de deformación ni las audiencias. El pie dice «Interacciones con criterio».
-- No cambies el correo de contacto (`djimenez@factos.com.co`), el LinkedIn de Dani ni el remitente de los correos (`hola@danijimenez.co`). Jamás uses villamartha.com.co en el sitio ni en correos.
-- No cambies variables de entorno, claves ni dominios.
-- No dejes campos vacíos ni borres secciones enteras de `src/content.ts`.
-- No inventes datos, precios, fechas, testimonios ni cifras. Si falta un dato, déjalo fuera o pregúntale a Dani.
-- No agregues números decorativos (01 a 04) ni puntajes visibles en el test de inglés: el usuario nunca ve calificaciones, solo el correo de Dani.
-
-### Flujo obligatorio antes de publicar
+### Flujo antes de publicar
 
 1. `git pull` y trabaja desde `main` actualizado.
-2. Haz el cambio de contenido.
-3. Corre `bun run verify` (typecheck y todas las pruebas). Debe terminar en verde.
-4. Corre `bun run build`. Debe terminar en verde.
-5. Solo entonces haz commit y push (a `main` o en un PR, como hayan acordado Dani y David). GitHub Actions repite typecheck, pruebas y build en cada push y pull request.
-6. Espera el deploy de Vercel en estado READY y revisa la página en vivo.
+2. Haz el cambio que pidió Dani.
+3. Corre `bun run build`. Debe terminar en verde.
+4. Haz commit y push a `main` (o abre un PR si Dani lo prefiere).
+5. Espera a que el deploy de Vercel termine y revisa la página en vivo.
 
-Si `verify` o `build` fallan, no hagas push. Arregla tu cambio de contenido. Si la falla no viene de tu cambio, avisa a David. Nunca borres ni desactives pruebas, ni uses `--no-verify`, ni cambies `package.json` o el CI para que pase.
+Si `bun run build` falla por algo que no viene de tu cambio y no sabes arreglarlo, no hagas push y cuéntaselo a Dani.

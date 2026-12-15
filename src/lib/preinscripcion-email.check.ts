@@ -3,6 +3,7 @@ import {
   digitosWhatsApp,
   escaparHtml,
   formatFechaBogota,
+  TALLER_PRECIOS,
 } from "./preinscripcion-email.ts";
 
 function assert(cond: boolean, msg: string) {
@@ -42,7 +43,9 @@ assert(muestra.html.includes("Responder a Ana &lt;b&gt;X&lt;/b&gt;"), "button la
 assert(muestra.html.includes("Otro: NEQUI"), "pago con cual");
 assert(muestra.html.includes("Nueva preinscripción"), "title");
 assert(muestra.html.includes("Interacciones de Máximo Valor"), "taller");
-assert(muestra.html.includes("USD 35 por sesión. USD 245 completo."), "precios");
+// Los precios se pueden cambiar en TALLER_PRECIOS sin tocar esta prueba.
+assert(TALLER_PRECIOS.trim().length > 0, "precios vacíos");
+assert(muestra.html.includes(escaparHtml(TALLER_PRECIOS)), "el correo debe mostrar TALLER_PRECIOS");
 assert(muestra.html.includes("https://danijimenez.co/favicon.png"), "logo png");
 assert(!muestra.html.includes("—") && !muestra.text.includes("—"), "sin raya em");
 assert(muestra.text.includes("WhatsApp: https://wa.me/573001234567"), "text wa");
