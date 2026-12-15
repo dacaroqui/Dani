@@ -88,7 +88,7 @@ export function PreinscripcionForm() {
       className="relative w-full max-w-xl rounded-2xl bg-brand-paper px-6 py-8 text-brand-ink md:px-10 md:py-12"
     >
       <p className="text-sm font-bold tracking-[0.16em] text-brand-green uppercase">
-        Desde el 1 de diciembre
+        Fecha por confirmar
       </p>
       <h2 className="font-titulo mt-3 text-4xl leading-[1.05] md:text-5xl">Reserva tu lugar</h2>
       <p className="mt-4 text-lg leading-relaxed text-brand-ink/80">

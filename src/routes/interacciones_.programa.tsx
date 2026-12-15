@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 const TITULO = "Programa Interacciones de Máximo Valor";
 const DESCRIPCION =
-  "Siete sesiones grupales sincrónicas desde el 1 de diciembre: mapas para entender las interacciones, simulaciones para practicar y estrategias de persuasión para actuar.";
+  "Siete sesiones grupales sincrónicas: mapas para entender las interacciones, simulaciones para practicar y estrategias de persuasión para actuar.";
 
 export const Route = createFileRoute("/interacciones_/programa")({
   head: () => ({
@@ -26,7 +26,7 @@ const CTA_PRIMARIO =
   "group inline-flex items-center gap-4 rounded-xl bg-brand-mint px-8 py-4 text-sm font-bold tracking-[0.12em] text-brand-ink uppercase transition-transform duration-200 hover:-translate-y-1 md:px-10 md:py-5 md:text-base";
 
 const DATOS = [
-  "Desde el 1 de diciembre",
+  "Fecha por confirmar",
   "7 sesiones grupales sincrónicas",
   "Cupo limitado",
   "Incluye acompañamiento",
@@ -113,7 +113,7 @@ const METODO: { titulo: string; texto: string; icon: OutlineIconName }[] = [
 const DUDAS: { p: string; r: string }[] = [
   {
     p: "¿Cuándo empieza?",
-    r: "El programa arranca el 1 de diciembre. El cupo es limitado, por eso abrimos la preinscripción desde ya.",
+    r: "La fecha de la próxima cohorte está por confirmar. Preinscríbete y te avisamos apenas abramos cupos. El cupo es limitado, por eso abrimos la preinscripción desde ya.",
   },
   {
     p: "¿Cómo son las sesiones?",
@@ -384,7 +384,7 @@ function ProgramaPage() {
           className="grain gradient-estado relative z-20 mt-24 overflow-hidden text-brand-paper"
         >
           <div className="relative z-[32] mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
-            <p className="eyebrow text-brand-mint">Desde el 1 de diciembre</p>
+            <p className="eyebrow text-brand-mint">Fecha por confirmar</p>
             <h2 className="font-titulo mt-4 max-w-[18ch] text-[clamp(2rem,7vw,3.6rem)] leading-[1.04]">
               ¿Te sumas a la próxima cohorte?
             </h2>
