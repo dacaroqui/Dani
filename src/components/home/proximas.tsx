@@ -31,7 +31,7 @@ const PROXIMAS: Proxima[] = [
   {
     tipo: "Programa",
     titulo: "Interacciones de Máximo Valor",
-    fecha: "Fecha por confirmar",
+    fecha: "Desde el 15 de enero de 2027",
     to: "/interacciones/programa",
     cta: "Ver el programa",
     icon: "cubo",
