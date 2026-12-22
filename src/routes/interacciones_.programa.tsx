@@ -54,8 +54,9 @@ const RUTA: { etapa: string; modulos: string; icon: OutlineIconName; temas: stri
     modulos: "Módulos 1 a 3",
     icon: "tetraedro",
     temas: [
-      "Ley de la Inexistencia: La calidad de la materia",
-      "¿Qué liderazgo y qué facilitación quieres lograr en tus interacciones?",
+      "La desconexión y caminos para la reconexión",
+      "La ley de la inexistencia de la calidad de la materia.",
+      "¿Qué liderazgo quiero lograr en las interacciones? ¿Cómo facilitar que eso suceda?",
     ],
   },
   {
