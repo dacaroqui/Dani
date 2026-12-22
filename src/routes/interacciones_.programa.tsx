@@ -56,7 +56,7 @@ const RUTA: { etapa: string; modulos: string; icon: OutlineIconName; temas: stri
     temas: [
       "La desconexión y caminos para la reconexión",
       "La ley de la inexistencia de la calidad de la materia.",
-      "¿Qué liderazgo quiero lograr en las interacciones? ¿Cómo facilitar que eso suceda?",
+      "¿Cuál es mi propósito de liderazgo? Propósito estratégico, táctico, relacional, emocional?",
     ],
   },
   {
